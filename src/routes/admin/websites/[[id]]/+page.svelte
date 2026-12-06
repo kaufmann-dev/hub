@@ -21,7 +21,7 @@
 
 <svelte:head><title>{data.isEdit ? 'Edit website' : 'Add website'} · Admin</title></svelte:head>
 
-<div class="min-h-screen bg-background text-foreground">
+<div class="min-h-svh bg-background text-foreground">
 	<main class="mx-auto max-w-xl px-4 py-8">
 		<div class="mb-6 flex items-center gap-3">
 			<a

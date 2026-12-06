@@ -9,7 +9,7 @@
 
 <svelte:head><title>Admin · Login</title></svelte:head>
 
-<div class="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
+<div class="flex min-h-svh items-center justify-center bg-background px-4 text-foreground">
 	<div class="w-full max-w-sm rounded-xl border bg-card p-6 text-card-foreground">
 		<div class="mb-6 flex items-center gap-2">
 			<LockKeyhole class="size-5" />

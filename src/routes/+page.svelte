@@ -251,7 +251,7 @@
 </svelte:head>
 
 <div
-	class="flex min-h-screen flex-col bg-background text-foreground"
+	class="flex min-h-svh flex-col bg-background text-foreground"
 	{@attach refreshWebsiteHealth}
 	{@attach refreshWeatherWhileMounted}
 >

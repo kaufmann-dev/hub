@@ -410,7 +410,7 @@
 
 <svelte:head><title>Admin · Hub</title></svelte:head>
 
-<div class="min-h-screen bg-background text-foreground">
+<div class="min-h-svh bg-background text-foreground">
 	<header class="border-b">
 		<div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
 			<div class="flex items-center gap-3">
