@@ -84,9 +84,9 @@
 				<div class="flex gap-2">
 					<Form.Button>Create</Form.Button>
 
-					<a href={resolve('admin?tab=markets')} class={buttonVariants({ variant: 'outline' })}
-						>Cancel</a
-					>
+					<a href={resolve('admin?tab=markets')} class={buttonVariants({ variant: 'outline' })}>
+						Cancel
+					</a>
 				</div>
 			</form>
 		{:else}

@@ -420,9 +420,9 @@
 											</span>
 										</span>
 										{#if site.description}
-											<span class="line-clamp-2 text-sm text-muted-foreground"
-												>{site.description}</span
-											>
+											<span class="line-clamp-2 text-sm text-muted-foreground">
+												{site.description}
+											</span>
 										{/if}
 									</span>
 								</a>

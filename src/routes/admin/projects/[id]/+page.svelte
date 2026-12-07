@@ -34,8 +34,9 @@
 			<a href={data.project.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
 				{data.project.fullName}
 			</a>
-			<span class="inline-flex items-center gap-1"><Star class="size-3" />{data.project.stars}</span
-			>
+			<span class="inline-flex items-center gap-1">
+				<Star class="size-3" />{data.project.stars}
+			</span>
 		</p>
 
 		<form method="POST" use:enhance class="space-y-4">

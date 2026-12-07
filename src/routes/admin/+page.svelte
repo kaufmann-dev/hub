@@ -480,9 +480,9 @@
 						</Button>
 					</form>
 
-					<a href={resolve('admin/websites')} class={buttonVariants({ size: 'sm' })}
-						><Plus class="size-4" />Add website</a
-					>
+					<a href={resolve('admin/websites')} class={buttonVariants({ size: 'sm' })}>
+						<Plus class="size-4" />Add website
+					</a>
 				</div>
 				<div class="space-y-5">
 					{#each websiteGroups as group (group.id)}
@@ -642,8 +642,9 @@
 												<span class="inline-flex items-center gap-1 text-xs text-muted-foreground">
 													<Star class="size-3" />{project.stars}
 												</span>
-												{#if project.language}<Badge variant="secondary">{project.language}</Badge
-													>{/if}
+												{#if project.language}<Badge variant="secondary">
+														{project.language}
+													</Badge>{/if}
 												{#if project.archived}
 													<Badge
 														variant="outline"
@@ -701,9 +702,9 @@
 			<!-- Cities -->
 			<Tabs.Content value="cities" class="space-y-3">
 				<div class="flex justify-end">
-					<a href={resolve('admin/cities')} class={buttonVariants({ size: 'sm' })}
-						><Plus class="size-4" />Add city</a
-					>
+					<a href={resolve('admin/cities')} class={buttonVariants({ size: 'sm' })}>
+						<Plus class="size-4" />Add city
+					</a>
 				</div>
 				<AdminSortableList
 					items={cityItems}
@@ -793,9 +794,9 @@
 						</Button>
 					</form>
 
-					<a href={resolve('admin/markets')} class={buttonVariants({ size: 'sm' })}
-						><Plus class="size-4" />Add market</a
-					>
+					<a href={resolve('admin/markets')} class={buttonVariants({ size: 'sm' })}>
+						<Plus class="size-4" />Add market
+					</a>
 				</div>
 				<AdminSortableList
 					items={marketItems}

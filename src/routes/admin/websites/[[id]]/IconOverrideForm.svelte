@@ -59,9 +59,9 @@
 					<Input {...props} type="file" {accept} bind:files={$icon} />
 				{/snippet}
 			</Form.Control>
-			<Form.Description
-				>Used for both themes unless a dark icon is set. Max 200 KB.</Form.Description
-			>
+			<Form.Description>
+				Used for both themes unless a dark icon is set. Max 200 KB.
+			</Form.Description>
 			<Form.FieldErrors />
 		</Form.Field>
 

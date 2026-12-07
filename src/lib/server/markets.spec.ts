@@ -138,18 +138,7 @@ const krx = createScheduleFixture(
 		timezone: 'Asia/Seoul',
 		holidayCalendarCode: 'KR'
 	},
-	[{ startTime: '09:00', endTime: '15:30', sortOrder: 0 }],
-	[
-		{
-			rule: 'korean 01-0-01 P3D',
-			kind: 'ignore',
-			reason: 'Misaligned Seollal span in the public calendar',
-			sortOrder: 0,
-			startTime: null,
-			endTime: null
-		},
-		closedRule('korean 01-0-00 P3D', 'Seollal')
-	]
+	[{ startTime: '09:00', endTime: '15:30', sortOrder: 0 }]
 );
 
 describe('market schedule engine', () => {
@@ -322,11 +311,29 @@ describe('market schedule engine', () => {
 	});
 
 	it('replaces ignored public holiday rules and expands multi-day holidays', () => {
-		const calendar = getCalendarYear(krx, 2026);
+		const calendar = getCalendarYear(
+			{
+				...krx,
+				rules: [
+					{
+						rule: '05-05',
+						kind: 'ignore',
+						reason: 'Replaced by a market rule',
+						sortOrder: 0,
+						startTime: null,
+						endTime: null
+					},
+					closedRule('05-06', "Children's Day (market)")
+				]
+			},
+			2026
+		);
 
-		expect(calendar.closures.has('2026-02-16')).toBe(true);
-		expect(calendar.closures.has('2026-02-18')).toBe(true);
-		expect(calendar.closures.has('2026-02-19')).toBe(false);
+		expect(calendar.holidays.has('2026-05-05')).toBe(false);
+		expect(calendar.closures.has('2026-05-06')).toBe(true);
+		// Seollal spans the day before the lunar new year and the two days after.
+		expect(calendar.holidays.has('2026-02-16')).toBe(true);
+		expect(calendar.holidays.has('2026-02-18')).toBe(true);
 		expect(calendar.holidays.has('2026-02-19')).toBe(false);
 		// Chuseok spans three public holidays.
 		expect(calendar.holidays.has('2026-09-24')).toBe(true);
