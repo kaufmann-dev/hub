@@ -31,11 +31,6 @@ export function newSessionTimes(now: Date): SessionTimes {
 	};
 }
 
-export function touchedSessionTimes(session: SessionTimes, now: Date): SessionTimes | null {
-	if (isSessionExpired(session, now)) return null;
-	return { ...session, lastActiveAt: now };
-}
-
 /**
  * Admin pages and their actions, which need a session. This is checked in the `handle` hook because
  * a data request can skip layout loads. Admin API routes answer with their own 403 instead.

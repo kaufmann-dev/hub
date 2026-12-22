@@ -22,8 +22,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	const form = await superValidate(
 		{
 			descriptionOverride: row.descriptionOverride ?? undefined,
-			hidden: row.hidden,
-			sortOrder: row.sortOrder
+			hidden: row.hidden
 		},
 		zod4(projectSchema)
 	);

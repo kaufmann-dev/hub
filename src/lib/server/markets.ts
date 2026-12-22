@@ -107,10 +107,6 @@ export function unconfiguredSupportedMarkets(
 	return markets.filter((market) => !configuredIds.has(market.id));
 }
 
-export function marketOptionLabel(market: SupportedMarket): string {
-	return `${market.title} · ${market.city}, ${market.country}`;
-}
-
 export async function getWatchedMarketStatuses(now = new Date()): Promise<WatchedMarketStatus[]> {
 	const configuredMarkets = await getConfiguredMarkets(false);
 	return buildWatchedMarketStatuses(

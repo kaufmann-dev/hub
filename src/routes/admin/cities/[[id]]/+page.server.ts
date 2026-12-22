@@ -39,8 +39,7 @@ export const load: PageServerLoad = async ({ params }) => {
 			name: row.name,
 			timezone: row.timezone,
 			latitude: row.latitude,
-			longitude: row.longitude,
-			sortOrder: row.sortOrder
+			longitude: row.longitude
 		},
 		zod4(citySchema)
 	);

@@ -37,7 +37,6 @@ describe('admin website health invalidation', () => {
 		form.set('url', 'https://new.example.com');
 		form.set('description', '');
 		form.set('kind', 'personal');
-		form.set('sortOrder', '0');
 
 		await expect(
 			actions.save({

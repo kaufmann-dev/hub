@@ -61,9 +61,7 @@ export const load: PageServerLoad = async ({ params }) => {
 			title: row.title,
 			url: row.url,
 			description: row.description ?? undefined,
-			kind: row.kind as 'personal' | 'third_party',
-
-			sortOrder: row.sortOrder
+			kind: row.kind as 'personal' | 'third_party'
 		},
 		zod4(websiteSchema)
 	);
