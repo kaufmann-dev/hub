@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance, type SubmitFunction } from '$app/forms';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -167,6 +167,11 @@
 		const nextTab = normalizeTab(tab);
 		goto(resolve(`admin?tab=${nextTab}`), { shallow: true, replace: true, state: page.state });
 	}
+
+	/** Action URLs do not carry the open tab, so landing on them would lose it and the scroll position. */
+	const stayOnPage: SubmitFunction = () => {
+		return ({ update }) => update({ navigate: false });
+	};
 
 	function orderedRows<T extends Row>(rows: T[], order: number[] | null): T[] {
 		if (!order) return rows;
@@ -468,7 +473,7 @@
 									} else {
 										toast.error('Icon refresh failed.', { id: toastIds.faviconRefresh });
 									}
-									await update();
+									await update({ navigate: false });
 								} finally {
 									refreshingFavicons = false;
 								}
@@ -510,7 +515,7 @@
 											<div class="font-medium">{site.title}</div>
 											<div class="truncate text-sm text-muted-foreground">{site.url}</div>
 										</div>
-										<form method="POST" action="?/toggleWebsiteHidden" use:enhance>
+										<form method="POST" action="?/toggleWebsiteHidden" use:enhance={stayOnPage}>
 											<input type="hidden" name="id" value={site.id} />
 											<input type="hidden" name="hidden" value={(!site.hidden).toString()} />
 											<Button
@@ -529,7 +534,7 @@
 										>
 											<Pencil class="size-4" />
 										</a>
-										<form method="POST" action="?/deleteWebsite" use:enhance>
+										<form method="POST" action="?/deleteWebsite" use:enhance={stayOnPage}>
 											<input type="hidden" name="id" value={site.id} />
 											<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
 												<Trash2 class="size-4 text-destructive" />
@@ -551,7 +556,7 @@
 						action="?/setAllProjectsHidden"
 						use:enhance={() => {
 							return async ({ update }) => {
-								await update();
+								await update({ navigate: false });
 								clearProjectOverrides();
 							};
 						}}
@@ -570,7 +575,7 @@
 						action="?/resetProjectOrder"
 						use:enhance={() => {
 							return async ({ result, update }) => {
-								await update();
+								await update({ navigate: false });
 								clearProjectOverrides();
 								if (result.type === 'success') toast.success('Project order reset.');
 								else toast.error('Resetting the project order failed.');
@@ -603,7 +608,7 @@
 											id: toastIds.projectSync
 										});
 									}
-									await update();
+									await update({ navigate: false });
 								} finally {
 									syncing = false;
 								}
@@ -662,7 +667,7 @@
 												{project.descriptionOverride ?? project.description ?? '—'}
 											</div>
 										</div>
-										<form method="POST" action="?/toggleProjectFavorite" use:enhance>
+										<form method="POST" action="?/toggleProjectFavorite" use:enhance={stayOnPage}>
 											<input type="hidden" name="id" value={project.id} />
 											<input type="hidden" name="favorite" value={(!project.favorite).toString()} />
 											<Button
@@ -681,7 +686,7 @@
 											action="?/toggleProjectHidden"
 											use:enhance={() => {
 												return async ({ update }) => {
-													await update();
+													await update({ navigate: false });
 													clearProjectOverrides();
 												};
 											}}
@@ -739,7 +744,7 @@
 									{c.timezone} · {c.latitude}, {c.longitude}
 								</div>
 							</div>
-							<form method="POST" action="?/toggleCityHidden" use:enhance>
+							<form method="POST" action="?/toggleCityHidden" use:enhance={stayOnPage}>
 								<input type="hidden" name="id" value={c.id} />
 								<input type="hidden" name="hidden" value={(!c.hidden).toString()} />
 								<Button
@@ -758,7 +763,7 @@
 							>
 								<Pencil class="size-4" />
 							</a>
-							<form method="POST" action="?/deleteCity" use:enhance>
+							<form method="POST" action="?/deleteCity" use:enhance={stayOnPage}>
 								<input type="hidden" name="id" value={c.id} />
 								<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
 									<Trash2 class="size-4 text-destructive" />
@@ -796,7 +801,7 @@
 											id: toastIds.marketImport
 										});
 									}
-									await update();
+									await update({ navigate: false });
 								} finally {
 									importingMarkets = false;
 								}
@@ -831,7 +836,7 @@
 									{market.market.city}, {market.market.country}
 								</div>
 							</div>
-							<form method="POST" action="?/toggleMarketHidden" use:enhance>
+							<form method="POST" action="?/toggleMarketHidden" use:enhance={stayOnPage}>
 								<input type="hidden" name="id" value={market.id} />
 								<input type="hidden" name="hidden" value={(!market.hidden).toString()} />
 								<Button
@@ -850,7 +855,7 @@
 							>
 								<Pencil class="size-4" />
 							</a>
-							<form method="POST" action="?/deleteMarket" use:enhance>
+							<form method="POST" action="?/deleteMarket" use:enhance={stayOnPage}>
 								<input type="hidden" name="id" value={market.id} />
 								<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
 									<Trash2 class="size-4 text-destructive" />
