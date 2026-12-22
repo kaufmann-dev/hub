@@ -96,6 +96,16 @@ export const actions: Actions = {
 		return { success: true };
 	},
 
+	toggleProjectFavorite: async ({ request, locals }) => {
+		if (!locals.isAdmin) return fail(403);
+		const form = await request.formData();
+		const id = idFrom(form);
+		if (!id) return fail(400);
+		const favorite = form.get('favorite') === 'true';
+		await db.update(githubProject).set({ favorite }).where(eq(githubProject.id, id));
+		return { success: true };
+	},
+
 	toggleMarketHidden: async ({ request, locals }) => {
 		if (!locals.isAdmin) return fail(403);
 		const form = await request.formData();

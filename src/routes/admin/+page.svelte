@@ -11,6 +11,7 @@
 		LogOut,
 		Eye,
 		EyeOff,
+		Heart,
 		Star,
 		ArrowLeft,
 		Archive,
@@ -661,6 +662,20 @@
 												{project.descriptionOverride ?? project.description ?? '—'}
 											</div>
 										</div>
+										<form method="POST" action="?/toggleProjectFavorite" use:enhance>
+											<input type="hidden" name="id" value={project.id} />
+											<input type="hidden" name="favorite" value={(!project.favorite).toString()} />
+											<Button
+												type="submit"
+												variant="ghost"
+												size="icon"
+												aria-label={project.favorite ? 'Remove from favorites' : 'Add to favorites'}
+											>
+												<Heart
+													class={['size-4', project.favorite && 'fill-current text-rose-500']}
+												/>
+											</Button>
+										</form>
 										<form
 											method="POST"
 											action="?/toggleProjectHidden"

@@ -72,7 +72,8 @@ Copy `.env.example` to `.env` and fill it in:
 - **Websites**: Personal and third-party links with cached, theme-aware favicons (with custom
   light/dark upload overrides) and server-side availability checks.
 - **GitHub projects**: Auto-synced from `GITHUB_USERNAME` (skipping forks) with visibility/status
-  filters, Dependabot indicators, and per-project overrides or drag ordering in `/admin`.
+  filters, Dependabot indicators, and per-project overrides, favorites (shown first), and drag
+  ordering in `/admin`.
 - **Admin (`/admin`)**: OIDC-protected dashboard for website/city CRUD, exchange watchlist
   management, visibility toggles, drag-and-drop ordering, bulk icon refresh, and manual sync.
 

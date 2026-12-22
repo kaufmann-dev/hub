@@ -89,6 +89,8 @@ export const githubProject = pgTable('github_project', {
 	syncedAt: timestamp('synced_at', { withTimezone: true }).notNull().defaultNow(),
 	// --- user overrides (preserved across syncs) ---
 	descriptionOverride: text('description_override'),
+	/** Shown first on the hub. */
+	favorite: boolean('favorite').notNull().default(false),
 	hidden: boolean('hidden').notNull().default(false),
 	sortOrder: integer('sort_order').notNull().default(0)
 });

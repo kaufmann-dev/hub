@@ -1,4 +1,4 @@
-import { asc, eq, getTableColumns } from 'drizzle-orm';
+import { asc, desc, eq, getTableColumns } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.js';
 import {
 	website,
@@ -56,7 +56,7 @@ export const load: PageServerLoad = async () => {
 			.select()
 			.from(githubProject)
 			.where(eq(githubProject.hidden, false))
-			.orderBy(...projectOrderBy),
+			.orderBy(desc(githubProject.favorite), ...projectOrderBy),
 		db
 			.select()
 			.from(city)

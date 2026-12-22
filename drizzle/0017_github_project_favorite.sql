@@ -1,0 +1,1 @@
+ALTER TABLE "github_project" ADD COLUMN "favorite" boolean DEFAULT false NOT NULL;

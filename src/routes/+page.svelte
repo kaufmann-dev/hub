@@ -13,7 +13,8 @@
 		ShieldOff,
 		Archive,
 		Lock,
-		Globe
+		Globe,
+		Heart
 	} from '@lucide/svelte';
 	import { toggleMode } from 'mode-watcher';
 	import { Input } from '#lib/components/ui/input/index.js';
@@ -482,28 +483,28 @@
 									<GithubMark class="size-4 shrink-0" />
 									<span class="truncate">{project.name}</span>
 								</a>
-								{#if project.archived}
-									<IconTooltip
-										message="Archived repository"
-										data-archived
-										class="-mr-1 text-amber-500"
-									>
-										<Archive class="size-4" />
-									</IconTooltip>
-								{:else if project.dependabotAlerts !== null}
-									{@const DependabotIcon = project.dependabotAlerts ? ShieldCheck : ShieldOff}
-									{@const dependabotLabel = `Dependabot alerts ${project.dependabotAlerts ? 'enabled' : 'disabled'}`}
-									<IconTooltip
-										message={dependabotLabel}
-										data-dependabot-alerts={project.dependabotAlerts ? 'enabled' : 'disabled'}
-										class={[
-											'-mr-1',
-											project.dependabotAlerts ? 'text-emerald-500' : 'text-red-500'
-										]}
-									>
-										<DependabotIcon class="size-4" />
-									</IconTooltip>
-								{/if}
+								<div class="-mr-1 flex shrink-0 items-center">
+									{#if project.favorite}
+										<IconTooltip message="Favorite" class="text-rose-500">
+											<Heart class="size-4 fill-current" />
+										</IconTooltip>
+									{/if}
+									{#if project.archived}
+										<IconTooltip message="Archived repository" data-archived class="text-amber-500">
+											<Archive class="size-4" />
+										</IconTooltip>
+									{:else if project.dependabotAlerts !== null}
+										{@const DependabotIcon = project.dependabotAlerts ? ShieldCheck : ShieldOff}
+										{@const dependabotLabel = `Dependabot alerts ${project.dependabotAlerts ? 'enabled' : 'disabled'}`}
+										<IconTooltip
+											message={dependabotLabel}
+											data-dependabot-alerts={project.dependabotAlerts ? 'enabled' : 'disabled'}
+											class={project.dependabotAlerts ? 'text-emerald-500' : 'text-red-500'}
+										>
+											<DependabotIcon class="size-4" />
+										</IconTooltip>
+									{/if}
+								</div>
 							</div>
 							{#if project.descriptionOverride ?? project.description}
 								<p class="mt-1 line-clamp-2 flex-1 text-sm text-muted-foreground">
