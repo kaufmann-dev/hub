@@ -450,7 +450,7 @@
 					</div>
 				</section>
 			{/each}
-		{:else}
+		{:else if data.websites.length}
 			<section>
 				<p class="text-sm text-muted-foreground">No websites match "{q}".</p>
 			</section>
@@ -549,9 +549,9 @@
 				</p>
 			{:else}
 				<p class="text-sm text-muted-foreground">
-					No projects synced yet. Open
+					No projects to show. Open
 					<a class="underline" href={resolve('admin')}>Admin</a>
-					and run a sync.
+					to sync or unhide projects.
 				</p>
 			{/if}
 		</section>
