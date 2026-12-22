@@ -13,8 +13,7 @@
 		ShieldOff,
 		Archive,
 		Lock,
-		Globe,
-		Heart
+		Globe
 	} from '@lucide/svelte';
 	import { toggleMode } from 'mode-watcher';
 	import { Input } from '#lib/components/ui/input/index.js';
@@ -25,6 +24,7 @@
 	import WeatherIcon from '#lib/components/hub/WeatherIcon.svelte';
 	import GithubMark from '#lib/components/hub/GithubMark.svelte';
 	import WebsiteIcon from '#lib/components/hub/WebsiteIcon.svelte';
+	import FavoriteHearts from '#lib/components/hub/FavoriteHearts.svelte';
 	import ProjectFilters, {
 		type ProjectStatus,
 		type ProjectVisibility
@@ -471,8 +471,14 @@
 				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 					{#each filteredProjects as project (project.id)}
 						<div
-							class="group flex flex-col rounded-xl border bg-card p-4 text-card-foreground hover:border-primary/50"
+							class={[
+								'group relative isolate flex flex-col rounded-xl border bg-card p-4 text-card-foreground',
+								project.favorite
+									? 'border-rose-500/40 hover:border-rose-500/80 dark:border-rose-400/40 dark:hover:border-rose-400/80'
+									: 'hover:border-primary/50'
+							]}
 						>
+							{#if project.favorite}<FavoriteHearts />{/if}
 							<div class="flex items-center justify-between gap-2">
 								<a
 									href={project.url}
@@ -484,11 +490,6 @@
 									<span class="truncate">{project.name}</span>
 								</a>
 								<div class="-mr-1 flex shrink-0 items-center">
-									{#if project.favorite}
-										<IconTooltip message="Favorite" class="text-rose-500">
-											<Heart class="size-4 fill-current" />
-										</IconTooltip>
-									{/if}
 									{#if project.archived}
 										<IconTooltip message="Archived repository" data-archived class="text-amber-500">
 											<Archive class="size-4" />
