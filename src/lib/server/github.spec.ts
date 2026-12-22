@@ -132,6 +132,24 @@ describe('GitHub project sync', () => {
 		]);
 	});
 
+	it('adds a missing scheme to repository homepages', async () => {
+		const homepages = ['example.com', 'http://example.com', ''];
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () =>
+				githubResponse(homepages.map((homepage, index) => ({ ...repo, id: index + 1, homepage })))
+			)
+		);
+
+		await syncGithubProjects();
+
+		expect(mock.upserts).toEqual([
+			expect.objectContaining({ homepage: 'https://example.com' }),
+			expect.objectContaining({ homepage: 'http://example.com' }),
+			expect.objectContaining({ homepage: null })
+		]);
+	});
+
 	it.each([
 		[204, true],
 		[404, false],

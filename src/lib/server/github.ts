@@ -33,12 +33,6 @@ export async function projectsAreStale(maxAgeMs: number): Promise<boolean> {
 	return Date.now() - row.syncedAt.getTime() > maxAgeMs;
 }
 
-/**
- * Fetch the configured account's repos and upsert them by GitHub repo id.
- * Synced fields are overwritten; user override fields are preserved.
- * Returns the number of repos processed. Throws on any failure so callers can
- * report it; concurrent calls share a single in-flight request.
- */
 export function githubReposUrl(username: string, hasToken: boolean): string {
 	if (hasToken) {
 		return 'https://api.github.com/user/repos?per_page=100&sort=updated&visibility=all&affiliation=owner';
@@ -69,6 +63,18 @@ export async function fetchDependabotAlerts(
 	}
 }
 
+/** GitHub stores homepages as typed, sometimes without a scheme, which a link would treat as a path. */
+function homepageUrl(homepage: string | null): string | null {
+	if (!homepage) return null;
+	return /^https?:\/\//i.test(homepage) ? homepage : `https://${homepage}`;
+}
+
+/**
+ * Fetch the configured account's repos and upsert them by GitHub repo id.
+ * Synced fields are overwritten; user override fields are preserved.
+ * Returns the number of repos processed. Throws on any failure so callers can
+ * report it; concurrent calls share a single in-flight request.
+ */
 export async function syncGithubProjects(): Promise<number> {
 	if (inFlight) return inFlight;
 	inFlight = (async () => {
@@ -99,8 +105,7 @@ export async function syncGithubProjects(): Promise<number> {
 				url = next ? next[1] : null;
 			}
 
-			const repos = allRepos;
-			const usable = repos.filter((r) => !r.fork);
+			const usable = allRepos.filter((r) => !r.fork);
 
 			const now = new Date();
 			for (const r of usable) {
@@ -108,42 +113,25 @@ export async function syncGithubProjects(): Promise<number> {
 				// Archived repos show an archive marker instead, so their setting is not fetched.
 				const dependabotAlerts =
 					token && !r.archived ? await fetchDependabotAlerts(r.full_name, headers) : null;
+				const synced = {
+					name: r.name,
+					fullName: r.full_name,
+					url: r.html_url,
+					description: r.description,
+					homepage: homepageUrl(r.homepage),
+					language: r.language,
+					stars: r.stargazers_count,
+					topics: r.topics ?? [],
+					pushedAt: r.pushed_at ? new Date(r.pushed_at) : null,
+					dependabotAlerts,
+					archived: r.archived,
+					private: r.private,
+					syncedAt: now
+				};
 				await db
 					.insert(githubProject)
-					.values({
-						repoId: r.id,
-						name: r.name,
-						fullName: r.full_name,
-						url: r.html_url,
-						description: r.description,
-						homepage: r.homepage || null,
-						language: r.language,
-						stars: r.stargazers_count,
-						topics: r.topics ?? [],
-						pushedAt: r.pushed_at ? new Date(r.pushed_at) : null,
-						dependabotAlerts,
-						archived: r.archived,
-						private: r.private,
-						syncedAt: now
-					})
-					.onConflictDoUpdate({
-						target: githubProject.repoId,
-						set: {
-							name: r.name,
-							fullName: r.full_name,
-							url: r.html_url,
-							description: r.description,
-							homepage: r.homepage || null,
-							language: r.language,
-							stars: r.stargazers_count,
-							topics: r.topics ?? [],
-							pushedAt: r.pushed_at ? new Date(r.pushed_at) : null,
-							dependabotAlerts,
-							archived: r.archived,
-							private: r.private,
-							syncedAt: now
-						}
-					});
+					.values({ repoId: r.id, ...synced })
+					.onConflictDoUpdate({ target: githubProject.repoId, set: synced });
 			}
 
 			const activeIds = usable.map((r) => r.id);
