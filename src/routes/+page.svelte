@@ -140,33 +140,33 @@
 		].filter((group) => group.websites.length > 0)
 	);
 	let visibilityFilter = $state<ProjectVisibility[]>([]);
-	let statusFilter = $state<ProjectStatus[]>([]);
-	const projectFiltersActive = $derived(visibilityFilter.length > 0 || statusFilter.length > 0);
+	// Archived projects stay out of the way until their filter is turned on.
+	let statusFilter = $state<ProjectStatus[]>(['dependabot-on', 'dependabot-off']);
 
 	type ProjectEntry = PageData['projects'][number];
 
-	function projectStatus(p: ProjectEntry): ProjectStatus | null {
-		if (p.archived) return 'archived';
-		if (p.dependabotAlerts === null) return null;
-		return p.dependabotAlerts ? 'dependabot-on' : 'dependabot-off';
+	/** A project whose Dependabot state is unknown needs both Dependabot filters on. */
+	function projectStatuses(p: ProjectEntry): ProjectStatus[] {
+		if (p.archived) return ['archived'];
+		if (p.dependabotAlerts === null) return ['dependabot-on', 'dependabot-off'];
+		return [p.dependabotAlerts ? 'dependabot-on' : 'dependabot-off'];
 	}
 
 	// Empty group = no restriction; OR within a group, AND across groups.
 	function matchesProjectFilters(p: ProjectEntry): boolean {
 		const visibility: ProjectVisibility = p.private ? 'private' : 'public';
 		if (visibilityFilter.length && !visibilityFilter.includes(visibility)) return false;
-		if (!statusFilter.length) return true;
-		const status = projectStatus(p);
-		return status !== null && statusFilter.includes(status);
+		return (
+			!statusFilter.length || projectStatuses(p).every((status) => statusFilter.includes(status))
+		);
 	}
 
-	const filteredProjects = $derived(
-		data.projects.filter(
-			(p) =>
-				matches(p.name, p.descriptionOverride ?? p.description, p.language, p.fullName) &&
-				matchesProjectFilters(p)
+	const searchedProjects = $derived(
+		data.projects.filter((p) =>
+			matches(p.name, p.descriptionOverride ?? p.description, p.language, p.fullName)
 		)
 	);
+	const filteredProjects = $derived(searchedProjects.filter(matchesProjectFilters));
 	const filteredMarkets = $derived(
 		data.markets.filter((m) =>
 			matches(
@@ -544,7 +544,7 @@
 				</div>
 			{:else if data.projects.length}
 				<p class="text-sm text-muted-foreground">
-					{projectFiltersActive
+					{searchedProjects.length
 						? 'No projects match the current filters.'
 						: `No projects match "${q}".`}
 				</p>

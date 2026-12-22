@@ -351,29 +351,26 @@ describe('hub homepage project filters', () => {
 				.click();
 
 		await expect.element(page.getByText('private-on')).toBeInTheDocument();
-		expect(visibleProjects()).toEqual([
-			'private-on',
-			'private-unknown',
-			'public-archived',
-			'public-off'
-		]);
+		expect(visibleProjects()).toEqual(['private-on', 'private-unknown', 'public-off']);
+
+		await toggle('Archived');
+		await expect
+			.poll(visibleProjects)
+			.toEqual(['private-on', 'private-unknown', 'public-archived', 'public-off']);
 
 		await toggle('Private');
 		await expect.poll(visibleProjects).toEqual(['private-on', 'private-unknown']);
 
-		await toggle('Dependabot alerts enabled');
-		await expect.poll(visibleProjects).toEqual(['private-on']);
-
-		await toggle('Archived');
+		await toggle('Dependabot alerts disabled');
 		await expect.poll(visibleProjects).toEqual(['private-on']);
 
 		await toggle('Private');
 		await expect.poll(visibleProjects).toEqual(['private-on', 'public-archived']);
 
 		await toggle('Dependabot alerts enabled');
-		await toggle('Archived');
+		await expect.poll(visibleProjects).toEqual(['public-archived']);
+
 		await toggle('Private');
-		await toggle('Dependabot alerts disabled');
 		await expect
 			.element(page.getByText('No projects match the current filters.'))
 			.toBeInTheDocument();
