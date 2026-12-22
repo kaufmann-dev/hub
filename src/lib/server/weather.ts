@@ -9,26 +9,26 @@ export interface CityWeather {
 }
 
 interface CacheEntry {
-	at: number;
+	expiresAt: number;
 	value: CityWeather | null;
 }
 
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
-const cache = new Map<number, CacheEntry>();
+/** Pause after a failed request, so an outage does not slow down every page load. */
+const RETRY_MS = 60 * 1000;
+const cache = new Map<string, CacheEntry>();
 
 /**
  * Current weather for a city from Open-Meteo (no API key). Cached in-process for
- * ~15 minutes per city. Best-effort: returns null on any failure so the UI can
- * simply omit the weather.
+ * ~15 minutes per location. Best-effort: a failure returns the last known weather,
+ * or null so the UI can simply omit it.
  */
 export async function getWeather(
 	c: Pick<City, 'id' | 'latitude' | 'longitude'>
 ): Promise<CityWeather | null> {
-	const cached = cache.get(c.id);
-	// If cached, fresh, and not null, return it
-	if (cached && Date.now() - cached.at < CACHE_TTL_MS && cached.value !== null) {
-		return cached.value;
-	}
+	const key = `${c.latitude},${c.longitude}`;
+	const cached = cache.get(key);
+	if (cached && Date.now() < cached.expiresAt) return cached.value;
 
 	const url = new URL('https://api.open-meteo.com/v1/forecast');
 	url.searchParams.set('latitude', String(c.latitude));
@@ -59,7 +59,7 @@ export async function getWeather(
 				console.log(
 					`[Weather] Successfully fetched for city ${c.id}: ${value.temperature}${value.unit}, ${value.label}`
 				);
-				cache.set(c.id, { at: Date.now(), value });
+				cache.set(key, { expiresAt: Date.now() + CACHE_TTL_MS, value });
 				return value;
 			} else {
 				console.warn(
@@ -76,11 +76,7 @@ export async function getWeather(
 		console.error(`[Weather] Error fetching for city ${c.id}:`, err);
 	}
 
-	// If fetch failed, fallback to stale cached value if available, rather than returning null
-	if (cached && cached.value !== null) {
-		console.log(`[Weather] Returning stale cached weather for city ${c.id} as fallback.`);
-		return cached.value;
-	}
-
-	return null;
+	const value = cached?.value ?? null;
+	cache.set(key, { expiresAt: Date.now() + RETRY_MS, value });
+	return value;
 }

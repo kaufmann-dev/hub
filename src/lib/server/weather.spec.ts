@@ -4,6 +4,7 @@ import { getWeather } from './weather';
 describe('getWeather', () => {
 	afterEach(() => {
 		vi.unstubAllGlobals();
+		vi.useRealTimers();
 	});
 
 	it('fetches and maps current weather for a city', async () => {
@@ -40,5 +41,38 @@ describe('getWeather', () => {
 		const requestUrl = url as URL;
 		expect(requestUrl.searchParams.get('latitude')).toBe('48.2082');
 		expect(requestUrl.searchParams.get('longitude')).toBe('16.3738');
+	});
+
+	it('caches by location, so a moved city gets its new weather', async () => {
+		const fetchMock = vi.fn(async (input: URL | RequestInfo) => {
+			const temperature = Number((input as URL).searchParams.get('latitude'));
+			return Response.json({ current: { temperature_2m: temperature, weather_code: 0 } });
+		});
+		vi.stubGlobal('fetch', fetchMock);
+
+		expect(await getWeather({ id: 1002, latitude: 20, longitude: 1 })).toMatchObject({
+			temperature: 20
+		});
+		expect(await getWeather({ id: 1002, latitude: 30, longitude: 1 })).toMatchObject({
+			temperature: 30
+		});
+	});
+
+	it('pauses after a failure and then tries again', async () => {
+		vi.useFakeTimers();
+		vi.spyOn(console, 'error').mockImplementation(() => undefined);
+		const fetchMock = vi.fn(async () => {
+			throw new Error('network down');
+		});
+		vi.stubGlobal('fetch', fetchMock);
+		const city = { id: 1003, latitude: 40, longitude: 1 };
+
+		expect(await getWeather(city)).toBeNull();
+		expect(await getWeather(city)).toBeNull();
+		expect(fetchMock).toHaveBeenCalledOnce();
+
+		vi.advanceTimersByTime(60_000);
+		await getWeather(city);
+		expect(fetchMock).toHaveBeenCalledTimes(2);
 	});
 });
