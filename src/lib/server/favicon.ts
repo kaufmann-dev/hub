@@ -295,8 +295,11 @@ export function refreshWebsiteFavicon(websiteId: number, url: string): Promise<b
 				});
 			return true;
 		} catch (error) {
-			await recordFailure(websiteId);
 			console.error(`Favicon refresh error for website ${websiteId}:`, error);
+			// Must not reject: background callers do not await this, and the website may be gone by now.
+			await recordFailure(websiteId).catch((err) =>
+				console.error(`Could not record favicon failure for website ${websiteId}:`, err)
+			);
 			return false;
 		} finally {
 			inFlight.delete(websiteId);

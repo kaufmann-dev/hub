@@ -132,4 +132,13 @@ describe('favicon cache refresh', () => {
 		expect(mock.writes[0]?.values).not.toHaveProperty('data');
 		expect(mock.writes[0]?.set).toEqual({ checkedAt: expect.any(Date) });
 	});
+
+	it('resolves instead of rejecting when the website was deleted meanwhile', async () => {
+		mock.db.insert.mockImplementationOnce(() => {
+			throw new Error('violates foreign key constraint');
+		});
+
+		await expect(refreshWebsiteFavicon(103, 'http://localhost/')).resolves.toBe(false);
+		expect(mock.writes).toHaveLength(0);
+	});
 });

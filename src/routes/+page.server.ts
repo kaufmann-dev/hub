@@ -26,7 +26,9 @@ const FAVICONS_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 export const load: PageServerLoad = async () => {
 	// Best-effort background refresh of GitHub projects; never blocks the response.
-	void syncIfStale(PROJECTS_MAX_AGE_MS);
+	void syncIfStale(PROJECTS_MAX_AGE_MS).catch((err) =>
+		console.error('GitHub stale-check error:', err)
+	);
 	void refreshStaleFavicons(FAVICONS_MAX_AGE_MS).catch((err) =>
 		console.error('Favicon stale-check error:', err)
 	);
