@@ -7,7 +7,8 @@ export const GET: RequestHandler = async ({ cookies, locals, url }) => {
 	let idToken: string;
 	try {
 		idToken = await completeAuthorization(url, cookies);
-	} catch {
+	} catch (err) {
+		console.error('OIDC callback error:', err);
 		redirect(303, '/admin/login?error=oidc');
 	}
 
