@@ -38,15 +38,12 @@
 
 	type AdminTab = 'websites' | 'projects' | 'cities' | 'markets';
 	type WebsiteKind = 'personal' | 'third_party';
-	type ProjectGroup = 'active' | 'inactive';
 	type Row = { id: number };
 	type WebsiteZones = SortZones<WebsiteKind>;
-	type ProjectZones = SortZones<ProjectGroup>;
 	type SortEvent = CustomEvent<DndEvent<AdminSortItem>>;
 
 	const adminTabs = ['websites', 'projects', 'cities', 'markets'] as const;
 	const websiteGroupOrder = ['personal', 'third_party'] as const;
-	const projectGroupOrder = ['active', 'inactive'] as const;
 	const toastIds = {
 		faviconRefresh: 'admin-favicon-refresh',
 		projectSync: 'admin-project-sync',
@@ -64,9 +61,8 @@
 	let cityOrder = $state.raw<number[] | null>(null);
 	let marketOrder = $state.raw<number[] | null>(null);
 	let websiteKindOverrides = $state.raw<Record<string, WebsiteKind>>({});
-	let projectHiddenOverrides = $state.raw<Record<string, boolean>>({});
 	let websiteDraft = $state.raw<WebsiteZones | null>(null);
-	let projectDraft = $state.raw<ProjectZones | null>(null);
+	let projectDraft = $state.raw<AdminSortItem[] | null>(null);
 	let cityDraft = $state.raw<AdminSortItem[] | null>(null);
 	let marketDraft = $state.raw<AdminSortItem[] | null>(null);
 	let activeTab = $derived(normalizeTab(page.url.searchParams.get('tab')));
@@ -106,37 +102,16 @@
 	});
 	let websiteZones = $derived(websiteDraft ?? baseWebsiteZones);
 	let websiteById = $derived(new Map(displayedWebsites.map((site) => [site.id, site])));
-	let displayedProjects = $derived(
-		orderedRows(data.projects, projectOrder).map((project) => ({
-			...project,
-			hidden: projectHiddenFor(project)
-		}))
-	);
+	let displayedProjects = $derived(orderedRows(data.projects, projectOrder));
 	let allHidden = $derived(displayedProjects.every((p) => p.hidden));
-	let activeProjects = $derived(displayedProjects.filter((project) => !project.hidden));
-	let inactiveProjects = $derived(displayedProjects.filter((project) => project.hidden));
-	let projectGroups = $derived([
-		{
-			id: 'active' as const,
-			title: 'Active projects',
-			emptyLabel: 'Drop active projects here'
-		},
-
-		{
-			id: 'inactive' as const,
-			title: 'Inactive projects',
-			emptyLabel: 'Drop inactive projects here'
-		}
-	]);
-	let baseProjectZones = $derived<ProjectZones>({
-		active: toSortItems(activeProjects, (project) => project.name),
-		inactive: toSortItems(
-			inactiveProjects,
-			(project) => project.name,
-			() => true
-		)
-	});
-	let projectZones = $derived(projectDraft ?? baseProjectZones);
+	let projectItems = $derived(
+		projectDraft ??
+			toSortItems(
+				displayedProjects,
+				(project) => project.name,
+				(project) => project.hidden
+			)
+	);
 	let projectById = $derived(new Map(displayedProjects.map((project) => [project.id, project])));
 	let displayedCities = $derived(orderedRows(data.cities, cityOrder));
 	let displayedMarkets = $derived(orderedRows(data.markets, marketOrder));
@@ -193,10 +168,6 @@
 		return websiteKindOverrides[String(site.id)] ?? asWebsiteKind(site.kind);
 	}
 
-	function projectHiddenFor(project: PageData['projects'][number]): boolean {
-		return projectHiddenOverrides[String(project.id)] ?? project.hidden;
-	}
-
 	function websiteKindById(overrides = websiteKindOverrides): Record<string, WebsiteKind> {
 		return Object.fromEntries(
 			data.websites.map((site) => [
@@ -206,20 +177,11 @@
 		);
 	}
 
-	function projectHiddenById(overrides = projectHiddenOverrides): Record<string, boolean> {
-		return Object.fromEntries(
-			data.projects.map((project) => [
-				String(project.id),
-				overrides[String(project.id)] ?? project.hidden
-			])
-		);
-	}
-
 	function currentIds(type: AdminTab): number[] {
 		if (type === 'websites') {
 			return [...personalWebsites, ...thirdPartyWebsites].map((row) => row.id);
 		}
-		if (type === 'projects') return [...activeProjects, ...inactiveProjects].map((row) => row.id);
+		if (type === 'projects') return displayedProjects.map((row) => row.id);
 		if (type === 'markets') return displayedMarkets.map((row) => row.id);
 		return displayedCities.map((row) => row.id);
 	}
@@ -236,21 +198,9 @@
 		}
 	}
 
-	function reorderBody(
-		type: AdminTab,
-		ids: number[],
-		websiteKinds = websiteKindOverrides,
-		projectHidden = projectHiddenOverrides
-	) {
+	function reorderBody(type: AdminTab, ids: number[], websiteKinds = websiteKindOverrides) {
 		if (type === 'websites') return { type, ids, kindById: websiteKindById(websiteKinds) };
-		if (type === 'projects') return { type, ids, hiddenById: projectHiddenById(projectHidden) };
 		return { type, ids };
-	}
-
-	function clearProjectOverrides() {
-		projectHiddenOverrides = {};
-		projectOrder = null;
-		projectDraft = null;
 	}
 
 	function clearDraft(type: AdminTab) {
@@ -263,16 +213,12 @@
 	async function persistReorder(
 		type: AdminTab,
 		nextIds: number[],
-		nextWebsiteKinds = websiteKindById(),
-		nextProjectHidden = projectHiddenById()
+		nextWebsiteKinds = websiteKindById()
 	) {
 		const previousIds = currentIds(type);
 		const previousWebsiteKindOverrides = websiteKindOverrides;
-		const previousProjectHiddenOverrides = projectHiddenOverrides;
 		const orderChanged = !sameOrder(previousIds, nextIds);
-		const groupChanged =
-			(type === 'websites' && !sameRecord(websiteKindById(), nextWebsiteKinds)) ||
-			(type === 'projects' && !sameRecord(projectHiddenById(), nextProjectHidden));
+		const groupChanged = type === 'websites' && !sameRecord(websiteKindById(), nextWebsiteKinds);
 
 		if (!orderChanged && !groupChanged) {
 			clearDraft(type);
@@ -281,20 +227,18 @@
 
 		setOrder(type, nextIds);
 		if (type === 'websites') websiteKindOverrides = nextWebsiteKinds;
-		if (type === 'projects') projectHiddenOverrides = nextProjectHidden;
 		savingReorder = type;
 		try {
 			const response = await fetch('/admin/api/reorder', {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify(reorderBody(type, nextIds, nextWebsiteKinds, nextProjectHidden))
+				body: JSON.stringify(reorderBody(type, nextIds, nextWebsiteKinds))
 			});
 
 			if (!response.ok) throw new Error('Reorder failed');
 		} catch {
 			setOrder(type, previousIds);
 			websiteKindOverrides = previousWebsiteKindOverrides;
-			projectHiddenOverrides = previousProjectHiddenOverrides;
 			toast.error('Order could not be saved. The previous order was restored.', {
 				id: toastIds.reorder
 			});
@@ -310,26 +254,11 @@
 		return next;
 	}
 
-	function updateProjectDraft(group: ProjectGroup, items: AdminSortItem[]): ProjectZones {
-		const next = replaceZone(projectDraft ?? projectZones, group, items);
-		projectDraft = next;
-		return next;
-	}
-
 	function commitWebsites(zones: WebsiteZones) {
 		void persistReorder(
 			'websites',
 			flattenZoneIds(zones, websiteGroupOrder),
 			groupValueById(zones, { personal: 'personal', third_party: 'third_party' })
-		);
-	}
-
-	function commitProjects(zones: ProjectZones) {
-		void persistReorder(
-			'projects',
-			flattenZoneIds(zones, projectGroupOrder),
-			websiteKindById(),
-			groupValueById(zones, { active: false, inactive: true })
 		);
 	}
 
@@ -353,23 +282,23 @@
 		}
 	}
 
-	function handleProjectConsider(group: ProjectGroup, event: SortEvent) {
-		const zones = updateProjectDraft(group, event.detail.items);
+	function handleProjectConsider(event: SortEvent) {
+		projectDraft = [...event.detail.items];
 		const { source, trigger } = event.detail.info;
 		if (trigger === TRIGGERS.DRAG_STARTED) toast.dismiss(toastIds.reorder);
 		if (source === SOURCES.KEYBOARD && trigger === TRIGGERS.DRAG_STOPPED) {
-			commitProjects(zones);
+			void persistReorder('projects', flattenZoneIds({ projects: projectDraft }, ['projects']));
 		}
 	}
 
-	function handleProjectFinalize(group: ProjectGroup, event: SortEvent) {
-		const zones = updateProjectDraft(group, event.detail.items);
+	function handleProjectFinalize(event: SortEvent) {
+		projectDraft = [...event.detail.items];
 		const { source, trigger } = event.detail.info;
 		if (source !== SOURCES.POINTER) return;
 		if (trigger === TRIGGERS.DROPPED_OUTSIDE_OF_ANY) {
 			projectDraft = null;
 		} else if (trigger === TRIGGERS.DROPPED_INTO_ZONE) {
-			commitProjects(zones);
+			void persistReorder('projects', flattenZoneIds({ projects: projectDraft }, ['projects']));
 		}
 	}
 
@@ -551,16 +480,7 @@
 			<!-- Projects -->
 			<Tabs.Content value="projects" class="space-y-3">
 				<div class="flex flex-wrap items-center justify-end gap-3">
-					<form
-						method="POST"
-						action="?/setAllProjectsHidden"
-						use:enhance={() => {
-							return async ({ update }) => {
-								await update({ navigate: false });
-								clearProjectOverrides();
-							};
-						}}
-					>
+					<form method="POST" action="?/setAllProjectsHidden" use:enhance={stayOnPage}>
 						<input type="hidden" name="hidden" value={(!allHidden).toString()} />
 						<Button type="submit" variant="outline" size="sm">
 							{#if allHidden}
@@ -576,7 +496,7 @@
 						use:enhance={() => {
 							return async ({ result, update }) => {
 								await update({ navigate: false });
-								clearProjectOverrides();
+								projectOrder = null;
 								if (result.type === 'success') toast.success('Project order reset.');
 								else toast.error('Resetting the project order failed.');
 							};
@@ -621,102 +541,77 @@
 						</Button>
 					</form>
 				</div>
-				<div class="space-y-5">
-					{#each projectGroups as group (group.id)}
-						<section class="space-y-3" aria-labelledby={`projects-${group.id}`}>
-							<h2
-								id={`projects-${group.id}`}
-								class="text-sm font-semibold tracking-wide text-muted-foreground uppercase"
-							>
-								{group.title}
-							</h2>
-							<AdminSortableList
-								items={projectZones[group.id]}
-								label={group.title}
-								zoneType="admin-projects"
-								disabled={savingReorder === 'projects'}
-								emptyLabel={group.emptyLabel}
-								onConsider={(event) => handleProjectConsider(group.id, event)}
-								onFinalize={(event) => handleProjectFinalize(group.id, event)}
-							>
-								{#snippet row(item)}
-									{@const project = projectById.get(item.rowId)}
-									{#if project}
-										<div class="min-w-0 flex-1">
-											<div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
-												{project.name}
-												<span class="inline-flex items-center gap-1 text-xs text-muted-foreground">
-													<Star class="size-3" />{project.stars}
-												</span>
-												{#if project.language}<Badge variant="secondary">
-														{project.language}
-													</Badge>{/if}
-												{#if project.archived}
-													<Badge
-														variant="outline"
-														class="border-amber-500/40 text-amber-600 dark:text-amber-400"
-													>
-														<Archive class="size-3" />Archived
-													</Badge>
-												{/if}
-												{#if project.private}
-													<Badge variant="outline"><Lock class="size-3" />Private</Badge>
-												{/if}
-											</div>
-											<div class="truncate text-sm text-muted-foreground">
-												{project.descriptionOverride ?? project.description ?? '—'}
-											</div>
-										</div>
-										<form method="POST" action="?/toggleProjectFavorite" use:enhance={stayOnPage}>
-											<input type="hidden" name="id" value={project.id} />
-											<input type="hidden" name="favorite" value={(!project.favorite).toString()} />
-											<Button
-												type="submit"
-												variant="ghost"
-												size="icon"
-												aria-label={project.favorite ? 'Remove from favorites' : 'Add to favorites'}
-											>
-												<Heart
-													class={['size-4', project.favorite && 'fill-current text-rose-500']}
-												/>
-											</Button>
-										</form>
-										<form
-											method="POST"
-											action="?/toggleProjectHidden"
-											use:enhance={() => {
-												return async ({ update }) => {
-													await update({ navigate: false });
-													clearProjectOverrides();
-												};
-											}}
+				<AdminSortableList
+					items={projectItems}
+					label="Projects"
+					zoneType="admin-projects"
+					disabled={savingReorder === 'projects'}
+					emptyLabel="No projects synced yet"
+					onConsider={handleProjectConsider}
+					onFinalize={handleProjectFinalize}
+				>
+					{#snippet row(item)}
+						{@const project = projectById.get(item.rowId)}
+						{#if project}
+							<div class="min-w-0 flex-1">
+								<div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+									{project.name}
+									<span class="inline-flex items-center gap-1 text-xs text-muted-foreground">
+										<Star class="size-3" />{project.stars}
+									</span>
+									{#if project.language}<Badge variant="secondary">
+											{project.language}
+										</Badge>{/if}
+									{#if project.archived}
+										<Badge
+											variant="outline"
+											class="border-amber-500/40 text-amber-600 dark:text-amber-400"
 										>
-											<input type="hidden" name="id" value={project.id} />
-											<input type="hidden" name="hidden" value={(!project.hidden).toString()} />
-											<Button
-												type="submit"
-												variant="ghost"
-												size="icon"
-												aria-label={project.hidden ? 'Show' : 'Hide'}
-											>
-												{#if project.hidden}<EyeOff class="size-4" />{:else}<Eye
-														class="size-4"
-													/>{/if}
-											</Button>
-										</form>
-										<a
-											href={resolve(`admin/projects/${project.id}`)}
-											class={buttonVariants({ variant: 'ghost', size: 'icon' })}
-											aria-label="Edit"
-										>
-											<Pencil class="size-4" />
-										</a>
+											<Archive class="size-3" />Archived
+										</Badge>
 									{/if}
-								{/snippet}
-							</AdminSortableList>
-						</section>
-					{/each}
-				</div>
+									{#if project.private}
+										<Badge variant="outline"><Lock class="size-3" />Private</Badge>
+									{/if}
+								</div>
+								<div class="truncate text-sm text-muted-foreground">
+									{project.descriptionOverride ?? project.description ?? '—'}
+								</div>
+							</div>
+							<form method="POST" action="?/toggleProjectFavorite" use:enhance={stayOnPage}>
+								<input type="hidden" name="id" value={project.id} />
+								<input type="hidden" name="favorite" value={(!project.favorite).toString()} />
+								<Button
+									type="submit"
+									variant="ghost"
+									size="icon"
+									aria-label={project.favorite ? 'Remove from favorites' : 'Add to favorites'}
+								>
+									<Heart class={['size-4', project.favorite && 'fill-current text-rose-500']} />
+								</Button>
+							</form>
+							<form method="POST" action="?/toggleProjectHidden" use:enhance={stayOnPage}>
+								<input type="hidden" name="id" value={project.id} />
+								<input type="hidden" name="hidden" value={(!project.hidden).toString()} />
+								<Button
+									type="submit"
+									variant="ghost"
+									size="icon"
+									aria-label={project.hidden ? 'Show' : 'Hide'}
+								>
+									{#if project.hidden}<EyeOff class="size-4" />{:else}<Eye class="size-4" />{/if}
+								</Button>
+							</form>
+							<a
+								href={resolve(`admin/projects/${project.id}`)}
+								class={buttonVariants({ variant: 'ghost', size: 'icon' })}
+								aria-label="Edit"
+							>
+								<Pencil class="size-4" />
+							</a>
+						{/if}
+					{/snippet}
+				</AdminSortableList>
 			</Tabs.Content>
 
 			<!-- Cities -->

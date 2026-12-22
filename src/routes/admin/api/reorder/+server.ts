@@ -19,8 +19,7 @@ const reorderSchema = z
 		z
 			.object({
 				type: z.literal('projects'),
-				ids: idsSchema,
-				hiddenById: z.record(z.string(), z.boolean())
+				ids: idsSchema
 			})
 			.strict(),
 		z
@@ -51,14 +50,6 @@ const reorderSchema = z
 				code: 'custom',
 				path: ['kindById'],
 				message: 'Website kinds must match submitted IDs'
-			});
-		}
-
-		if (data.type === 'projects' && !sameIdKeys(data.hiddenById, ids)) {
-			ctx.addIssue({
-				code: 'custom',
-				path: ['hiddenById'],
-				message: 'Project visibility values must match submitted IDs'
 			});
 		}
 	});
@@ -128,8 +119,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 				const kind = data.kindById[String(id)];
 				await tx.update(website).set({ sortOrder, kind }).where(eq(website.id, id));
 			} else if (data.type === 'projects') {
-				const hidden = data.hiddenById[String(id)];
-				await tx.update(githubProject).set({ sortOrder, hidden }).where(eq(githubProject.id, id));
+				await tx.update(githubProject).set({ sortOrder }).where(eq(githubProject.id, id));
 			} else if (data.type === 'markets') {
 				await tx.update(marketWatchlist).set({ sortOrder }).where(eq(marketWatchlist.id, id));
 			} else {

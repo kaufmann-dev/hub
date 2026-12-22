@@ -77,10 +77,9 @@ describe('POST /admin/api/reorder', () => {
 			}
 		],
 		['invalid website kind', { type: 'websites', ids: [1, 2, 3], kindById: { 1: 'blog' } }],
-		['missing project visibility', { type: 'projects', ids: [1, 2, 3] }],
 		[
-			'incomplete project visibility',
-			{ type: 'projects', ids: [1, 2, 3], hiddenById: { 1: false, 2: true } }
+			'visibility in a project order',
+			{ type: 'projects', ids: [1, 2, 3], hiddenById: { 1: true } }
 		],
 		['ids not matching the selected table', { type: 'cities', ids: [1, 2, 4] }]
 	])('returns 400 for %s', async (_name, body) => {
@@ -124,24 +123,12 @@ describe('POST /admin/api/reorder', () => {
 		]);
 	});
 
-	it('updates project order and hidden values together', async () => {
+	it('updates project order without touching visibility', async () => {
 		mock.state.currentIds = [7, 8, 9];
 
-		const response = await POST(
-			createEvent({
-				type: 'projects',
-				ids: [8, 9, 7],
-				hiddenById: { 7: true, 8: false, 9: true }
-			})
-		);
+		const response = await POST(createEvent({ type: 'projects', ids: [8, 9, 7] }));
 
 		expect(response.status).toBe(200);
-		await expect(response.json()).resolves.toEqual({ success: true });
-		expect(mock.db.transaction).toHaveBeenCalledTimes(1);
-		expect(mock.state.updates).toEqual([
-			{ sortOrder: 0, hidden: false },
-			{ sortOrder: 1, hidden: true },
-			{ sortOrder: 2, hidden: true }
-		]);
+		expect(mock.state.updates).toEqual([{ sortOrder: 0 }, { sortOrder: 1 }, { sortOrder: 2 }]);
 	});
 });
