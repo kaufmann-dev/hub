@@ -17,17 +17,17 @@ Requires Node 26, pnpm 12, and PostgreSQL.
    ```bash
    podman run --name postgres-sveltekit \
      -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=hub \
-     -p 5432:5432 -v postgres-sveltekit-data:/var/lib/postgresql/data \
+     -p 5432:5432 -v postgres-sveltekit-data:/var/lib/postgresql \
      -d postgres:18-alpine
    ```
 
 2. Copy `.env.example` to `.env`, set `DATABASE_URL="postgres://postgres:postgres@localhost:5432/hub"`,
    and fill in the OIDC variables (see [Environment](#environment)).
-3. Install dependencies, apply the schema, seed initial data, and start the dev server:
+3. Install dependencies, apply the migrations, seed initial data, and start the dev server:
 
    ```bash
    pnpm install
-   pnpm db:push
+   pnpm db:migrate
    pnpm db:seed
    pnpm dev
    ```
@@ -42,7 +42,7 @@ canonical exchange catalog is migration-managed and does not rely on `pnpm db:se
 | `pnpm lint`        | Run Prettier and ESLint checks           |
 | `pnpm test`        | Run Vitest unit tests                    |
 | `pnpm build`       | Build production app (`build/`)          |
-| `pnpm db:push`     | Push Drizzle schema to dev database      |
+| `pnpm db:migrate`  | Apply migrations to the dev database     |
 | `pnpm db:generate` | Generate SQL migrations in `drizzle/`    |
 | `pnpm db:seed`     | Seed websites and cities (idempotent)    |
 | `pnpm db:studio`   | Open Drizzle Studio                      |
