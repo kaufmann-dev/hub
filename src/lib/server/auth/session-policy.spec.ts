@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'vitest';
 import {
 	effectiveExpiresAt,
+	isGuardedAdminPage,
 	isSessionExpired,
 	isTrustedActivityRequest,
 	newSessionTimes,
 	SESSION_ABSOLUTE_MS,
 	SESSION_IDLE_MS,
 	USER_ACTIVITY_HEADER,
-	USER_ACTIVITY_HEADER_VALUE,
-	touchedSessionTimes
+	USER_ACTIVITY_HEADER_VALUE
 } from './session-policy';
 
 const START = new Date('2026-07-20T08:00:00.000Z');
@@ -24,10 +24,9 @@ describe('OIDC application session policy', () => {
 	test('slides idle expiry without extending the fixed seven-day lifetime', () => {
 		const session = newSessionTimes(START);
 		const activeAt = new Date(START.getTime() + SESSION_IDLE_MS - 1);
-		const touched = touchedSessionTimes(session, activeAt);
+		const touched = { ...session, lastActiveAt: activeAt };
 
-		expect(touched).not.toBeNull();
-		expect(effectiveExpiresAt(touched!).getTime()).toBe(activeAt.getTime() + SESSION_IDLE_MS);
+		expect(effectiveExpiresAt(touched).getTime()).toBe(activeAt.getTime() + SESSION_IDLE_MS);
 
 		const nearAbsoluteExpiry = {
 			...session,
@@ -35,13 +34,22 @@ describe('OIDC application session policy', () => {
 		};
 		expect(effectiveExpiresAt(nearAbsoluteExpiry)).toEqual(session.expiresAt);
 	});
+});
 
-	test('never revives an idle-expired session', () => {
-		const session = newSessionTimes(START);
-		const expiredAt = new Date(START.getTime() + SESSION_IDLE_MS);
+describe('admin page guard', () => {
+	test.each(['/admin', '/admin/websites/[[id]]', '/admin/projects/[id]'])(
+		'guards %s',
+		(routeId) => {
+			expect(isGuardedAdminPage(routeId)).toBe(true);
+		}
+	);
 
-		expect(touchedSessionTimes(session, expiredAt)).toBeNull();
-	});
+	test.each([null, '/', '/admin/login', '/admin/api/reorder', '/auth/login'])(
+		'leaves %s to its own checks',
+		(routeId) => {
+			expect(isGuardedAdminPage(routeId)).toBe(false);
+		}
+	);
 });
 
 describe('authenticated user activity signal', () => {

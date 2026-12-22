@@ -37,6 +37,15 @@ export function touchedSessionTimes(session: SessionTimes, now: Date): SessionTi
 }
 
 /**
+ * Admin pages and their actions, which need a session. This is checked in the `handle` hook because
+ * a data request can skip layout loads. Admin API routes answer with their own 403 instead.
+ */
+export function isGuardedAdminPage(routeId: string | null): boolean {
+	if (routeId !== '/admin' && !routeId?.startsWith('/admin/')) return false;
+	return routeId !== '/admin/login' && !routeId.startsWith('/admin/api/');
+}
+
+/**
  * Idle timeout resets only on this explicit, same-origin, user-driven signal —
  * never on navigation, polling, prefetch, or other passive traffic.
  */
