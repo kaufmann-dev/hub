@@ -64,7 +64,6 @@ const reorderSchema = z
 	});
 
 type ReorderType = z.infer<typeof reorderSchema>['type'];
-type SortOrderClient = Pick<typeof db, 'update'>;
 
 function sameIdSet(submitted: number[], current: number[]): boolean {
 	if (submitted.length !== current.length) return false;
@@ -99,30 +98,6 @@ async function currentIdsFor(type: ReorderType): Promise<number[]> {
 	return rows.map((row) => row.id);
 }
 
-async function setSortOrder(
-	tx: SortOrderClient,
-	type: ReorderType,
-	id: number,
-	sortOrder: number
-): Promise<void> {
-	if (type === 'websites') {
-		await tx.update(website).set({ sortOrder }).where(eq(website.id, id));
-		return;
-	}
-
-	if (type === 'projects') {
-		await tx.update(githubProject).set({ sortOrder }).where(eq(githubProject.id, id));
-		return;
-	}
-
-	if (type === 'markets') {
-		await tx.update(marketWatchlist).set({ sortOrder }).where(eq(marketWatchlist.id, id));
-		return;
-	}
-
-	await tx.update(city).set({ sortOrder }).where(eq(city.id, id));
-}
-
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.isAdmin) {
 		return Response.json({ error: 'Forbidden' }, { status: 403 });
@@ -140,7 +115,8 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		return Response.json({ error: 'Invalid reorder request' }, { status: 400 });
 	}
 
-	const { type, ids } = parsed.data;
+	const { data } = parsed;
+	const { type, ids } = data;
 	const currentIds = await currentIdsFor(type);
 	if (!sameIdSet(ids, currentIds)) {
 		return Response.json({ error: 'Submitted ids do not match current rows' }, { status: 400 });
@@ -148,23 +124,17 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	await db.transaction(async (tx) => {
 		for (const [sortOrder, id] of ids.entries()) {
-			if (parsed.data.type === 'websites') {
-				await tx
-					.update(website)
-					.set({ sortOrder, kind: parsed.data.kindById[String(id)] })
-					.where(eq(website.id, id));
-				continue;
+			if (data.type === 'websites') {
+				const kind = data.kindById[String(id)];
+				await tx.update(website).set({ sortOrder, kind }).where(eq(website.id, id));
+			} else if (data.type === 'projects') {
+				const hidden = data.hiddenById[String(id)];
+				await tx.update(githubProject).set({ sortOrder, hidden }).where(eq(githubProject.id, id));
+			} else if (data.type === 'markets') {
+				await tx.update(marketWatchlist).set({ sortOrder }).where(eq(marketWatchlist.id, id));
+			} else {
+				await tx.update(city).set({ sortOrder }).where(eq(city.id, id));
 			}
-
-			if (parsed.data.type === 'projects') {
-				await tx
-					.update(githubProject)
-					.set({ sortOrder, hidden: parsed.data.hiddenById[String(id)] })
-					.where(eq(githubProject.id, id));
-				continue;
-			}
-
-			await setSortOrder(tx, type, id, sortOrder);
 		}
 	});
 
