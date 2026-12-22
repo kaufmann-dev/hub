@@ -172,8 +172,8 @@
 				m.title,
 				m.city,
 				m.country,
-				m.currentStatus,
-				m.countdownLabel,
+				liveStatus(m, now),
+				liveCountdown(m, now),
 				m.hoursLabel,
 				m.supplementalDetail
 			)
