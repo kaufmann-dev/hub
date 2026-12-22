@@ -448,7 +448,7 @@
 
 			<!-- Websites -->
 			<Tabs.Content value="websites" class="space-y-3">
-				<div class="flex items-center justify-end gap-3">
+				<div class="flex flex-wrap items-center justify-end gap-3">
 					<form
 						method="POST"
 						action="?/refreshFavicons"
@@ -550,7 +550,7 @@
 
 			<!-- Projects -->
 			<Tabs.Content value="projects" class="space-y-3">
-				<div class="flex items-center justify-end gap-3">
+				<div class="flex flex-wrap items-center justify-end gap-3">
 					<form
 						method="POST"
 						action="?/setAllProjectsHidden"
@@ -643,7 +643,7 @@
 									{@const project = projectById.get(item.rowId)}
 									{#if project}
 										<div class="min-w-0 flex-1">
-											<div class="flex items-center gap-2 font-medium">
+											<div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
 												{project.name}
 												<span class="inline-flex items-center gap-1 text-xs text-muted-foreground">
 													<Star class="size-3" />{project.stars}
@@ -776,7 +776,7 @@
 
 			<!-- Markets -->
 			<Tabs.Content value="markets" class="space-y-3">
-				<div class="flex items-center justify-end gap-3">
+				<div class="flex flex-wrap items-center justify-end gap-3">
 					<form
 						method="POST"
 						action="?/importSupportedMarkets"
