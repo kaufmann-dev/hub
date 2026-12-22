@@ -18,7 +18,7 @@ export const load: PageServerLoad = async () => {
 		db
 			.select()
 			.from(githubProject)
-			.orderBy(asc(githubProject.hidden), ...projectOrderBy),
+			.orderBy(...projectOrderBy),
 		db.select().from(city).orderBy(asc(city.sortOrder), asc(city.name)),
 		getConfiguredMarkets(),
 		getSupportedMarkets()
