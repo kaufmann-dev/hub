@@ -1,4 +1,3 @@
-import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import tailwindcss from '@tailwindcss/vite';
@@ -27,8 +26,7 @@ export default defineConfig({
 			adapter: adapter(),
 			// Public origin behind the reverse proxy; used for CSRF checks and request URLs.
 			paths: { origin: process.env.ORIGIN || undefined }
-		}),
-		paraglideVitePlugin({ project: './project.inlang', outdir: './src/lib/paraglide' })
+		})
 	],
 	test: {
 		expect: { requireAssertions: true },

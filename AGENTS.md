@@ -36,8 +36,8 @@ pnpm drizzle-kit migrate     # Execute migrations
 - **Database**: Drizzle with PostgreSQL
 - **Auth**: OIDC (Pocket ID) admin gate via `openid-client` in `src/lib/server/auth/`.
 - **Forms**: Superforms and Zod
-- **Email**: Resend and `better-svelte-email`
-- **i18n**: Paraglide
+- **Email** (not installed, add when needed): Resend and `better-svelte-email`
+- **i18n** (not installed, add when needed): Paraglide
 - **Testing**: Vitest
 
 Do not use frameworks or libraries just because they are installed. Keep optional infrastructure out of the project until its feature is being implemented.
