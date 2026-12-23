@@ -14,77 +14,77 @@
 [data-accent="neutral"] {
   --brand-light: #191919;
   --brand-light-text: #ffffff;
-  --brand-light-hover: #333333;
+  --brand-light-hover: #404040;
   --brand-dark: #f4f4f4;
   --brand-dark-text: #0e0e0e;
-  --brand-dark-hover: #dddddd;
+  --brand-dark-hover: #d0d0d0;
   --brand-bg: #0e0e0e;
 }
 
 [data-accent="blue"] {
   --brand-light: #0376d9;
   --brand-light-text: #ffffff;
-  --brand-light-hover: #0062ce;
+  --brand-light-hover: #004eb6;
   --brand-dark: #2191ff;
   --brand-dark-text: #0c0e11;
-  --brand-dark-hover: #2da4ff;
+  --brand-dark-hover: #5cb8ff;
   --brand-bg: #0c0e11;
 }
 
 [data-accent="teal"] {
   --brand-light: #00cce6;
   --brand-light-text: #0b0f10;
-  --brand-light-hover: #00b7d5;
+  --brand-light-hover: #00a7c1;
   --brand-dark: #04daf4;
   --brand-dark-text: #0b0f10;
-  --brand-dark-hover: #3defff;
+  --brand-dark-hover: #80f8ff;
   --brand-bg: #0b0f10;
 }
 
 [data-accent="green"] {
   --brand-light: #05bd3b;
   --brand-light-text: #0c0f0c;
-  --brand-light-hover: #00a833;
+  --brand-light-hover: #009727;
   --brand-dark: #0acc48;
   --brand-dark-text: #0c0f0c;
-  --brand-dark-hover: #00e350;
+  --brand-dark-hover: #00f657;
   --brand-bg: #0c0f0c;
 }
 
 [data-accent="yellow"] {
   --brand-light: #f6c903;
   --brand-light-text: #0f0e0b;
-  --brand-light-hover: #eeb300;
+  --brand-light-hover: #dba300;
   --brand-dark: #f7c900;
   --brand-dark-text: #0f0e0b;
-  --brand-dark-hover: #ffe000;
+  --brand-dark-hover: #fff04d;
   --brand-bg: #0f0e0b;
 }
 
 [data-accent="orange"] {
   --brand-light: #f86c00;
   --brand-light-text: #110d0b;
-  --brand-light-hover: #ed5500;
+  --brand-light-hover: #df4f00;
   --brand-dark: #ff7100;
   --brand-dark-text: #110d0b;
-  --brand-dark-hover: #ff870e;
+  --brand-dark-hover: #ff9e45;
   --brand-bg: #110d0b;
 }
 
 [data-accent="pink"] {
   --brand-light: #dc0082;
   --brand-light-text: #ffffff;
-  --brand-light-hover: #c00076;
+  --brand-light-hover: #aa006a;
   --brand-dark: #f50091;
   --brand-dark-text: #100d0e;
-  --brand-dark-hover: #ff37b0;
+  --brand-dark-hover: #ff66bc;
   --brand-bg: #100d0e;
 }
 
 [data-accent="purple"] {
   --brand-light: #7700c7;
   --brand-light-text: #ffffff;
-  --brand-light-hover: #5f00af;
+  --brand-light-hover: #4f0099;
   --brand-dark: #9817fe;
   --brand-dark-text: #ffffff;
   --brand-dark-hover: #b420ff;
