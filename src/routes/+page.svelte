@@ -383,12 +383,14 @@
 									target="_blank"
 									rel="noopener noreferrer"
 									class={[
-										'flex h-full items-center gap-3 rounded-lg py-3 pl-4 -outline-offset-2',
+										'flex h-full gap-3 rounded-lg -outline-offset-2',
 										site.kind === 'personal' ? 'pr-12' : 'pr-4'
 									]}
 								>
-									<WebsiteIcon lightSrc={favicon.light} darkSrc={favicon.dark} />
-									<span class="min-w-0 flex-1">
+									<span class="flex w-11 shrink-0 items-center justify-center rounded-l-lg bg-tint">
+										<WebsiteIcon lightSrc={favicon.light} darkSrc={favicon.dark} />
+									</span>
+									<span class="min-w-0 flex-1 self-center py-3">
 										<span class="flex items-center gap-1.5 font-medium">
 											<span class="truncate">{site.title}</span>
 											<ExternalLink

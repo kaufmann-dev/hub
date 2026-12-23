@@ -121,6 +121,7 @@
   --selected: var(--primary-soft);
   --selected-foreground: var(--foreground);
   --border-soft: color-mix(in srgb, var(--border) 60%, var(--background)); /* inside dense tables */
+  --tint: color-mix(in srgb, var(--foreground) 7%, transparent); /* sets a part of a card apart */
 
   --success-tag: oklch(var(--tag-tone) 160);
   --success-tag-foreground: oklch(var(--tag-text-tone) 160);
