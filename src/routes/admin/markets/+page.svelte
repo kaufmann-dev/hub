@@ -29,7 +29,7 @@
 		<AdminPanel title="Add market" backHref={resolve('admin?tab=markets')}>
 			{#if data.availableMarkets.length}
 				<form method="POST" {@attach fromAction(enhance)}>
-					<div class="space-y-4 p-4">
+					<div class="space-y-5 px-6 py-4">
 						<Form.Field {form} name="supportedMarketId">
 							<Form.Control>
 								{#snippet children({ props })}
@@ -57,19 +57,19 @@
 							<Form.FieldErrors />
 						</Form.Field>
 					</div>
-					<div class="flex justify-end gap-2 border-t px-4 py-3">
-						<a href={resolve('admin?tab=markets')} class={buttonVariants({ variant: 'outline' })}>
+					<div class="flex justify-end gap-2 px-6 pt-2 pb-6">
+						<a href={resolve('admin?tab=markets')} class={buttonVariants({ variant: 'secondary' })}>
 							Cancel
 						</a>
 						<Form.Button>Create</Form.Button>
 					</div>
 				</form>
 			{:else}
-				<p class="p-4 text-muted-foreground">
+				<p class="px-6 py-4 text-muted-foreground">
 					All canonical exchanges are already configured in the watchlist.
 				</p>
-				<div class="flex justify-end gap-2 border-t px-4 py-3">
-					<a href={resolve('admin?tab=markets')} class={buttonVariants({ variant: 'outline' })}>
+				<div class="flex justify-end gap-2 px-6 pt-2 pb-6">
+					<a href={resolve('admin?tab=markets')} class={buttonVariants({ variant: 'secondary' })}>
 						Back to markets
 					</a>
 				</div>

@@ -23,7 +23,7 @@
 		{sideOffset}
 		{align}
 		class={cn(
-			'z-50 w-(--bits-dropdown-menu-anchor-width) min-w-32 overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground outline-none data-closed:overflow-hidden',
+			'z-50 w-(--bits-dropdown-menu-anchor-width) min-w-32 overflow-x-hidden overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground outline-none data-closed:overflow-hidden',
 			className
 		)}
 		{...restProps}

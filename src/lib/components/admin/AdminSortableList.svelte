@@ -73,7 +73,7 @@
 		{#each items as item (item.id)}
 			<li
 				class={[
-					'relative flex items-center rounded-lg border bg-card py-2 pr-1 pl-12 sm:gap-1 sm:pr-2',
+					'relative flex items-center rounded-lg border border-transparent bg-card py-2 pr-1 pl-12 sm:gap-1 sm:pr-2',
 					item.hidden && !item.isDndShadowItem && 'opacity-50',
 					item.isDndShadowItem && 'border-dashed border-ring bg-selected'
 				]}
@@ -108,7 +108,8 @@
 </div>
 
 <style>
-	:global(.admin-sort-drop-target) {
+	/* Only an empty list needs it: elsewhere the dashed row shows the drop position. */
+	:global(.admin-sort-drop-target:not(:has(> li))) {
 		background: var(--muted);
 	}
 

@@ -27,7 +27,7 @@
 		{preventScroll}
 		data-slot="select-content"
 		class={cn(
-			'relative isolate z-50 min-w-36 overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground',
+			'relative isolate z-50 min-w-36 overflow-x-hidden overflow-y-auto rounded-lg border bg-popover text-popover-foreground',
 			className
 		)}
 		{...restProps}

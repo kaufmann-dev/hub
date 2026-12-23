@@ -12,6 +12,6 @@
 <MenubarPrimitive.SubContent
 	bind:ref
 	data-slot="menubar-sub-content"
-	class={cn('min-w-32 rounded-md border bg-popover p-1 text-popover-foreground', className)}
+	class={cn('min-w-32 rounded-lg border bg-popover p-1 text-popover-foreground', className)}
 	{...restProps}
 />

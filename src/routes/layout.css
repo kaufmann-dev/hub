@@ -17,6 +17,7 @@
 
 @theme inline {
 	--color-favorite: var(--favorite);
+	--color-favorite-soft: color-mix(in oklab, var(--favorite) 6%, var(--card));
 }
 
 @layer base {

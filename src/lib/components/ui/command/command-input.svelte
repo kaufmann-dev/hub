@@ -13,7 +13,7 @@
 </script>
 
 <div data-slot="command-input-wrapper" class="p-1 pb-0">
-	<InputGroup.Root class="h-8!">
+	<InputGroup.Root class="bg-accent">
 		<CommandPrimitive.Input
 			{value}
 			data-slot="command-input"

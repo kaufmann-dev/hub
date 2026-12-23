@@ -40,7 +40,7 @@
 
 <AdminPanel title="Icon override">
 	<form method="POST" action="?/icon" enctype="multipart/form-data" {@attach fromAction(enhance)}>
-		<div class="space-y-4 p-4">
+		<div class="space-y-5 px-6 py-4">
 			<div class="flex items-center gap-3">
 				<WebsiteIcon lightSrc={preview.light} darkSrc={preview.dark} />
 				<p class="text-xs text-muted-foreground">
@@ -73,11 +73,11 @@
 				<Form.FieldErrors />
 			</Form.Field>
 		</div>
-		<div class="flex justify-end gap-2 border-t px-4 py-3">
+		<div class="flex justify-end gap-2 px-6 pt-2 pb-6">
 			{#if hasIconOverride}
-				<Button type="submit" variant="outline" form="remove-icon">Use discovered favicon</Button>
+				<Button type="submit" variant="soft" form="remove-icon">Use discovered favicon</Button>
 			{/if}
-			<Form.Button variant="outline" disabled={$submitting}>Upload icon</Form.Button>
+			<Form.Button variant="soft" disabled={$submitting}>Upload icon</Form.Button>
 		</div>
 	</form>
 

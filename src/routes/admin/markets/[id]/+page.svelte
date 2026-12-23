@@ -26,7 +26,7 @@
 				{data.market.market.city}, {data.market.market.country}
 			{/snippet}
 			<form method="POST" {@attach fromAction(enhance)}>
-				<div class="space-y-4 p-4">
+				<div class="space-y-5 px-6 py-4">
 					<Form.Field {form} name="hidden">
 						<div class="flex items-center gap-3">
 							<Form.Control>
@@ -39,8 +39,8 @@
 						<Form.FieldErrors />
 					</Form.Field>
 				</div>
-				<div class="flex justify-end gap-2 border-t px-4 py-3">
-					<a href={resolve('admin?tab=markets')} class={buttonVariants({ variant: 'outline' })}>
+				<div class="flex justify-end gap-2 px-6 pt-2 pb-6">
+					<a href={resolve('admin?tab=markets')} class={buttonVariants({ variant: 'secondary' })}>
 						Cancel
 					</a>
 					<Form.Button>Save</Form.Button>

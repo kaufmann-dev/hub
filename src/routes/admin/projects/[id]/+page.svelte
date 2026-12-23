@@ -39,7 +39,7 @@
 				</span>
 			{/snippet}
 			<form method="POST" {@attach fromAction(enhance)}>
-				<div class="space-y-4 p-4">
+				<div class="space-y-5 px-6 py-4">
 					<Form.Field {form} name="descriptionOverride">
 						<Form.Control>
 							{#snippet children({ props })}
@@ -67,8 +67,8 @@
 						<Form.FieldErrors />
 					</Form.Field>
 				</div>
-				<div class="flex justify-end gap-2 border-t px-4 py-3">
-					<a href="/admin?tab=projects" class={buttonVariants({ variant: 'outline' })}>Cancel</a>
+				<div class="flex justify-end gap-2 px-6 pt-2 pb-6">
+					<a href="/admin?tab=projects" class={buttonVariants({ variant: 'secondary' })}>Cancel</a>
 					<Form.Button>Save</Form.Button>
 				</div>
 			</form>

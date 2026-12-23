@@ -14,7 +14,7 @@
 
 <span
 	class={cn(
-		'relative flex rounded-md border border-input has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
+		'relative flex rounded-md border border-border has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
 		className
 	)}
 >

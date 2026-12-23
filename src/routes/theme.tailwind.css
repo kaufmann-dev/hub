@@ -18,6 +18,9 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-primary-soft-strong: var(--primary-soft-strong);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -60,19 +63,15 @@
 
   --blur-overlay: var(--overlay-blur);
 
-  /* The size of all interface text: 13px instead of Tailwind's 14px. */
-  --text-sm: 0.8125rem;
-  --text-sm--line-height: 1.25rem;
-
-  /* Tags, controls, dialogs. Larger steps stay close, so that no component becomes very round. */
-  --radius-xs: calc(var(--radius) * 0.5);
-  --radius-sm: calc(var(--radius) * 0.67);
+  /* Checkboxes, tags, fields and rows, cards and menus, then dialogs and panels. */
+  --radius-xs: calc(var(--radius-tag) * 0.67);
+  --radius-sm: var(--radius-tag);
   --radius-md: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.5);
-  --radius-2xl: calc(var(--radius) * 1.5);
-  --radius-3xl: calc(var(--radius) * 1.5);
-  --radius-4xl: calc(var(--radius) * 1.5);
+  --radius-lg: var(--radius-card);
+  --radius-xl: var(--radius-dialog);
+  --radius-2xl: var(--radius-dialog);
+  --radius-3xl: var(--radius-dialog);
+  --radius-4xl: var(--radius-dialog);
 }
 
 @layer base {

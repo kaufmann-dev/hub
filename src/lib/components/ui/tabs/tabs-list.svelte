@@ -2,12 +2,11 @@
 	import { tv, type VariantProps } from 'tailwind-variants';
 
 	export const tabsListVariants = tv({
-		base: 'group/tabs-list flex gap-4 border-border text-muted-foreground sm:gap-6 group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col group-data-[orientation=vertical]/tabs:gap-0',
+		base: 'group/tabs-list flex gap-1 text-muted-foreground group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col',
 		variants: {
 			variant: {
-				default:
-					'border-b group-data-[orientation=vertical]/tabs:border-b-0 group-data-[orientation=vertical]/tabs:border-l',
-				line: ''
+				default: '',
+				line: 'gap-0'
 			}
 		},
 		defaultVariants: {

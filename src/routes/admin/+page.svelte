@@ -352,8 +352,8 @@
 <svelte:head><title>Admin · Hub</title></svelte:head>
 
 <div class="min-h-svh bg-background text-foreground">
-	<header class="border-b bg-card">
-		<div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-2">
+	<header>
+		<div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
 			<div class="-ml-2 flex items-center gap-2">
 				<a
 					href={resolve('/')}
@@ -362,17 +362,17 @@
 				>
 					<ArrowLeft />
 				</a>
-				<h1 class="text-base font-semibold">Hub admin</h1>
+				<h1 class="text-xl font-semibold">Hub admin</h1>
 			</div>
 			<form method="POST" action="/auth/logout">
-				<Button type="submit" variant="outline">
+				<Button type="submit" variant="secondary">
 					<LogOut class="size-4" /> Logout
 				</Button>
 			</form>
 		</div>
 	</header>
 
-	<main class="mx-auto max-w-5xl px-4 py-6">
+	<main class="mx-auto max-w-5xl px-4 pt-2 pb-10">
 		<Tabs.Root value={activeTab} onValueChange={setActiveTab}>
 			<Tabs.List class="no-scrollbar overflow-x-auto overflow-y-hidden">
 				<Tabs.Trigger value="websites">Websites ({data.websites.length})</Tabs.Trigger>
@@ -415,7 +415,7 @@
 							};
 						})}
 					>
-						<Button type="submit" variant="outline" disabled={refreshingFavicons}>
+						<Button type="submit" variant="soft" disabled={refreshingFavicons}>
 							<RefreshCw class={['size-4', refreshingFavicons && 'animate-spin']} />
 							{refreshingFavicons ? 'Refreshing…' : 'Refresh icons'}
 						</Button>
@@ -428,7 +428,7 @@
 				<div class="space-y-6">
 					{#each websiteGroups as group (group.id)}
 						<section class="space-y-2" aria-labelledby={`websites-${group.id}`}>
-							<h2 id={`websites-${group.id}`} class="text-sm font-medium">
+							<h2 id={`websites-${group.id}`} class="text-base font-semibold">
 								{group.title}
 							</h2>
 							<AdminSortableList
@@ -505,7 +505,7 @@
 						{@attach fromAction(enhance, () => stayOnPage)}
 					>
 						<input type="hidden" name="hidden" value={(!allHidden).toString()} />
-						<Button type="submit" variant="outline">
+						<Button type="submit" variant="soft">
 							{#if allHidden}
 								<Eye class="size-4" />
 								<span>Show all<span class="max-sm:sr-only">&nbsp;projects</span></span>
@@ -527,7 +527,7 @@
 							};
 						})}
 					>
-						<Button type="submit" variant="outline" disabled={savingReorder === 'projects'}>
+						<Button type="submit" variant="soft" disabled={savingReorder === 'projects'}>
 							<RotateCcw class="size-4" /> Reset order
 						</Button>
 					</form>
@@ -750,7 +750,7 @@
 							};
 						})}
 					>
-						<Button type="submit" variant="outline" disabled={importingMarkets}>
+						<Button type="submit" variant="soft" disabled={importingMarkets}>
 							<RefreshCw class={['size-4', importingMarkets && 'animate-spin']} />
 							{#if importingMarkets}
 								Importing…

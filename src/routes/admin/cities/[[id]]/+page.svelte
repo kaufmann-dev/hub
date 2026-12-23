@@ -146,7 +146,7 @@
 	<main class="mx-auto max-w-xl space-y-6 px-4 py-6">
 		<AdminPanel title={data.isEdit ? 'Edit city' : 'Add city'} backHref="/admin?tab=cities">
 			<form method="POST" {@attach fromAction(enhance)}>
-				<div class="space-y-4 p-4">
+				<div class="space-y-5 px-6 py-4">
 					<Form.Field {form} name="name">
 						<Form.Control>
 							{#snippet children({ props })}
@@ -156,8 +156,8 @@
 									<Popover.Trigger
 										id={props.id}
 										class={buttonVariants({
-											variant: 'outline',
-											class: 'w-full justify-between bg-background px-2.5 font-normal'
+											variant: 'secondary',
+											class: 'w-full justify-between rounded-md bg-input px-3 font-normal'
 										})}
 										role="combobox"
 										aria-expanded={open}
@@ -176,6 +176,7 @@
 												aria-label="Search city"
 												autocomplete="off"
 												oninput={handleSearchInput}
+												class="bg-accent"
 											/>
 											<Command.Root shouldFilter={false} class="rounded-none p-0">
 												<Command.List>
@@ -220,8 +221,8 @@
 					<input type="hidden" name="latitude" value={hiddenNumberValue($formData.latitude)} />
 					<input type="hidden" name="longitude" value={hiddenNumberValue($formData.longitude)} />
 				</div>
-				<div class="flex justify-end gap-2 border-t px-4 py-3">
-					<a href="/admin?tab=cities" class={buttonVariants({ variant: 'outline' })}>Cancel</a>
+				<div class="flex justify-end gap-2 px-6 pt-2 pb-6">
+					<a href="/admin?tab=cities" class={buttonVariants({ variant: 'secondary' })}>Cancel</a>
 					<Form.Button disabled={!hasCityDetails}>{data.isEdit ? 'Save' : 'Create'}</Form.Button>
 				</div>
 			</form>

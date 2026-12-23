@@ -14,30 +14,32 @@
   /* Surfaces, each with its text color */
   --background: #ffffff;
   --foreground: #17181b;
-  --card: #f8f8fa;
+  --card: #f3f4f7;
   --card-foreground: #17181b;
-  --popover: #f8f8fa;
+  --popover: #ffffff;
   --popover-foreground: #17181b;
-  --secondary: #edeef1;
+  --secondary: #e8eaee;
   --secondary-foreground: #17181b;
-  --muted: #edeef1;
-  --muted-foreground: #60636a;
-  --accent: #e4e5e9; /* hovered and highlighted rows */
+  --muted: #e8eaee;
+  --muted-foreground: #5c5f66;
+  --accent: #dcdfe4; /* one step stronger than --muted, such as when hovered */
   --accent-foreground: #17181b;
-  --sidebar: #f8f8fa;
+  --sidebar: #f3f4f7;
   --sidebar-foreground: #17181b;
-  --sidebar-accent: #e4e5e9;
+  --sidebar-accent: #dcdfe4;
   --sidebar-accent-foreground: #17181b;
   --overlay: rgb(23 24 27 / 40%);
+  --input: #e8eaee; /* the fill of fields */
 
   /* Lines */
   --border: #d9dbde;
-  --input: #d9dbde;
   --sidebar-border: #d9dbde;
 
-  /* The accent color */
+  /* The accent color. The soft one fills buttons beside the main one, and selected things. */
   --primary: #0064db;
   --primary-foreground: #ffffff;
+  --primary-soft: color-mix(in oklab, var(--primary) 15%, var(--background));
+  --primary-soft-foreground: color-mix(in oklab, var(--primary) 75%, var(--foreground));
 
   /* States. Each has one hue, which its tag below shares. */
   --destructive: oklch(0.53 0.2 25);
@@ -64,28 +66,30 @@
 
   --background: #0d0e11;
   --foreground: #eaebee;
-  --card: #121417;
+  --card: #191b1f;
   --card-foreground: #eaebee;
-  --popover: #1c1e21;
+  --popover: #25272c;
   --popover-foreground: #eaebee;
-  --secondary: #1c1e21;
+  --secondary: #25272c;
   --secondary-foreground: #eaebee;
-  --muted: #1c1e21;
+  --muted: #25272c;
   --muted-foreground: #a1a5ab;
-  --accent: #282a2e;
+  --accent: #31343a;
   --accent-foreground: #eaebee;
-  --sidebar: #121417;
+  --sidebar: #191b1f;
   --sidebar-foreground: #eaebee;
-  --sidebar-accent: #282a2e;
+  --sidebar-accent: #31343a;
   --sidebar-accent-foreground: #eaebee;
   --overlay: rgb(0 0 0 / 64%);
+  --input: #25272c;
 
-  --border: #303236;
-  --input: #303236;
-  --sidebar-border: #303236;
+  --border: #3a3d43;
+  --sidebar-border: #3a3d43;
 
   --primary: #3186ff;
   --primary-foreground: #0d0e11;
+  --primary-soft: color-mix(in oklab, var(--primary) 26%, var(--background));
+  --primary-soft-foreground: color-mix(in oklab, var(--primary) 45%, var(--foreground));
 
   --destructive: oklch(0.69 0.185 25);
   --destructive-foreground: #0d0e11;
@@ -113,7 +117,8 @@
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-ring: var(--primary);
-  --selected: color-mix(in srgb, var(--primary) 16%, var(--background));
+  --primary-soft-strong: color-mix(in oklab, var(--foreground) 8%, var(--primary-soft));
+  --selected: var(--primary-soft);
   --selected-foreground: var(--foreground);
   --border-soft: color-mix(in srgb, var(--border) 60%, var(--background)); /* inside dense tables */
 
@@ -129,7 +134,10 @@
   --overlay-blur: 6px;
   scrollbar-color: color-mix(in srgb, var(--muted-foreground) 50%, transparent) transparent;
 
-  --radius: 0.375rem;
+  --radius-tag: 0.375rem; /* tags and other small labels */
+  --radius: 0.75rem; /* fields, rows, and menu entries */
+  --radius-card: 1rem; /* cards and menus */
+  --radius-dialog: 1.5rem; /* dialogs and panels. Buttons are fully round. */
   --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-code: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 }

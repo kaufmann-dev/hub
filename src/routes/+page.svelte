@@ -264,9 +264,9 @@
 	{@attach refreshWeatherWhileMounted}
 >
 	<!-- Filter bar (sticky, top) -->
-	<header class="sticky top-0 z-20 border-b bg-card">
-		<div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2">
-			<InputGroup.Root class="flex-1">
+	<header class="sticky top-0 z-20 bg-background">
+		<div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
+			<InputGroup.Root class="flex-1 rounded-full">
 				<InputGroup.Input
 					bind:ref={filterInput}
 					bind:value={q}
@@ -274,7 +274,7 @@
 					aria-label="Filter"
 					aria-keyshortcuts="Control+K Meta+K"
 				/>
-				<InputGroup.Addon class="pr-0.5 pl-3">
+				<InputGroup.Addon class="pr-0.5 pl-4">
 					<Search />
 				</InputGroup.Addon>
 				<InputGroup.Addon align="inline-end" class="pointer-coarse:hidden" aria-hidden="true">
@@ -286,26 +286,28 @@
 				<Moon class="hidden size-4.5 dark:block" />
 			</Button>
 
-			<Button variant="outline" href={resolve('admin')}>
+			<Button variant="secondary" href={resolve('admin')}>
 				<Settings />
 				<span class="hidden sm:inline">Admin</span>
 			</Button>
 		</div>
 	</header>
 
-	<main class="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6">
+	<main class="mx-auto w-full max-w-6xl flex-1 space-y-10 px-4 pt-4 pb-10">
 		<!-- City clocks + weather -->
 		{#if data.cities.length}
 			<section aria-labelledby="cities">
-				<h2 id="cities" class="mb-2 text-sm font-medium">Cities</h2>
+				<h2 id="cities" class="mb-3 text-base font-semibold">Cities</h2>
 
 				<CardGrid>
 					{#each data.cities as city (city.id)}
 						{const weather = $derived(weatherByCity[city.id])}
-						<li class="px-4 py-3">
+						<li class="p-4">
 							<div class="flex items-baseline justify-between gap-3">
 								<span class="truncate font-medium">{city.name}</span>
-								<span class="text-xl leading-6 tabular-nums">{timeIn(city.timezone)}</span>
+								<span class="text-3xl font-medium tracking-tight tabular-nums">
+									{timeIn(city.timezone)}
+								</span>
 							</div>
 							<div
 								class="mt-0.5 flex items-center justify-between gap-3 text-xs text-muted-foreground"
@@ -330,12 +332,12 @@
 		<!-- Market status -->
 		{#if filteredMarkets.length}
 			<section aria-labelledby="markets">
-				<h2 id="markets" class="mb-2 text-sm font-medium">Markets</h2>
+				<h2 id="markets" class="mb-3 text-base font-semibold">Markets</h2>
 
 				<CardGrid>
 					{#each filteredMarkets as market (market.id)}
 						{const status = $derived(liveStatus(market, now))}
-						<li class="px-4 py-3">
+						<li class="p-4">
 							<div class="flex items-center justify-between gap-3">
 								<span class="truncate font-medium">{market.title}</span>
 								<Badge variant={status === 'open' ? 'success' : 'secondary'}>
@@ -368,7 +370,7 @@
 		{#if filteredWebsites.length}
 			{#each websiteGroups as group (group.id)}
 				<section aria-labelledby={`websites-${group.id}`}>
-					<h2 id={`websites-${group.id}`} class="mb-2 text-sm font-medium">
+					<h2 id={`websites-${group.id}`} class="mb-3 text-base font-semibold">
 						{group.title}
 					</h2>
 
@@ -381,11 +383,15 @@
 									target="_blank"
 									rel="noopener noreferrer"
 									class={[
-										'flex h-full items-center gap-3 rounded-lg py-3 pl-4 -outline-offset-2',
+										'flex h-full items-center gap-3 rounded-lg py-3 pl-3 -outline-offset-2',
 										site.kind === 'personal' ? 'pr-12' : 'pr-4'
 									]}
 								>
-									<WebsiteIcon lightSrc={favicon.light} darkSrc={favicon.dark} />
+									<span
+										class="flex size-10 shrink-0 items-center justify-center rounded-md bg-background"
+									>
+										<WebsiteIcon lightSrc={favicon.light} darkSrc={favicon.dark} />
+									</span>
 									<span class="min-w-0 flex-1">
 										<span class="flex items-center gap-1.5 font-medium">
 											<span class="truncate">{site.title}</span>
@@ -432,8 +438,8 @@
 
 		<!-- GitHub projects -->
 		<section>
-			<div class="mb-2 flex items-center justify-between gap-3">
-				<h2 class="text-sm font-medium">GitHub projects</h2>
+			<div class="mb-3 flex flex-wrap items-center justify-between gap-x-2">
+				<h2 class="text-base font-semibold whitespace-nowrap">GitHub projects</h2>
 				{#if data.projects.length}
 					<ProjectFilters bind:visibility={visibilityFilter} bind:status={statusFilter} />
 				{/if}
@@ -441,9 +447,7 @@
 			{#if filteredProjects.length}
 				<CardGrid>
 					{#each filteredProjects as project (project.id)}
-						<li
-							class={['isolate flex flex-col px-4 py-3', project.favorite && 'border-favorite/40']}
-						>
+						<li class={['isolate flex flex-col p-4', project.favorite && 'bg-favorite-soft!']}>
 							{#if project.favorite}<FavoriteHearts />{/if}
 							<div class="flex items-center justify-between gap-2">
 								<a
@@ -531,7 +535,7 @@
 	</main>
 
 	<!-- Footer -->
-	<footer class="border-t">
+	<footer>
 		<div
 			class="mx-auto flex max-w-6xl items-center justify-center px-4 py-3 text-xs pointer-coarse:py-2.5"
 		>

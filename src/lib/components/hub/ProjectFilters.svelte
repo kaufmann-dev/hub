@@ -67,7 +67,7 @@
 					{...props}
 					value={item.value}
 					aria-label={item.label}
-					class="text-muted-foreground"
+					class="text-muted-foreground pointer-coarse:bg-clip-content pointer-coarse:p-1"
 				>
 					<item.icon />
 				</ToggleGroup.Item>
@@ -77,7 +77,7 @@
 	</Tooltip.Root>
 {/snippet}
 
-<div class={cn('flex shrink-0 items-center gap-1 sm:gap-3', className)}>
+<div class={cn('flex shrink-0 items-center gap-0.5 sm:gap-3', className)}>
 	<ToggleGroup.Root
 		type="multiple"
 		spacing={1}

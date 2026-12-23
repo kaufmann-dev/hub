@@ -13,7 +13,7 @@
 	bind:ref
 	data-slot="dropdown-menu-sub-content"
 	class={cn(
-		'w-auto min-w-[96px] rounded-md border bg-popover p-1 text-popover-foreground',
+		'w-auto min-w-[96px] rounded-lg border bg-popover p-1 text-popover-foreground',
 		className
 	)}
 	{...restProps}

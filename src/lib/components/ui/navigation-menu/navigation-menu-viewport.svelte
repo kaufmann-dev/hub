@@ -14,7 +14,7 @@
 		bind:ref
 		data-slot="navigation-menu-viewport"
 		class={cn(
-			'origin-top-center relative mt-1.5 h-[calc(var(--bits-navigation-menu-viewport-height)+1rem)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground md:w-[calc(var(--bits-navigation-menu-viewport-width)+1rem)]',
+			'origin-top-center relative mt-1.5 h-[calc(var(--bits-navigation-menu-viewport-height)+1rem)] w-full overflow-hidden rounded-lg border bg-popover text-popover-foreground md:w-[calc(var(--bits-navigation-menu-viewport-width)+1rem)]',
 			className
 		)}
 		{...restProps}
