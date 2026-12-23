@@ -73,7 +73,7 @@
 		{#each items as item (item.id)}
 			<li
 				class={[
-					'relative flex items-center gap-1 rounded-lg border bg-card py-2 pr-2 pl-12',
+					'relative flex items-center rounded-lg border bg-card py-2 pr-1 pl-12 sm:gap-1 sm:pr-2',
 					item.hidden && !item.isDndShadowItem && 'opacity-50',
 					item.isDndShadowItem && 'border-dashed border-ring bg-selected'
 				]}

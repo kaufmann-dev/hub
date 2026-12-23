@@ -343,6 +343,10 @@
 			void persistReorder('markets', flattenZoneIds({ markets: marketDraft }, ['markets']));
 		}
 	}
+
+	// On phones the buttons share one row over the full width.
+	const toolbar =
+		'flex gap-2 sm:justify-end max-sm:*:flex-1 max-sm:[&_:is(a,button)]:w-full max-sm:[&_:is(a,button)]:px-2 max-[22rem]:[&_svg]:hidden';
 </script>
 
 <svelte:head><title>Admin · Hub</title></svelte:head>
@@ -379,7 +383,7 @@
 
 			<!-- Websites -->
 			<Tabs.Content value="websites" class="space-y-4 pt-2">
-				<div class="flex flex-wrap items-center justify-end gap-2">
+				<div class={toolbar}>
 					<form
 						method="POST"
 						action="?/refreshFavicons"
@@ -440,8 +444,10 @@
 									{const site = $derived(websiteById.get(item.rowId))}
 									{#if site}
 										<div class="min-w-0 flex-1">
-											<div class="font-medium">{site.title}</div>
-											<div class="truncate text-xs text-muted-foreground">{site.url}</div>
+											<div class="truncate font-medium">{site.title}</div>
+											<div class="truncate text-xs text-muted-foreground">
+												{site.url.replace(/^https?:\/\/|\/$/g, '')}
+											</div>
 										</div>
 										<form
 											method="POST"
@@ -492,7 +498,7 @@
 
 			<!-- Projects -->
 			<Tabs.Content value="projects" class="space-y-4 pt-2">
-				<div class="flex flex-wrap items-center justify-end gap-2">
+				<div class={toolbar}>
 					<form
 						method="POST"
 						action="?/setAllProjectsHidden"
@@ -501,9 +507,11 @@
 						<input type="hidden" name="hidden" value={(!allHidden).toString()} />
 						<Button type="submit" variant="outline">
 							{#if allHidden}
-								<Eye class="size-4" /> Show all projects
+								<Eye class="size-4" />
+								<span>Show all<span class="max-sm:sr-only">&nbsp;projects</span></span>
 							{:else}
-								<EyeOff class="size-4" /> Hide all projects
+								<EyeOff class="size-4" />
+								<span>Hide all<span class="max-sm:sr-only">&nbsp;projects</span></span>
 							{/if}
 						</Button>
 					</form>
@@ -566,22 +574,32 @@
 						{const project = $derived(projectById.get(item.rowId))}
 						{#if project}
 							<div class="min-w-0 flex-1">
-								<div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
-									{project.name}
-									<span class="inline-flex items-center gap-1 text-xs text-muted-foreground">
-										<Star class="size-3" />{project.stars}
-									</span>
-									{#if project.language}<Badge variant="secondary">
-											{project.language}
-										</Badge>{/if}
-									{#if project.archived}
-										<Badge variant="warning"><Archive class="size-3" />Archived</Badge>
-									{/if}
-									{#if project.private}
-										<Badge variant="secondary"><Lock class="size-3" />Private</Badge>
-									{/if}
+								<div class="sm:flex sm:items-center sm:gap-2">
+									<div class="truncate font-medium">{project.name}</div>
+									<div class="flex items-center gap-1 max-sm:mt-0.5 sm:shrink-0 sm:gap-2">
+										<span
+											class="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground max-sm:mr-1"
+										>
+											<Star class="size-3" />{project.stars}
+										</span>
+										{#if project.language}
+											<Badge variant="secondary" class="min-w-0 shrink">
+												<span class="truncate">{project.language}</span>
+											</Badge>
+										{/if}
+										{#if project.archived}
+											<Badge variant="warning" class="max-sm:px-1.5">
+												<Archive class="size-3" /><span class="max-sm:sr-only">Archived</span>
+											</Badge>
+										{/if}
+										{#if project.private}
+											<Badge variant="secondary" class="max-sm:px-1.5">
+												<Lock class="size-3" /><span class="max-sm:sr-only">Private</span>
+											</Badge>
+										{/if}
+									</div>
 								</div>
-								<div class="truncate text-xs text-muted-foreground">
+								<div class="truncate text-xs text-muted-foreground max-sm:hidden">
 									{project.descriptionOverride ?? project.description ?? '—'}
 								</div>
 							</div>
@@ -631,7 +649,7 @@
 
 			<!-- Cities -->
 			<Tabs.Content value="cities" class="space-y-4 pt-2">
-				<div class="flex justify-end">
+				<div class={toolbar}>
 					<a href={resolve('admin/cities')} class={buttonVariants()}>
 						<Plus class="size-4" />Add city
 					</a>
@@ -649,9 +667,9 @@
 						{const c = $derived(cityById.get(item.rowId))}
 						{#if c}
 							<div class="min-w-0 flex-1">
-								<div class="font-medium">{c.name}</div>
+								<div class="truncate font-medium">{c.name}</div>
 								<div class="truncate text-xs text-muted-foreground">
-									{c.timezone} · {c.latitude}, {c.longitude}
+									{c.timezone}<span class="max-sm:hidden"> · {c.latitude}, {c.longitude}</span>
 								</div>
 							</div>
 							<form
@@ -700,7 +718,7 @@
 
 			<!-- Markets -->
 			<Tabs.Content value="markets" class="space-y-4 pt-2">
-				<div class="flex flex-wrap items-center justify-end gap-2">
+				<div class={toolbar}>
 					<form
 						method="POST"
 						action="?/importSupportedMarkets"
@@ -734,7 +752,11 @@
 					>
 						<Button type="submit" variant="outline" disabled={importingMarkets}>
 							<RefreshCw class={['size-4', importingMarkets && 'animate-spin']} />
-							{importingMarkets ? 'Importing…' : 'Import all canonical markets'}
+							{#if importingMarkets}
+								Importing…
+							{:else}
+								<span>Import all<span class="max-sm:sr-only">&nbsp;canonical markets</span></span>
+							{/if}
 						</Button>
 					</form>
 
@@ -755,7 +777,7 @@
 						{const market = $derived(marketById.get(item.rowId))}
 						{#if market}
 							<div class="min-w-0 flex-1">
-								<div class="font-medium">{market.market.title}</div>
+								<div class="truncate font-medium">{market.market.title}</div>
 								<div class="truncate text-xs text-muted-foreground">
 									{market.market.city}, {market.market.country}
 								</div>
