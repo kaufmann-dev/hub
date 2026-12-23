@@ -29,7 +29,7 @@
 						href={data.project.url}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="truncate text-primary hover:text-primary-strong hover:underline"
+						class="truncate text-primary-ink hover:text-foreground hover:underline"
 					>
 						{data.project.fullName}
 					</a>

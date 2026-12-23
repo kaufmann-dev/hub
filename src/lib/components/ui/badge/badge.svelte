@@ -12,7 +12,7 @@
 				destructive: 'bg-destructive-tag text-destructive-tag-foreground',
 				outline: 'border-border text-foreground [a]:hover:bg-accent [a]:hover:text-foreground',
 				ghost: 'hover:bg-accent hover:text-foreground',
-				link: 'text-primary underline-offset-4 hover:text-primary-strong hover:underline'
+				link: 'text-primary-ink underline-offset-4 hover:text-foreground hover:underline'
 			}
 		},
 		defaultVariants: {

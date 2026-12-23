@@ -1,45 +1,134 @@
 /*
  * Shared theme from the design-system skill. Do not edit it in an app: the skill replaces this file.
  * Keep this comment. It shows that the app uses the design system.
- * Put an app's own accent (--primary, --primary-foreground) in the app's stylesheet, loaded after it.
+ * An app picks its accent with data-accent on <html> and never defines one of its own.
  *
  * The names follow shadcn: the accent color is --primary, and --accent and --muted are gray surfaces.
  */
+
+/*
+ * The accents. Each has a color, the color of the text on it, and its hovered version for both
+ * themes, and the dark background. Everything else is calculated from these.
+ */
+:root:not([data-accent]),
+[data-accent="neutral"] {
+  --brand-light: #191919;
+  --brand-light-text: #ffffff;
+  --brand-light-hover: #333333;
+  --brand-dark: #f4f4f4;
+  --brand-dark-text: #0e0e0e;
+  --brand-dark-hover: #dddddd;
+  --brand-bg: #0e0e0e;
+}
+
+[data-accent="blue"] {
+  --brand-light: #0376d9;
+  --brand-light-text: #ffffff;
+  --brand-light-hover: #0062ce;
+  --brand-dark: #2191ff;
+  --brand-dark-text: #0c0e11;
+  --brand-dark-hover: #2da4ff;
+  --brand-bg: #0c0e11;
+}
+
+[data-accent="teal"] {
+  --brand-light: #00cce6;
+  --brand-light-text: #0b0f10;
+  --brand-light-hover: #00b7d5;
+  --brand-dark: #04daf4;
+  --brand-dark-text: #0b0f10;
+  --brand-dark-hover: #3defff;
+  --brand-bg: #0b0f10;
+}
+
+[data-accent="green"] {
+  --brand-light: #05bd3b;
+  --brand-light-text: #0c0f0c;
+  --brand-light-hover: #00a833;
+  --brand-dark: #0acc48;
+  --brand-dark-text: #0c0f0c;
+  --brand-dark-hover: #00e350;
+  --brand-bg: #0c0f0c;
+}
+
+[data-accent="yellow"] {
+  --brand-light: #f6c903;
+  --brand-light-text: #0f0e0b;
+  --brand-light-hover: #eeb300;
+  --brand-dark: #f7c900;
+  --brand-dark-text: #0f0e0b;
+  --brand-dark-hover: #ffe000;
+  --brand-bg: #0f0e0b;
+}
+
+[data-accent="orange"] {
+  --brand-light: #f86c00;
+  --brand-light-text: #110d0b;
+  --brand-light-hover: #ed5500;
+  --brand-dark: #ff7100;
+  --brand-dark-text: #110d0b;
+  --brand-dark-hover: #ff870e;
+  --brand-bg: #110d0b;
+}
+
+[data-accent="pink"] {
+  --brand-light: #dc0082;
+  --brand-light-text: #ffffff;
+  --brand-light-hover: #c00076;
+  --brand-dark: #f50091;
+  --brand-dark-text: #100d0e;
+  --brand-dark-hover: #ff37b0;
+  --brand-bg: #100d0e;
+}
+
+[data-accent="purple"] {
+  --brand-light: #7700c7;
+  --brand-light-text: #ffffff;
+  --brand-light-hover: #5f00af;
+  --brand-dark: #9817fe;
+  --brand-dark-text: #ffffff;
+  --brand-dark-hover: #b420ff;
+  --brand-bg: #0e0d10;
+}
 
 :root,
 .light,
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Surfaces, each with its text color */
+  /* Surfaces, each with its text color. The grays take their tint from the accent. */
   --background: #ffffff;
-  --foreground: #17181b;
-  --card: #f3f4f7;
-  --card-foreground: #17181b;
+  --foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
+  --card: oklch(from var(--primary) 0.967 calc(c * 0.04) h);
+  --card-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
   --popover: #ffffff;
-  --popover-foreground: #17181b;
-  --secondary: #e8eaee;
-  --secondary-foreground: #17181b;
-  --muted: #e8eaee;
-  --muted-foreground: #5c5f66;
-  --accent: #dcdfe4; /* one step stronger than --muted, such as when hovered */
-  --accent-foreground: #17181b;
-  --sidebar: #f3f4f7;
-  --sidebar-foreground: #17181b;
-  --sidebar-accent: #dcdfe4;
-  --sidebar-accent-foreground: #17181b;
+  --popover-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
+  --secondary: oklch(from var(--primary) 0.937 calc(c * 0.04) h);
+  --secondary-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
+  --muted: oklch(from var(--primary) 0.937 calc(c * 0.04) h);
+  --muted-foreground: oklch(from var(--primary) 0.485 calc(c * 0.04) h);
+  --accent: oklch(from var(--primary) 0.903 calc(c * 0.04) h); /* one step stronger than --muted, such as when hovered */
+  --accent-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
+  --sidebar: oklch(from var(--primary) 0.967 calc(c * 0.04) h);
+  --sidebar-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
+  --sidebar-accent: oklch(from var(--primary) 0.903 calc(c * 0.04) h);
+  --sidebar-accent-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
   --overlay: rgb(23 24 27 / 40%);
-  --input: #e8eaee; /* the fill of fields */
+  --input: oklch(from var(--primary) 0.937 calc(c * 0.04) h); /* the fill of fields */
 
   /* Lines */
-  --border: #d9dbde;
-  --sidebar-border: #d9dbde;
+  --border: oklch(from var(--primary) 0.891 calc(c * 0.04) h);
+  --sidebar-border: oklch(from var(--primary) 0.891 calc(c * 0.04) h);
 
-  /* The accent color. The soft one fills buttons beside the main one, and selected things. */
-  --primary: #0064db;
-  --primary-foreground: #ffffff;
+  /* The accent color. --primary is a fill that carries --primary-foreground, which is light or dark
+     depending on the accent. --primary-ink is the accent on the page itself, as text, icon, or line.
+     The soft one fills buttons beside the main one, and selected things. */
+  --primary: var(--brand-light);
+  --primary-foreground: var(--brand-light-text);
+  --primary-strong: var(--brand-light-hover); /* when hovered */
+  --primary-ink: oklch(from var(--primary) min(l, 0.5) calc(c * min(1, 0.5 / l)) h);
   --primary-soft: color-mix(in oklab, var(--primary) 15%, var(--background));
-  --primary-soft-foreground: color-mix(in oklab, var(--primary) 75%, var(--foreground));
+  --primary-soft-foreground: color-mix(in oklab, var(--primary-ink) 75%, var(--foreground));
 
   /* States. Each has one hue, which its tag below shares. */
   --destructive: oklch(0.53 0.2 25);
@@ -57,8 +146,8 @@
   --logo-lightness-hover: 0.885;
   --logo-chroma: 0.029;
 
-  /* Data series */
-  --chart-1: #0064db;
+  /* Data series, the same for every accent */
+  --chart-1: #0376d9;
   --chart-2: #06726e;
   --chart-3: #a86a00;
   --chart-4: #7c4fc4;
@@ -69,35 +158,37 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #0d0e11;
-  --foreground: #eaebee;
-  --card: #191b1f;
-  --card-foreground: #eaebee;
-  --popover: #25272c;
-  --popover-foreground: #eaebee;
-  --secondary: #25272c;
-  --secondary-foreground: #eaebee;
-  --muted: #25272c;
-  --muted-foreground: #a1a5ab;
-  --accent: #31343a;
-  --accent-foreground: #eaebee;
-  --sidebar: #191b1f;
-  --sidebar-foreground: #eaebee;
-  --sidebar-accent: #31343a;
-  --sidebar-accent-foreground: #eaebee;
+  --background: var(--brand-bg);
+  --foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --card: oklch(from var(--primary) 0.222 calc(c * 0.04) h);
+  --card-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --popover: oklch(from var(--primary) 0.273 calc(c * 0.04) h);
+  --popover-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --secondary: oklch(from var(--primary) 0.273 calc(c * 0.04) h);
+  --secondary-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --muted: oklch(from var(--primary) 0.273 calc(c * 0.04) h);
+  --muted-foreground: oklch(from var(--primary) 0.721 calc(c * 0.04) h);
+  --accent: oklch(from var(--primary) 0.324 calc(c * 0.04) h);
+  --accent-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --sidebar: oklch(from var(--primary) 0.222 calc(c * 0.04) h);
+  --sidebar-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --sidebar-accent: oklch(from var(--primary) 0.324 calc(c * 0.04) h);
+  --sidebar-accent-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
   --overlay: rgb(0 0 0 / 64%);
-  --input: #25272c;
+  --input: oklch(from var(--primary) 0.273 calc(c * 0.04) h);
 
-  --border: #3a3d43;
-  --sidebar-border: #3a3d43;
+  --border: oklch(from var(--primary) 0.359 calc(c * 0.04) h);
+  --sidebar-border: oklch(from var(--primary) 0.359 calc(c * 0.04) h);
 
-  --primary: #3186ff;
-  --primary-foreground: #0d0e11;
+  --primary: var(--brand-dark);
+  --primary-foreground: var(--brand-dark-text);
+  --primary-strong: var(--brand-dark-hover); /* when hovered */
+  --primary-ink: oklch(from var(--primary) max(l, 0.7) calc(c * min(1, 0.3 / (1 - l))) h);
   --primary-soft: color-mix(in oklab, var(--primary) 26%, var(--background));
-  --primary-soft-foreground: color-mix(in oklab, var(--primary) 45%, var(--foreground));
+  --primary-soft-foreground: color-mix(in oklab, var(--primary-ink) 45%, var(--foreground));
 
   --destructive: oklch(0.69 0.185 25);
-  --destructive-foreground: #0d0e11;
+  --destructive-foreground: var(--brand-bg);
   --success: oklch(0.74 0.15 160);
   --warning: oklch(0.8 0.14 78);
   --info: oklch(0.71 0.14 260);
@@ -109,7 +200,7 @@
   --logo-lightness-hover: 0.36;
   --logo-chroma: 0.037;
 
-  --chart-1: #3186ff;
+  --chart-1: #2191ff;
   --chart-2: #4baaa5;
   --chart-3: #f0c05a;
   --chart-4: #b794f4;
@@ -121,11 +212,10 @@
 .light,
 .dark,
 [data-theme] {
-  --primary-strong: color-mix(in srgb, var(--primary) 75%, var(--foreground)); /* when hovered */
-  --ring: var(--primary);
+  --ring: var(--primary-ink);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-ring: var(--primary);
+  --sidebar-ring: var(--primary-ink);
   --primary-soft-strong: color-mix(in oklab, var(--foreground) 8%, var(--primary-soft));
   --selected: var(--primary-soft);
   --selected-foreground: var(--foreground);

@@ -14,7 +14,7 @@
 					'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground',
 				destructive:
 					'bg-destructive-tag text-destructive-tag-foreground hover:bg-[color-mix(in_oklab,var(--destructive-tag),var(--foreground)_8%)]',
-				link: 'text-primary underline-offset-4 hover:text-primary-strong hover:underline'
+				link: 'text-primary-ink underline-offset-4 hover:text-foreground hover:underline'
 			},
 			size: {
 				default:

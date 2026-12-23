@@ -176,7 +176,7 @@ Avoid these legacy Svelte features in new or refactored code:
 - Available shadcn-svelte components: `accordion alert alert-dialog aspect-ratio avatar badge breadcrumb button calendar card carousel chart checkbox collapsible combobox command context-menu date-picker dialog drawer dropdown-menu form hover-card input input-otp label menubar navigation-menu pagination popover progress radio-group range-calendar resizable scroll-area select separator sheet sidebar skeleton slider sonner switch table tabs textarea toggle toggle-group tooltip`
 - **Data tables**: Build them with `@tanstack/svelte-table` v9 and the local `table` component, following the shadcn-svelte data table guide.
 - **Icons**: Always use `@lucide/svelte` (e.g., `<Search class="size-4" />`).
-- The interface uses the `design-system` skill. `src/routes/theme.css`, `src/routes/theme.tailwind.css`, and `src/lib/logo-colors.js` are copies from it: never edit them here. The app uses the skill's default accent. Its only own color, the pink of favorites, is in `src/routes/layout.css`.
+- The interface uses the `design-system` skill. `src/routes/theme.css`, `src/routes/theme.tailwind.css`, and `src/lib/logo-colors.js` are copies from it: never edit them here. The accent is `data-accent` on `<html>`, in `src/app.html`. Do not define other accents. The app's only own color, the pink of favorites, is in `src/routes/layout.css`.
 - **Theming**: Use `setMode("light" | "dark" | "system")` or `toggleMode` from `mode-watcher` for controls. Add `ModeWatcher` once in the root layout:
 
   ```svelte

@@ -521,7 +521,7 @@
 			{:else}
 				<p class="text-sm text-muted-foreground">
 					No projects to show. Open
-					<a class="text-primary underline hover:text-primary-strong" href={resolve('admin')}>
+					<a class="text-primary-ink underline hover:text-foreground" href={resolve('admin')}>
 						Admin
 					</a>
 					to sync or unhide projects.
