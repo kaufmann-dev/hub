@@ -532,21 +532,22 @@
 
 	<!-- Footer -->
 	<footer class="border-t">
-		<div class="mx-auto flex max-w-6xl items-center justify-center gap-4 px-4 py-6 text-xs">
+		<div
+			class="mx-auto flex max-w-6xl items-center justify-center px-4 py-3 text-xs pointer-coarse:py-2.5"
+		>
 			<a
 				href="https://legal.kaufmann.dev/imprint?site=hub.kaufmann.dev"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="text-muted-foreground hover:text-foreground"
+				class="rounded-md p-3 text-muted-foreground hover:text-foreground pointer-coarse:py-3.5"
 			>
 				Imprint
 			</a>
-			<span class="text-muted-foreground">·</span>
 			<a
 				href="https://legal.kaufmann.dev/privacy?site=hub.kaufmann.dev"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="text-muted-foreground hover:text-foreground"
+				class="rounded-md p-3 text-muted-foreground hover:text-foreground pointer-coarse:py-3.5"
 			>
 				Privacy
 			</a>
