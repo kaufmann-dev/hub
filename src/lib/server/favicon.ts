@@ -1,5 +1,5 @@
-import * as cheerio from 'cheerio';
 import { asc, eq } from 'drizzle-orm';
+import { DomUtils, parseDocument } from 'htmlparser2';
 import { db } from './db';
 import { website, websiteFavicon } from './db/schema';
 import { assertPublicUrl } from './public-url';
@@ -112,19 +112,18 @@ function inlineSvgData(url: URL): Buffer | null {
 }
 
 export function faviconCandidates(html: string, pageUrl: URL): CandidateGroups {
-	const $ = cheerio.load(html);
 	const groups: CandidateGroups = { light: [], dark: [], unqualified: [] };
 	const derivedDark: URL[] = [];
 	// iOS home-screen icons are a last resort: they are often opaque tiles, not the site's mark.
 	const touchIcons = new Map<URL[], URL[]>();
-	$('link[href]').each((_index, element) => {
-		const rel = ($(element).attr('rel') ?? '').toLowerCase().split(/\s+/);
-		if (!rel.some((value) => value === 'icon' || value === 'apple-touch-icon')) return;
-		const href = $(element).attr('href');
-		if (!href) return;
+	for (const { attribs } of DomUtils.getElementsByTagName('link', parseDocument(html))) {
+		const rel = (attribs.rel ?? '').toLowerCase().split(/\s+/);
+		if (!rel.some((value) => value === 'icon' || value === 'apple-touch-icon')) continue;
+		const href = attribs.href;
+		if (!href) continue;
 		try {
 			const url = new URL(href, pageUrl);
-			const media = ($(element).attr('media') ?? '').toLowerCase();
+			const media = (attribs.media ?? '').toLowerCase();
 			const group = media.includes('prefers-color-scheme')
 				? media.includes('dark')
 					? groups.dark
@@ -146,9 +145,9 @@ export function faviconCandidates(html: string, pageUrl: URL): CandidateGroups {
 				}
 			}
 
-			const baseHref = $(element).attr('data-base-href');
+			const baseHref = attribs['data-base-href'];
 			const extension = url.pathname.match(/(\.[^./]+)$/)?.[1];
-			if (!validDeclaration || !baseHref || !extension) return;
+			if (!validDeclaration || !baseHref || !extension) continue;
 			const darkUrl = new URL(baseHref, pageUrl);
 			darkUrl.pathname = `${darkUrl.pathname}-dark${extension}`;
 			if (
@@ -160,7 +159,7 @@ export function faviconCandidates(html: string, pageUrl: URL): CandidateGroups {
 		} catch {
 			// Ignore malformed icon links and continue with other candidates.
 		}
-	});
+	}
 	for (const [group, urls] of touchIcons) {
 		for (const url of urls) {
 			if (!group.some((item) => item.href === url.href)) group.push(url);
