@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { resolve } from '$app/paths';
 	import { superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
@@ -34,7 +35,7 @@
 			{data.market.market.city}, {data.market.market.country}
 		</p>
 
-		<form method="POST" use:enhance class="space-y-4">
+		<form method="POST" {@attach fromAction(enhance)} class="space-y-4">
 			<Form.Field {form} name="hidden">
 				<div class="flex items-center justify-between rounded-lg border p-3">
 					<Form.Control>

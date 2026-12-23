@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
 	import { ArrowLeft, ChevronsUpDown } from '@lucide/svelte';
@@ -153,7 +154,7 @@
 			<h1 class="text-lg font-semibold">{data.isEdit ? 'Edit city' : 'Add city'}</h1>
 		</div>
 
-		<form method="POST" use:enhance class="space-y-4">
+		<form method="POST" {@attach fromAction(enhance)} class="space-y-4">
 			<Form.Field {form} name="name">
 				<Form.Control>
 					{#snippet children({ props })}

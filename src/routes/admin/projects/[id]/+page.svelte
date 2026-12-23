@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
 	import { ArrowLeft, Star } from '@lucide/svelte';
@@ -39,7 +40,7 @@
 			</span>
 		</p>
 
-		<form method="POST" use:enhance class="space-y-4">
+		<form method="POST" {@attach fromAction(enhance)} class="space-y-4">
 			<Form.Field {form} name="descriptionOverride">
 				<Form.Control>
 					{#snippet children({ props })}

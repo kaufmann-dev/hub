@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { enhance as enhanceAction } from '$app/forms';
 	import { fileProxy, superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
@@ -51,7 +52,13 @@
 		</div>
 	</div>
 
-	<form method="POST" action="?/icon" enctype="multipart/form-data" use:enhance class="space-y-4">
+	<form
+		method="POST"
+		action="?/icon"
+		enctype="multipart/form-data"
+		{@attach fromAction(enhance)}
+		class="space-y-4"
+	>
 		<Form.Field {form} name="icon">
 			<Form.Control>
 				{#snippet children({ props })}
@@ -87,10 +94,9 @@
 		id="remove-icon"
 		method="POST"
 		action="?/removeIcon"
-		use:enhanceAction={() =>
-			async ({ result, update }) => {
-				if (result.type === 'success') toast.success('Icon override removed.');
-				await update();
-			}}
+		{@attach fromAction(enhanceAction, () => () => async ({ result, update }) => {
+			if (result.type === 'success') toast.success('Icon override removed.');
+			await update();
+		})}
 	></form>
 </section>

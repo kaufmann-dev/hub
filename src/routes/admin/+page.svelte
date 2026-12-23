@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { enhance, type SubmitFunction } from '$app/forms';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -144,7 +145,8 @@
 	}
 
 	/** Action URLs do not carry the open tab, so landing on them would lose it and the scroll position. */
-	const stayOnPage: SubmitFunction = () => {
+	type ActionData = Record<string, unknown> | undefined;
+	const stayOnPage: SubmitFunction<ActionData, ActionData> = () => {
 		return ({ update }) => update({ navigate: false });
 	};
 
@@ -381,7 +383,7 @@
 					<form
 						method="POST"
 						action="?/refreshFavicons"
-						use:enhance={() => {
+						{@attach fromAction(enhance, () => () => {
 							refreshingFavicons = true;
 							toast.dismiss(toastIds.faviconRefresh);
 							return async ({ result, update }) => {
@@ -407,7 +409,7 @@
 									refreshingFavicons = false;
 								}
 							};
-						}}
+						})}
 					>
 						<Button type="submit" variant="outline" size="sm" disabled={refreshingFavicons}>
 							<RefreshCw class={['size-4', refreshingFavicons && 'animate-spin']} />
@@ -438,13 +440,17 @@
 								onFinalize={(event) => handleWebsiteFinalize(group.id, event)}
 							>
 								{#snippet row(item)}
-									{@const site = websiteById.get(item.rowId)}
+									{const site = $derived(websiteById.get(item.rowId))}
 									{#if site}
 										<div class="min-w-0 flex-1">
 											<div class="font-medium">{site.title}</div>
 											<div class="truncate text-sm text-muted-foreground">{site.url}</div>
 										</div>
-										<form method="POST" action="?/toggleWebsiteHidden" use:enhance={stayOnPage}>
+										<form
+											method="POST"
+											action="?/toggleWebsiteHidden"
+											{@attach fromAction(enhance, () => stayOnPage)}
+										>
 											<input type="hidden" name="id" value={site.id} />
 											<input type="hidden" name="hidden" value={(!site.hidden).toString()} />
 											<Button
@@ -463,7 +469,11 @@
 										>
 											<Pencil class="size-4" />
 										</a>
-										<form method="POST" action="?/deleteWebsite" use:enhance={stayOnPage}>
+										<form
+											method="POST"
+											action="?/deleteWebsite"
+											{@attach fromAction(enhance, () => stayOnPage)}
+										>
 											<input type="hidden" name="id" value={site.id} />
 											<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
 												<Trash2 class="size-4 text-destructive" />
@@ -480,7 +490,11 @@
 			<!-- Projects -->
 			<Tabs.Content value="projects" class="space-y-3">
 				<div class="flex flex-wrap items-center justify-end gap-3">
-					<form method="POST" action="?/setAllProjectsHidden" use:enhance={stayOnPage}>
+					<form
+						method="POST"
+						action="?/setAllProjectsHidden"
+						{@attach fromAction(enhance, () => stayOnPage)}
+					>
 						<input type="hidden" name="hidden" value={(!allHidden).toString()} />
 						<Button type="submit" variant="outline" size="sm">
 							{#if allHidden}
@@ -493,14 +507,14 @@
 					<form
 						method="POST"
 						action="?/resetProjectOrder"
-						use:enhance={() => {
+						{@attach fromAction(enhance, () => () => {
 							return async ({ result, update }) => {
 								await update({ navigate: false });
 								projectOrder = null;
 								if (result.type === 'success') toast.success('Project order reset.');
 								else toast.error('Resetting the project order failed.');
 							};
-						}}
+						})}
 					>
 						<Button
 							type="submit"
@@ -514,7 +528,7 @@
 					<form
 						method="POST"
 						action="?/syncNow"
-						use:enhance={() => {
+						{@attach fromAction(enhance, () => () => {
 							syncing = true;
 							toast.dismiss(toastIds.projectSync);
 							return async ({ result, update }) => {
@@ -533,7 +547,7 @@
 									syncing = false;
 								}
 							};
-						}}
+						})}
 					>
 						<Button type="submit" size="sm" disabled={syncing}>
 							<RefreshCw class={['size-4', syncing && 'animate-spin']} />
@@ -551,7 +565,7 @@
 					onFinalize={handleProjectFinalize}
 				>
 					{#snippet row(item)}
-						{@const project = projectById.get(item.rowId)}
+						{const project = $derived(projectById.get(item.rowId))}
 						{#if project}
 							<div class="min-w-0 flex-1">
 								<div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
@@ -578,7 +592,11 @@
 									{project.descriptionOverride ?? project.description ?? '—'}
 								</div>
 							</div>
-							<form method="POST" action="?/toggleProjectFavorite" use:enhance={stayOnPage}>
+							<form
+								method="POST"
+								action="?/toggleProjectFavorite"
+								{@attach fromAction(enhance, () => stayOnPage)}
+							>
 								<input type="hidden" name="id" value={project.id} />
 								<input type="hidden" name="favorite" value={(!project.favorite).toString()} />
 								<Button
@@ -590,7 +608,11 @@
 									<Heart class={['size-4', project.favorite && 'fill-current text-rose-500']} />
 								</Button>
 							</form>
-							<form method="POST" action="?/toggleProjectHidden" use:enhance={stayOnPage}>
+							<form
+								method="POST"
+								action="?/toggleProjectHidden"
+								{@attach fromAction(enhance, () => stayOnPage)}
+							>
 								<input type="hidden" name="id" value={project.id} />
 								<input type="hidden" name="hidden" value={(!project.hidden).toString()} />
 								<Button
@@ -631,7 +653,7 @@
 					onFinalize={handleCityFinalize}
 				>
 					{#snippet row(item)}
-						{@const c = cityById.get(item.rowId)}
+						{const c = $derived(cityById.get(item.rowId))}
 						{#if c}
 							<div class="min-w-0 flex-1">
 								<div class="font-medium">{c.name}</div>
@@ -639,7 +661,11 @@
 									{c.timezone} · {c.latitude}, {c.longitude}
 								</div>
 							</div>
-							<form method="POST" action="?/toggleCityHidden" use:enhance={stayOnPage}>
+							<form
+								method="POST"
+								action="?/toggleCityHidden"
+								{@attach fromAction(enhance, () => stayOnPage)}
+							>
 								<input type="hidden" name="id" value={c.id} />
 								<input type="hidden" name="hidden" value={(!c.hidden).toString()} />
 								<Button
@@ -658,7 +684,11 @@
 							>
 								<Pencil class="size-4" />
 							</a>
-							<form method="POST" action="?/deleteCity" use:enhance={stayOnPage}>
+							<form
+								method="POST"
+								action="?/deleteCity"
+								{@attach fromAction(enhance, () => stayOnPage)}
+							>
 								<input type="hidden" name="id" value={c.id} />
 								<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
 									<Trash2 class="size-4 text-destructive" />
@@ -675,7 +705,7 @@
 					<form
 						method="POST"
 						action="?/importSupportedMarkets"
-						use:enhance={() => {
+						{@attach fromAction(enhance, () => () => {
 							importingMarkets = true;
 							toast.dismiss(toastIds.marketImport);
 							return async ({ result, update }) => {
@@ -701,7 +731,7 @@
 									importingMarkets = false;
 								}
 							};
-						}}
+						})}
 					>
 						<Button type="submit" variant="outline" size="sm" disabled={importingMarkets}>
 							<RefreshCw class={['size-4', importingMarkets && 'animate-spin']} />
@@ -723,7 +753,7 @@
 					onFinalize={handleMarketFinalize}
 				>
 					{#snippet row(item)}
-						{@const market = marketById.get(item.rowId)}
+						{const market = $derived(marketById.get(item.rowId))}
 						{#if market}
 							<div class="min-w-0 flex-1">
 								<div class="font-medium">{market.market.title}</div>
@@ -731,7 +761,11 @@
 									{market.market.city}, {market.market.country}
 								</div>
 							</div>
-							<form method="POST" action="?/toggleMarketHidden" use:enhance={stayOnPage}>
+							<form
+								method="POST"
+								action="?/toggleMarketHidden"
+								{@attach fromAction(enhance, () => stayOnPage)}
+							>
 								<input type="hidden" name="id" value={market.id} />
 								<input type="hidden" name="hidden" value={(!market.hidden).toString()} />
 								<Button
@@ -750,7 +784,11 @@
 							>
 								<Pencil class="size-4" />
 							</a>
-							<form method="POST" action="?/deleteMarket" use:enhance={stayOnPage}>
+							<form
+								method="POST"
+								action="?/deleteMarket"
+								{@attach fromAction(enhance, () => stayOnPage)}
+							>
 								<input type="hidden" name="id" value={market.id} />
 								<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
 									<Trash2 class="size-4 text-destructive" />

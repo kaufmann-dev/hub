@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { resolve } from '$app/paths';
 	import { superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
@@ -40,7 +41,7 @@
 		</div>
 
 		{#if data.availableMarkets.length}
-			<form method="POST" use:enhance class="space-y-4">
+			<form method="POST" {@attach fromAction(enhance)} class="space-y-4">
 				<Form.Field {form} name="supportedMarketId">
 					<Form.Control>
 						{#snippet children({ props })}

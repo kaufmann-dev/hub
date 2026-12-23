@@ -296,7 +296,7 @@
 
 				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{#each data.cities as city (city.id)}
-						{@const weather = weatherByCity[city.id]}
+						{const weather = $derived(weatherByCity[city.id])}
 						<div
 							class="flex items-center justify-between rounded-xl border bg-card p-5 text-card-foreground"
 						>
@@ -330,7 +330,7 @@
 
 				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 					{#each filteredMarkets as market (market.id)}
-						{@const status = liveStatus(market, now)}
+						{const status = $derived(liveStatus(market, now))}
 						<div class="rounded-xl border bg-card p-4 text-card-foreground">
 							<div class="flex items-start justify-between gap-3">
 								<div class="min-w-0">
@@ -395,7 +395,7 @@
 
 					<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 						{#each group.websites as site (site.id)}
-							{@const favicon = faviconUrls(site.id, site.iconVersion)}
+							{const favicon = $derived(faviconUrls(site.id, site.iconVersion))}
 							<div
 								class="group relative flex flex-col rounded-xl border bg-card p-4 text-card-foreground hover:border-primary/50"
 							>
@@ -428,7 +428,7 @@
 									</span>
 								</a>
 								{#if site.kind === 'personal'}
-									{@const health = healthFor(site)}
+									{const health = $derived(healthFor(site))}
 									<IconTooltip
 										message={healthLabel(health)}
 										data-health-status={health?.state ?? 'unknown'}
@@ -495,8 +495,12 @@
 											<Archive class="size-4" />
 										</IconTooltip>
 									{:else if project.dependabotAlerts !== null}
-										{@const DependabotIcon = project.dependabotAlerts ? ShieldCheck : ShieldOff}
-										{@const dependabotLabel = `Dependabot alerts ${project.dependabotAlerts ? 'enabled' : 'disabled'}`}
+										{const DependabotIcon = $derived(
+											project.dependabotAlerts ? ShieldCheck : ShieldOff
+										)}
+										{const dependabotLabel = $derived(
+											`Dependabot alerts ${project.dependabotAlerts ? 'enabled' : 'disabled'}`
+										)}
 										<IconTooltip
 											message={dependabotLabel}
 											data-dependabot-alerts={project.dependabotAlerts ? 'enabled' : 'disabled'}
