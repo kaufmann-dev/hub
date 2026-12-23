@@ -5,17 +5,13 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 
-/* The accent is the orange of the logo. Favorites have their own pink. */
+/* Favorites have their own pink. */
 :root {
-	--primary: #ab4501;
-	--primary-foreground: #ffffff;
 	--favorite: oklch(0.6 0.22 0);
 }
 
 .dark,
 [data-theme='dark'] {
-	--primary: #f6722b;
-	--primary-foreground: #0d0e11;
 	--favorite: oklch(0.7 0.18 0);
 }
 
