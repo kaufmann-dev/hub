@@ -383,15 +383,11 @@
 									target="_blank"
 									rel="noopener noreferrer"
 									class={[
-										'flex h-full items-center gap-3 rounded-lg py-3 pl-3 -outline-offset-2',
+										'flex h-full items-center gap-3 rounded-lg py-3 pl-4 -outline-offset-2',
 										site.kind === 'personal' ? 'pr-12' : 'pr-4'
 									]}
 								>
-									<span
-										class="flex size-10 shrink-0 items-center justify-center rounded-md bg-background"
-									>
-										<WebsiteIcon lightSrc={favicon.light} darkSrc={favicon.dark} />
-									</span>
+									<WebsiteIcon lightSrc={favicon.light} darkSrc={favicon.dark} />
 									<span class="min-w-0 flex-1">
 										<span class="flex items-center gap-1.5 font-medium">
 											<span class="truncate">{site.title}</span>
