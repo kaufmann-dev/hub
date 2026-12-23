@@ -16,6 +16,8 @@ pnpm drizzle-kit migrate     # Execute migrations
 ```
 
 - Always generate and run migrations through Drizzle Kit. Keep schema files and migrations aligned with the project config.
+- Production deploys run only the migrations, never `db:seed`. Insert data the app depends on, such as the market catalog, in a migration.
+- When a browser test fails before collecting any tests because Vite reloaded the page, add the newly imported dependency to `optimizeDeps.include` in `vite.config.ts`. A rerun with a warm cache passes and hides the problem.
 
 ## Tooling
 
@@ -185,6 +187,9 @@ Avoid these legacy Svelte features in new or refactored code:
   <ModeWatcher />
   {@render children()}
   ```
+
+- **Drag handles**: Attach `dragHandle` from `svelte-dnd-action` to a neutral element such as a `div`, never to a `button`. The library ignores key events from native controls, so a `button` breaks keyboard dragging without an error.
+- **File inputs**: Never bind `value` on `<input type="file">`, including in the shadcn `Input` component. A re-render writes the value back and clears the selected file.
 
 ## Backend and Services
 
