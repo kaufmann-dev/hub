@@ -7,7 +7,6 @@
 		Settings,
 		Sun,
 		Moon,
-		Landmark,
 		Info,
 		ShieldCheck,
 		ShieldOff,
@@ -23,7 +22,7 @@
 	import { clock } from '#lib/clock.svelte.js';
 	import { faviconUrls } from '#lib/favicon.js';
 	import WeatherIcon from '#lib/components/hub/WeatherIcon.svelte';
-	import GithubMark from '#lib/components/hub/GithubMark.svelte';
+	import FramedList from '#lib/components/hub/FramedList.svelte';
 	import WebsiteIcon from '#lib/components/hub/WebsiteIcon.svelte';
 	import FavoriteHearts from '#lib/components/hub/FavoriteHearts.svelte';
 	import ProjectFilters, {
@@ -258,8 +257,8 @@
 	{@attach refreshWeatherWhileMounted}
 >
 	<!-- Filter bar (sticky, top) -->
-	<header class="sticky top-0 z-20 border-b bg-background">
-		<div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+	<header class="sticky top-0 z-20 border-b bg-card">
+		<div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2">
 			<div class="relative flex-1">
 				<Search
 					class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -277,92 +276,83 @@
 				<Moon class="hidden size-4.5 dark:block" />
 			</Button>
 
-			<Button variant="outline" size="sm" href={resolve('admin')}>
-				<Settings class="size-4" />
+			<Button variant="outline" href={resolve('admin')}>
+				<Settings />
 				<span class="hidden sm:inline">Admin</span>
 			</Button>
 		</div>
 	</header>
 
-	<main class="mx-auto w-full max-w-6xl flex-1 space-y-10 px-4 py-8">
+	<main class="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6">
 		<!-- City clocks + weather -->
 		{#if data.cities.length}
 			<section aria-labelledby="cities">
-				<h2 id="cities" class="mb-3 text-sm font-semibold text-muted-foreground">Cities</h2>
+				<h2 id="cities" class="mb-2 text-sm font-medium">Cities</h2>
 
-				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<FramedList
+					class="grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]"
+				>
 					{#each data.cities as city (city.id)}
 						{const weather = $derived(weatherByCity[city.id])}
-						<div
-							class="flex items-center justify-between rounded-lg border bg-card p-5 text-card-foreground"
-						>
-							<div>
-								<div class="text-sm font-medium text-muted-foreground">{city.name}</div>
-								<div class="text-3xl tabular-nums">{timeIn(city.timezone)}</div>
-								<div class="text-xs text-muted-foreground">{dateIn(city.timezone)}</div>
+						<li class="px-2.5 py-2">
+							<div class="flex items-baseline justify-between gap-3">
+								<span class="truncate font-medium">{city.name}</span>
+								<span class="text-xl leading-6 tabular-nums">{timeIn(city.timezone)}</span>
 							</div>
-							{#if weather}
-								<div class="flex flex-col items-center">
-									<WeatherIcon icon={weather.icon} class="size-7 text-muted-foreground" />
-									<div class="mt-1 text-xl font-semibold">{weather.temperature}{weather.unit}</div>
-									<div class="text-xs text-muted-foreground">{weather.label}</div>
-								</div>
-							{/if}
-						</div>
+							<div
+								class="mt-0.5 flex items-center justify-between gap-3 text-xs text-muted-foreground"
+							>
+								<span class="whitespace-nowrap">{dateIn(city.timezone)}</span>
+								{#if weather}
+									<span class="flex min-w-0 items-center gap-1.5">
+										<WeatherIcon icon={weather.icon} class="size-4 shrink-0" />
+										<span class="font-medium whitespace-nowrap text-foreground tabular-nums">
+											{weather.temperature}{weather.unit}
+										</span>
+										<span class="truncate">{weather.label}</span>
+									</span>
+								{/if}
+							</div>
+						</li>
 					{/each}
-				</div>
+				</FramedList>
 			</section>
 		{/if}
 
 		<!-- Market status -->
 		{#if filteredMarkets.length}
 			<section aria-labelledby="markets">
-				<h2 id="markets" class="mb-3 text-sm font-semibold text-muted-foreground">Markets</h2>
+				<h2 id="markets" class="mb-2 text-sm font-medium">Markets</h2>
 
-				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				<FramedList class="gap-y-2">
 					{#each filteredMarkets as market (market.id)}
 						{const status = $derived(liveStatus(market, now))}
-						<div class="rounded-lg border bg-card p-4 text-card-foreground">
-							<div class="flex items-start justify-between gap-3">
-								<div class="min-w-0">
-									<div class="flex items-center gap-2 font-medium">
-										<Landmark class="size-4 shrink-0 text-muted-foreground" />
-										<span class="truncate">{market.title}</span>
-									</div>
-									<div class="mt-1 truncate text-sm text-muted-foreground">
-										{market.city}, {market.country}
-									</div>
-								</div>
-								<div class="flex shrink-0 flex-col items-end gap-1">
-									<Badge variant={status === 'open' ? 'success' : 'secondary'}>
-										<span
-											class={[
-												'size-1.5 rounded-full',
-												status === 'open' ? 'bg-success' : 'bg-muted-foreground'
-											]}
-										></span>
-										{marketStatusLabel(status)}
-									</Badge>
-									<div class="text-xs text-muted-foreground">{liveCountdown(market, now)}</div>
-								</div>
+						<li class="px-2.5 py-2">
+							<div class="flex items-center justify-between gap-3">
+								<span class="truncate font-medium">{market.title}</span>
+								<Badge variant={status === 'open' ? 'success' : 'secondary'}>
+									{marketStatusLabel(status)}
+								</Badge>
 							</div>
-							<div
-								class="mt-3 flex items-center justify-between gap-3 text-xs text-muted-foreground"
-							>
+							<div class="mt-0.5 flex justify-between gap-3 text-xs text-muted-foreground">
+								<span class="truncate">{market.city}, {market.country}</span>
+								<span class="shrink-0 tabular-nums">{liveCountdown(market, now)}</span>
+							</div>
+							<div class="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
 								<span class="tabular-nums">{market.hoursLabel}</span>
 								{#if market.supplementalDetail}
 									<IconTooltip
 										message={market.supplementalDetail}
-										class="-my-2 -mr-1 hover:text-foreground"
+										class="-my-1 hover:text-foreground"
 										aria-label={`Schedule detail for ${market.title}`}
 									>
 										<Info class="size-3.5" />
 									</IconTooltip>
 								{/if}
 							</div>
-						</div>
+						</li>
 					{/each}
-				</div>
+				</FramedList>
 			</section>
 		{/if}
 
@@ -370,39 +360,33 @@
 		{#if filteredWebsites.length}
 			{#each websiteGroups as group (group.id)}
 				<section aria-labelledby={`websites-${group.id}`}>
-					<h2 id={`websites-${group.id}`} class="mb-3 text-sm font-semibold text-muted-foreground">
+					<h2 id={`websites-${group.id}`} class="mb-2 text-sm font-medium">
 						{group.title}
 					</h2>
 
-					<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+					<FramedList>
 						{#each group.websites as site (site.id)}
 							{const favicon = $derived(faviconUrls(site.id, site.iconVersion))}
-							<div
-								class="group relative flex flex-col rounded-lg border bg-card p-4 text-card-foreground hover:border-primary/50"
-							>
+							<li class="group hover:bg-muted">
 								<a
 									href={site.url}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="flex items-start gap-3"
+									class={[
+										'flex h-full min-h-10 items-center gap-3 rounded-md py-2 pl-2.5 -outline-offset-2 pointer-coarse:min-h-11',
+										site.kind === 'personal' ? 'pr-10' : 'pr-2.5'
+									]}
 								>
 									<WebsiteIcon lightSrc={favicon.light} darkSrc={favicon.dark} />
 									<span class="min-w-0 flex-1">
-										<span
-											class={[
-												'flex w-full items-center gap-2 font-medium',
-												site.kind === 'personal' && 'pr-6'
-											]}
-										>
-											<span class="flex min-w-0 items-center gap-1.5">
-												<span class="truncate">{site.title}</span>
-												<ExternalLink
-													class="size-3.5 shrink-0 text-muted-foreground opacity-0 group-hover:opacity-100"
-												/>
-											</span>
+										<span class="flex items-center gap-1.5 font-medium">
+											<span class="truncate">{site.title}</span>
+											<ExternalLink
+												class="size-3.5 shrink-0 text-muted-foreground opacity-0 group-hover:opacity-100"
+											/>
 										</span>
 										{#if site.description}
-											<span class="line-clamp-2 text-sm text-muted-foreground">
+											<span class="line-clamp-2 text-xs text-muted-foreground">
 												{site.description}
 											</span>
 										{/if}
@@ -413,7 +397,7 @@
 									<IconTooltip
 										message={healthLabel(health)}
 										data-health-status={health?.state ?? 'unknown'}
-										class="absolute top-4 right-2"
+										class="absolute top-1/2 right-1 -translate-y-1/2"
 									>
 										<span
 											class={[
@@ -427,9 +411,9 @@
 										></span>
 									</IconTooltip>
 								{/if}
-							</div>
+							</li>
 						{/each}
-					</div>
+					</FramedList>
 				</section>
 			{/each}
 		{:else if data.websites.length}
@@ -440,35 +424,27 @@
 
 		<!-- GitHub projects -->
 		<section>
-			<div class="mb-3 flex items-center justify-between gap-3">
-				<h2 class="text-sm font-semibold text-muted-foreground">GitHub projects</h2>
+			<div class="mb-2 flex items-center justify-between gap-3">
+				<h2 class="text-sm font-medium">GitHub projects</h2>
 				{#if data.projects.length}
 					<ProjectFilters bind:visibility={visibilityFilter} bind:status={statusFilter} />
 				{/if}
 			</div>
 			{#if filteredProjects.length}
-				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				<FramedList class="gap-y-2">
 					{#each filteredProjects as project (project.id)}
-						<div
-							class={[
-								'group relative isolate flex flex-col rounded-lg border bg-card p-4 text-card-foreground',
-								project.favorite
-									? 'border-favorite/40 hover:border-favorite/80'
-									: 'hover:border-primary/50'
-							]}
-						>
+						<li class="isolate flex flex-col overflow-hidden px-2.5 py-2">
 							{#if project.favorite}<FavoriteHearts />{/if}
 							<div class="flex items-center justify-between gap-2">
 								<a
 									href={project.url}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="flex min-w-0 items-center gap-2 font-medium"
+									class="truncate font-medium -outline-offset-2 hover:underline"
 								>
-									<GithubMark class="size-4 shrink-0" />
-									<span class="truncate">{project.name}</span>
+									{project.name}
 								</a>
-								<div class="-mr-1 flex shrink-0 items-center">
+								<div class="-my-1 -mr-1 flex shrink-0 items-center">
 									{#if project.archived}
 										<IconTooltip message="Archived repository" data-archived class="text-warning">
 											<Archive class="size-4" />
@@ -491,15 +467,15 @@
 								</div>
 							</div>
 							{#if project.descriptionOverride ?? project.description}
-								<p class="mt-1 line-clamp-2 flex-1 text-sm text-muted-foreground">
+								<p class="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
 									{project.descriptionOverride ?? project.description}
 								</p>
 							{/if}
-							<div class="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
+							<div class="mt-auto flex items-center gap-3 pt-2 text-xs text-muted-foreground">
 								{#if project.language}
 									<span>{project.language}</span>
 								{/if}
-								<span class="inline-flex items-center gap-1">
+								<span class="inline-flex items-center gap-1 tabular-nums">
 									<Star class="size-3" />
 									{project.stars}
 								</span>
@@ -517,15 +493,15 @@
 										href={project.homepage}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="ml-auto inline-flex items-center gap-1 hover:text-foreground"
+										class="ml-auto inline-flex items-center gap-1 text-primary hover:text-primary-strong hover:underline"
 									>
 										<ExternalLink class="size-3" /> Site
 									</a>
 								{/if}
 							</div>
-						</div>
+						</li>
 					{/each}
-				</div>
+				</FramedList>
 			{:else if data.projects.length}
 				<p class="text-sm text-muted-foreground">
 					{searchedProjects.length
@@ -535,7 +511,9 @@
 			{:else}
 				<p class="text-sm text-muted-foreground">
 					No projects to show. Open
-					<a class="text-brand underline hover:text-brand-strong" href={resolve('admin')}>Admin</a>
+					<a class="text-primary underline hover:text-primary-strong" href={resolve('admin')}>
+						Admin
+					</a>
 					to sync or unhide projects.
 				</p>
 			{/if}
@@ -544,7 +522,7 @@
 
 	<!-- Footer -->
 	<footer class="border-t">
-		<div class="mx-auto flex max-w-6xl items-center justify-center gap-4 px-4 py-6 text-sm">
+		<div class="mx-auto flex max-w-6xl items-center justify-center gap-4 px-4 py-6 text-xs">
 			<a
 				href="https://legal.kaufmann.dev/imprint?site=hub.kaufmann.dev"
 				target="_blank"

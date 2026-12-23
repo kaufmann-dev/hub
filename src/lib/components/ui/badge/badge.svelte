@@ -5,14 +5,14 @@
 		base: 'h-5 gap-1 rounded-sm border border-transparent px-2 py-0.5 text-xs font-medium has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3! aria-invalid:border-destructive group/badge inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap [&>svg]:pointer-events-none',
 		variants: {
 			variant: {
-				default: 'bg-primary text-primary-foreground [a]:hover:bg-primary/80',
+				default: 'bg-primary text-primary-foreground [a]:hover:bg-primary-strong',
 				secondary: 'bg-muted text-foreground [a]:hover:bg-accent',
-				success: 'bg-success/14 text-success',
-				warning: 'bg-warning/14 text-warning',
-				destructive: 'bg-destructive/14 [a]:hover:bg-destructive/20 text-destructive',
+				success: 'bg-success-tag text-success-tag-foreground',
+				warning: 'bg-warning-tag text-warning-tag-foreground',
+				destructive: 'bg-destructive-tag text-destructive-tag-foreground',
 				outline: 'border-border text-foreground [a]:hover:bg-accent [a]:hover:text-foreground',
 				ghost: 'hover:bg-accent hover:text-foreground',
-				link: 'text-brand underline-offset-4 hover:text-brand-strong hover:underline'
+				link: 'text-primary underline-offset-4 hover:text-primary-strong hover:underline'
 			}
 		},
 		defaultVariants: {

@@ -7,26 +7,26 @@
 		base: "aria-invalid:border-destructive rounded-md border border-transparent text-sm font-medium active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 pointer-coarse:min-h-11 [&_svg]:pointer-events-none [&_svg]:shrink-0",
 		variants: {
 			variant: {
-				default: 'bg-primary font-semibold text-primary-foreground hover:bg-primary/80',
+				default: 'bg-primary font-semibold text-primary-foreground hover:bg-primary-strong',
 				outline:
-					'border-border bg-background hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground dark:bg-transparent',
+					'border-border bg-transparent hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground',
 				secondary:
 					'bg-secondary text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]',
 				ghost:
-					'hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground',
-				destructive: 'border-border bg-background hover:bg-accent text-destructive',
-				link: 'text-brand underline-offset-4 hover:text-brand-strong hover:underline'
+					'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground',
+				destructive: 'border-border bg-transparent hover:bg-muted text-destructive',
+				link: 'text-primary underline-offset-4 hover:text-primary-strong hover:underline'
 			},
 			size: {
 				default:
-					'h-8 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5',
+					'h-10 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5',
 				xs: "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3",
 				sm: 'h-8 gap-1 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
-				lg: 'h-9 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3',
-				icon: "size-8 pointer-coarse:min-w-11 [&_svg:not([class*='size-'])]:size-4.5",
+				lg: 'h-11 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3',
+				icon: "size-10 pointer-coarse:min-w-11 [&_svg:not([class*='size-'])]:size-4.5",
 				'icon-xs': "size-6 pointer-coarse:min-w-11 [&_svg:not([class*='size-'])]:size-3",
 				'icon-sm': "size-8 pointer-coarse:min-w-11 [&_svg:not([class*='size-'])]:size-4.5",
-				'icon-lg': "size-9 pointer-coarse:min-w-11 [&_svg:not([class*='size-'])]:size-4.5"
+				'icon-lg': "size-11 pointer-coarse:min-w-11 [&_svg:not([class*='size-'])]:size-4.5"
 			}
 		},
 		compoundVariants: [

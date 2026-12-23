@@ -2,12 +2,13 @@
 	import { fromAction } from 'svelte/attachments';
 	import { superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
-	import { ArrowLeft, ChevronsUpDown } from '@lucide/svelte';
+	import { ChevronsUpDown } from '@lucide/svelte';
 	import { citySchema } from '#lib/schemas.js';
 	import * as Form from '#lib/components/ui/form/index.js';
 	import * as Command from '#lib/components/ui/command/index.js';
 	import * as Popover from '#lib/components/ui/popover/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
+	import AdminPanel from '#lib/components/admin/AdminPanel.svelte';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import type { PageData } from './$types';
 
@@ -142,96 +143,88 @@
 <svelte:head><title>{data.isEdit ? 'Edit city' : 'Add city'} · Admin</title></svelte:head>
 
 <div class="min-h-svh bg-background text-foreground">
-	<main class="mx-auto max-w-xl px-4 py-8">
-		<div class="mb-6 flex items-center gap-3">
-			<a
-				href="/admin?tab=cities"
-				class={buttonVariants({ variant: 'ghost', size: 'icon' })}
-				aria-label="Back"
-			>
-				<ArrowLeft />
-			</a>
-			<h1 class="text-2xl font-semibold">{data.isEdit ? 'Edit city' : 'Add city'}</h1>
-		</div>
+	<main class="mx-auto max-w-xl space-y-6 px-4 py-6">
+		<AdminPanel title={data.isEdit ? 'Edit city' : 'Add city'} backHref="/admin?tab=cities">
+			<form method="POST" {@attach fromAction(enhance)}>
+				<div class="space-y-4 p-4">
+					<Form.Field {form} name="name">
+						<Form.Control>
+							{#snippet children({ props })}
+								<Form.Label>City</Form.Label>
+								<input type="hidden" name={props.name} value={$formData.name ?? ''} />
+								<Popover.Root bind:open>
+									<Popover.Trigger
+										id={props.id}
+										class={buttonVariants({
+											variant: 'outline',
+											class: 'w-full justify-between bg-background px-2.5 font-normal'
+										})}
+										role="combobox"
+										aria-expanded={open}
+										aria-invalid={props['aria-invalid']}
+									>
+										<span class={['min-w-0 truncate', !hasCityDetails && 'text-muted-foreground']}>
+											{triggerLabel}
+										</span>
+										<ChevronsUpDown class="size-4 shrink-0 text-muted-foreground" />
+									</Popover.Trigger>
+									<Popover.Content align="start" class="w-[min(28rem,calc(100vw-2rem))] p-2">
+										<div class="space-y-2">
+											<Input
+												value={searchQuery}
+												placeholder="Search city..."
+												aria-label="Search city"
+												autocomplete="off"
+												oninput={handleSearchInput}
+											/>
+											<Command.Root shouldFilter={false} class="rounded-none p-0">
+												<Command.List>
+													{#if searchStatus === 'loading'}
+														<Command.Loading class="px-2 py-3 text-sm text-muted-foreground">
+															Searching cities...
+														</Command.Loading>
+													{:else if searchStatus === 'error'}
+														<div class="px-2 py-3 text-sm text-destructive">{searchError}</div>
+													{:else if searchQuery.trim().length < 2}
+														<Command.Empty>Type at least 2 characters.</Command.Empty>
+													{:else if suggestions.length === 0}
+														<Command.Empty>No cities found.</Command.Empty>
+													{:else}
+														<Command.Group heading="Cities">
+															{#each suggestions as suggestion (suggestion.id)}
+																<Command.Item
+																	value={suggestion.label}
+																	onSelect={() => selectSuggestion(suggestion)}
+																>
+																	<div class="min-w-0">
+																		<div class="truncate font-medium">{suggestion.label}</div>
+																		<div class="truncate text-xs text-muted-foreground">
+																			{suggestion.timezone}
+																		</div>
+																	</div>
+																</Command.Item>
+															{/each}
+														</Command.Group>
+													{/if}
+												</Command.List>
+											</Command.Root>
+										</div>
+									</Popover.Content>
+								</Popover.Root>
+							{/snippet}
+						</Form.Control>
+						<Form.FieldErrors />
+					</Form.Field>
 
-		<form method="POST" {@attach fromAction(enhance)} class="space-y-4">
-			<Form.Field {form} name="name">
-				<Form.Control>
-					{#snippet children({ props })}
-						<Form.Label>City</Form.Label>
-						<input type="hidden" name={props.name} value={$formData.name ?? ''} />
-						<Popover.Root bind:open>
-							<Popover.Trigger
-								id={props.id}
-								class={buttonVariants({
-									variant: 'outline',
-									class: 'h-auto min-h-8 w-full justify-between gap-2 px-2.5 py-1.5 text-left'
-								})}
-								role="combobox"
-								aria-expanded={open}
-								aria-invalid={props['aria-invalid']}
-							>
-								<span class={['min-w-0 truncate', !hasCityDetails && 'text-muted-foreground']}>
-									{triggerLabel}
-								</span>
-								<ChevronsUpDown class="size-4 shrink-0 text-muted-foreground" />
-							</Popover.Trigger>
-							<Popover.Content align="start" class="w-[min(28rem,calc(100vw-2rem))] p-2">
-								<div class="space-y-2">
-									<Input
-										value={searchQuery}
-										placeholder="Search city..."
-										aria-label="Search city"
-										autocomplete="off"
-										oninput={handleSearchInput}
-									/>
-									<Command.Root shouldFilter={false} class="rounded-none p-0">
-										<Command.List>
-											{#if searchStatus === 'loading'}
-												<Command.Loading class="px-2 py-3 text-sm text-muted-foreground">
-													Searching cities...
-												</Command.Loading>
-											{:else if searchStatus === 'error'}
-												<div class="px-2 py-3 text-sm text-destructive">{searchError}</div>
-											{:else if searchQuery.trim().length < 2}
-												<Command.Empty>Type at least 2 characters.</Command.Empty>
-											{:else if suggestions.length === 0}
-												<Command.Empty>No cities found.</Command.Empty>
-											{:else}
-												<Command.Group heading="Cities">
-													{#each suggestions as suggestion (suggestion.id)}
-														<Command.Item
-															value={suggestion.label}
-															onSelect={() => selectSuggestion(suggestion)}
-														>
-															<div class="min-w-0">
-																<div class="truncate font-medium">{suggestion.label}</div>
-																<div class="truncate text-xs text-muted-foreground">
-																	{suggestion.timezone}
-																</div>
-															</div>
-														</Command.Item>
-													{/each}
-												</Command.Group>
-											{/if}
-										</Command.List>
-									</Command.Root>
-								</div>
-							</Popover.Content>
-						</Popover.Root>
-					{/snippet}
-				</Form.Control>
-				<Form.FieldErrors />
-			</Form.Field>
-
-			<input type="hidden" name="timezone" value={$formData.timezone ?? ''} />
-			<input type="hidden" name="latitude" value={hiddenNumberValue($formData.latitude)} />
-			<input type="hidden" name="longitude" value={hiddenNumberValue($formData.longitude)} />
-
-			<div class="flex gap-2">
-				<Form.Button disabled={!hasCityDetails}>{data.isEdit ? 'Save' : 'Create'}</Form.Button>
-				<a href="/admin?tab=cities" class={buttonVariants({ variant: 'outline' })}>Cancel</a>
-			</div>
-		</form>
+					<input type="hidden" name="timezone" value={$formData.timezone ?? ''} />
+					<input type="hidden" name="latitude" value={hiddenNumberValue($formData.latitude)} />
+					<input type="hidden" name="longitude" value={hiddenNumberValue($formData.longitude)} />
+				</div>
+				<div class="flex justify-end gap-2 border-t px-4 py-3">
+					<a href="/admin?tab=cities" class={buttonVariants({ variant: 'outline' })}>Cancel</a>
+					<Form.Button disabled={!hasCityDetails}>{data.isEdit ? 'Save' : 'Create'}</Form.Button>
+				</div>
+			</form>
+		</AdminPanel>
 	</main>
 </div>

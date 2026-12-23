@@ -348,9 +348,9 @@
 <svelte:head><title>Admin · Hub</title></svelte:head>
 
 <div class="min-h-svh bg-background text-foreground">
-	<header class="border-b">
-		<div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-			<div class="flex items-center gap-3">
+	<header class="border-b bg-card">
+		<div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-2">
+			<div class="-ml-2 flex items-center gap-2">
 				<a
 					href={resolve('/')}
 					class={buttonVariants({ variant: 'ghost', size: 'icon' })}
@@ -358,10 +358,10 @@
 				>
 					<ArrowLeft />
 				</a>
-				<h1 class="text-2xl font-semibold">Hub admin</h1>
+				<h1 class="text-base font-semibold">Hub admin</h1>
 			</div>
 			<form method="POST" action="/auth/logout">
-				<Button type="submit" variant="outline" size="sm">
+				<Button type="submit" variant="outline">
 					<LogOut class="size-4" /> Logout
 				</Button>
 			</form>
@@ -370,7 +370,7 @@
 
 	<main class="mx-auto max-w-5xl px-4 py-6">
 		<Tabs.Root value={activeTab} onValueChange={setActiveTab}>
-			<Tabs.List class="max-w-full justify-start overflow-x-auto overflow-y-hidden">
+			<Tabs.List class="no-scrollbar overflow-x-auto overflow-y-hidden">
 				<Tabs.Trigger value="websites">Websites ({data.websites.length})</Tabs.Trigger>
 				<Tabs.Trigger value="projects">Projects ({data.projects.length})</Tabs.Trigger>
 				<Tabs.Trigger value="cities">Cities ({data.cities.length})</Tabs.Trigger>
@@ -378,8 +378,8 @@
 			</Tabs.List>
 
 			<!-- Websites -->
-			<Tabs.Content value="websites" class="space-y-3">
-				<div class="flex flex-wrap items-center justify-end gap-3">
+			<Tabs.Content value="websites" class="space-y-4 pt-2">
+				<div class="flex flex-wrap items-center justify-end gap-2">
 					<form
 						method="POST"
 						action="?/refreshFavicons"
@@ -411,20 +411,20 @@
 							};
 						})}
 					>
-						<Button type="submit" variant="outline" size="sm" disabled={refreshingFavicons}>
+						<Button type="submit" variant="outline" disabled={refreshingFavicons}>
 							<RefreshCw class={['size-4', refreshingFavicons && 'animate-spin']} />
 							{refreshingFavicons ? 'Refreshing…' : 'Refresh icons'}
 						</Button>
 					</form>
 
-					<a href={resolve('admin/websites')} class={buttonVariants({ size: 'sm' })}>
+					<a href={resolve('admin/websites')} class={buttonVariants()}>
 						<Plus class="size-4" />Add website
 					</a>
 				</div>
-				<div class="space-y-5">
+				<div class="space-y-6">
 					{#each websiteGroups as group (group.id)}
-						<section class="space-y-3" aria-labelledby={`websites-${group.id}`}>
-							<h2 id={`websites-${group.id}`} class="text-sm font-semibold text-muted-foreground">
+						<section class="space-y-2" aria-labelledby={`websites-${group.id}`}>
+							<h2 id={`websites-${group.id}`} class="text-sm font-medium">
 								{group.title}
 							</h2>
 							<AdminSortableList
@@ -441,7 +441,7 @@
 									{#if site}
 										<div class="min-w-0 flex-1">
 											<div class="font-medium">{site.title}</div>
-											<div class="truncate text-sm text-muted-foreground">{site.url}</div>
+											<div class="truncate text-xs text-muted-foreground">{site.url}</div>
 										</div>
 										<form
 											method="POST"
@@ -453,7 +453,7 @@
 											<Button
 												type="submit"
 												variant="ghost"
-												size="icon"
+												size="icon-sm"
 												aria-label={site.hidden ? 'Show' : 'Hide'}
 											>
 												{#if site.hidden}<EyeOff />{:else}<Eye />{/if}
@@ -461,7 +461,7 @@
 										</form>
 										<a
 											href={resolve(`admin/websites/${site.id}`)}
-											class={buttonVariants({ variant: 'ghost', size: 'icon' })}
+											class={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
 											aria-label="Edit"
 										>
 											<Pencil />
@@ -472,8 +472,14 @@
 											{@attach fromAction(enhance, () => stayOnPage)}
 										>
 											<input type="hidden" name="id" value={site.id} />
-											<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
-												<Trash2 class="text-destructive" />
+											<Button
+												type="submit"
+												variant="ghost"
+												size="icon-sm"
+												class="hover:text-destructive"
+												aria-label="Delete"
+											>
+												<Trash2 />
 											</Button>
 										</form>
 									{/if}
@@ -485,15 +491,15 @@
 			</Tabs.Content>
 
 			<!-- Projects -->
-			<Tabs.Content value="projects" class="space-y-3">
-				<div class="flex flex-wrap items-center justify-end gap-3">
+			<Tabs.Content value="projects" class="space-y-4 pt-2">
+				<div class="flex flex-wrap items-center justify-end gap-2">
 					<form
 						method="POST"
 						action="?/setAllProjectsHidden"
 						{@attach fromAction(enhance, () => stayOnPage)}
 					>
 						<input type="hidden" name="hidden" value={(!allHidden).toString()} />
-						<Button type="submit" variant="outline" size="sm">
+						<Button type="submit" variant="outline">
 							{#if allHidden}
 								<Eye class="size-4" /> Show all projects
 							{:else}
@@ -513,12 +519,7 @@
 							};
 						})}
 					>
-						<Button
-							type="submit"
-							variant="outline"
-							size="sm"
-							disabled={savingReorder === 'projects'}
-						>
+						<Button type="submit" variant="outline" disabled={savingReorder === 'projects'}>
 							<RotateCcw class="size-4" /> Reset order
 						</Button>
 					</form>
@@ -546,7 +547,7 @@
 							};
 						})}
 					>
-						<Button type="submit" size="sm" disabled={syncing}>
+						<Button type="submit" disabled={syncing}>
 							<RefreshCw class={['size-4', syncing && 'animate-spin']} />
 							{syncing ? 'Syncing…' : 'Sync now'}
 						</Button>
@@ -580,7 +581,7 @@
 										<Badge variant="secondary"><Lock class="size-3" />Private</Badge>
 									{/if}
 								</div>
-								<div class="truncate text-sm text-muted-foreground">
+								<div class="truncate text-xs text-muted-foreground">
 									{project.descriptionOverride ?? project.description ?? '—'}
 								</div>
 							</div>
@@ -594,7 +595,7 @@
 								<Button
 									type="submit"
 									variant="ghost"
-									size="icon"
+									size="icon-sm"
 									aria-label={project.favorite ? 'Remove from favorites' : 'Add to favorites'}
 								>
 									<Heart class={project.favorite ? 'fill-current text-favorite' : undefined} />
@@ -610,7 +611,7 @@
 								<Button
 									type="submit"
 									variant="ghost"
-									size="icon"
+									size="icon-sm"
 									aria-label={project.hidden ? 'Show' : 'Hide'}
 								>
 									{#if project.hidden}<EyeOff />{:else}<Eye />{/if}
@@ -618,7 +619,7 @@
 							</form>
 							<a
 								href={resolve(`admin/projects/${project.id}`)}
-								class={buttonVariants({ variant: 'ghost', size: 'icon' })}
+								class={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
 								aria-label="Edit"
 							>
 								<Pencil />
@@ -629,9 +630,9 @@
 			</Tabs.Content>
 
 			<!-- Cities -->
-			<Tabs.Content value="cities" class="space-y-3">
+			<Tabs.Content value="cities" class="space-y-4 pt-2">
 				<div class="flex justify-end">
-					<a href={resolve('admin/cities')} class={buttonVariants({ size: 'sm' })}>
+					<a href={resolve('admin/cities')} class={buttonVariants()}>
 						<Plus class="size-4" />Add city
 					</a>
 				</div>
@@ -649,7 +650,7 @@
 						{#if c}
 							<div class="min-w-0 flex-1">
 								<div class="font-medium">{c.name}</div>
-								<div class="truncate text-sm text-muted-foreground">
+								<div class="truncate text-xs text-muted-foreground">
 									{c.timezone} · {c.latitude}, {c.longitude}
 								</div>
 							</div>
@@ -663,7 +664,7 @@
 								<Button
 									type="submit"
 									variant="ghost"
-									size="icon"
+									size="icon-sm"
 									aria-label={c.hidden ? 'Show' : 'Hide'}
 								>
 									{#if c.hidden}<EyeOff />{:else}<Eye />{/if}
@@ -671,7 +672,7 @@
 							</form>
 							<a
 								href={resolve(`admin/cities/${c.id}`)}
-								class={buttonVariants({ variant: 'ghost', size: 'icon' })}
+								class={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
 								aria-label="Edit"
 							>
 								<Pencil />
@@ -682,8 +683,14 @@
 								{@attach fromAction(enhance, () => stayOnPage)}
 							>
 								<input type="hidden" name="id" value={c.id} />
-								<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
-									<Trash2 class="text-destructive" />
+								<Button
+									type="submit"
+									variant="ghost"
+									size="icon-sm"
+									class="hover:text-destructive"
+									aria-label="Delete"
+								>
+									<Trash2 />
 								</Button>
 							</form>
 						{/if}
@@ -692,8 +699,8 @@
 			</Tabs.Content>
 
 			<!-- Markets -->
-			<Tabs.Content value="markets" class="space-y-3">
-				<div class="flex flex-wrap items-center justify-end gap-3">
+			<Tabs.Content value="markets" class="space-y-4 pt-2">
+				<div class="flex flex-wrap items-center justify-end gap-2">
 					<form
 						method="POST"
 						action="?/importSupportedMarkets"
@@ -725,13 +732,13 @@
 							};
 						})}
 					>
-						<Button type="submit" variant="outline" size="sm" disabled={importingMarkets}>
+						<Button type="submit" variant="outline" disabled={importingMarkets}>
 							<RefreshCw class={['size-4', importingMarkets && 'animate-spin']} />
 							{importingMarkets ? 'Importing…' : 'Import all canonical markets'}
 						</Button>
 					</form>
 
-					<a href={resolve('admin/markets')} class={buttonVariants({ size: 'sm' })}>
+					<a href={resolve('admin/markets')} class={buttonVariants()}>
 						<Plus class="size-4" />Add market
 					</a>
 				</div>
@@ -749,7 +756,7 @@
 						{#if market}
 							<div class="min-w-0 flex-1">
 								<div class="font-medium">{market.market.title}</div>
-								<div class="truncate text-sm text-muted-foreground">
+								<div class="truncate text-xs text-muted-foreground">
 									{market.market.city}, {market.market.country}
 								</div>
 							</div>
@@ -763,7 +770,7 @@
 								<Button
 									type="submit"
 									variant="ghost"
-									size="icon"
+									size="icon-sm"
 									aria-label={market.hidden ? 'Show' : 'Hide'}
 								>
 									{#if market.hidden}<EyeOff />{:else}<Eye />{/if}
@@ -771,7 +778,7 @@
 							</form>
 							<a
 								href={resolve(`admin/markets/${market.id}`)}
-								class={buttonVariants({ variant: 'ghost', size: 'icon' })}
+								class={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
 								aria-label="Edit"
 							>
 								<Pencil />
@@ -782,8 +789,14 @@
 								{@attach fromAction(enhance, () => stayOnPage)}
 							>
 								<input type="hidden" name="id" value={market.id} />
-								<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
-									<Trash2 class="text-destructive" />
+								<Button
+									type="submit"
+									variant="ghost"
+									size="icon-sm"
+									class="hover:text-destructive"
+									aria-label="Delete"
+								>
+									<Trash2 />
 								</Button>
 							</form>
 						{/if}

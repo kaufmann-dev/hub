@@ -7,6 +7,7 @@
 	import { websiteIconSchema, type WebsiteIconSchema } from '#lib/schemas.js';
 	import { faviconUrls } from '#lib/favicon.js';
 	import WebsiteIcon from '#lib/components/hub/WebsiteIcon.svelte';
+	import AdminPanel from '#lib/components/admin/AdminPanel.svelte';
 	import * as Form from '#lib/components/ui/form/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -37,56 +38,46 @@
 	const accept = 'image/png,image/svg+xml,image/jpeg,image/gif,image/webp,image/x-icon,.ico';
 </script>
 
-<section class="mt-10 space-y-4 border-t pt-6">
-	<div class="flex items-center gap-3">
-		<div class="rounded-md border bg-card p-2">
-			<WebsiteIcon lightSrc={preview.light} darkSrc={preview.dark} />
+<AdminPanel title="Icon override">
+	<form method="POST" action="?/icon" enctype="multipart/form-data" {@attach fromAction(enhance)}>
+		<div class="space-y-4 p-4">
+			<div class="flex items-center gap-3">
+				<WebsiteIcon lightSrc={preview.light} darkSrc={preview.dark} />
+				<p class="text-xs text-muted-foreground">
+					{hasIconOverride
+						? 'Showing an uploaded icon instead of the discovered favicon.'
+						: 'Showing the discovered favicon. Upload an icon to replace it.'}
+				</p>
+			</div>
+
+			<Form.Field {form} name="icon">
+				<Form.Control>
+					{#snippet children({ props })}
+						<Form.Label>Icon</Form.Label>
+						<Input {...props} type="file" {accept} bind:files={$icon} />
+					{/snippet}
+				</Form.Control>
+				<Form.Description>
+					Used for both themes unless a dark icon is set. Max 200 KB.
+				</Form.Description>
+				<Form.FieldErrors />
+			</Form.Field>
+
+			<Form.Field {form} name="darkIcon">
+				<Form.Control>
+					{#snippet children({ props })}
+						<Form.Label>Dark icon (optional)</Form.Label>
+						<Input {...props} type="file" {accept} bind:files={$darkIcon} />
+					{/snippet}
+				</Form.Control>
+				<Form.FieldErrors />
+			</Form.Field>
 		</div>
-		<div>
-			<h2 class="text-sm font-semibold">Icon override</h2>
-			<p class="text-sm text-muted-foreground">
-				{hasIconOverride
-					? 'Showing an uploaded icon instead of the discovered favicon.'
-					: 'Showing the discovered favicon. Upload an icon to replace it.'}
-			</p>
-		</div>
-	</div>
-
-	<form
-		method="POST"
-		action="?/icon"
-		enctype="multipart/form-data"
-		{@attach fromAction(enhance)}
-		class="space-y-4"
-	>
-		<Form.Field {form} name="icon">
-			<Form.Control>
-				{#snippet children({ props })}
-					<Form.Label>Icon</Form.Label>
-					<Input {...props} type="file" {accept} bind:files={$icon} />
-				{/snippet}
-			</Form.Control>
-			<Form.Description>
-				Used for both themes unless a dark icon is set. Max 200 KB.
-			</Form.Description>
-			<Form.FieldErrors />
-		</Form.Field>
-
-		<Form.Field {form} name="darkIcon">
-			<Form.Control>
-				{#snippet children({ props })}
-					<Form.Label>Dark icon (optional)</Form.Label>
-					<Input {...props} type="file" {accept} bind:files={$darkIcon} />
-				{/snippet}
-			</Form.Control>
-			<Form.FieldErrors />
-		</Form.Field>
-
-		<div class="flex gap-2">
-			<Form.Button variant="outline" disabled={$submitting}>Upload icon</Form.Button>
+		<div class="flex justify-end gap-2 border-t px-4 py-3">
 			{#if hasIconOverride}
 				<Button type="submit" variant="outline" form="remove-icon">Use discovered favicon</Button>
 			{/if}
+			<Form.Button variant="outline" disabled={$submitting}>Upload icon</Form.Button>
 		</div>
 	</form>
 
@@ -99,4 +90,4 @@
 			await update();
 		})}
 	></form>
-</section>
+</AdminPanel>

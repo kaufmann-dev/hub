@@ -7,15 +7,15 @@
 
 /* The accent is the orange of the logo. Favorites have their own pink. */
 :root {
-	--brand: #ab4501;
-	--brand-foreground: #ffffff;
+	--primary: #ab4501;
+	--primary-foreground: #ffffff;
 	--favorite: #ff2056;
 }
 
 .dark,
 [data-theme='dark'] {
-	--brand: #f6722b;
-	--brand-foreground: #0d0e11;
+	--primary: #f6722b;
+	--primary-foreground: #0d0e11;
 	--favorite: #ff637e;
 }
 

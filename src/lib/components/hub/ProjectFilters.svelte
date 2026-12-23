@@ -24,21 +24,18 @@
 		value: T;
 		label: string;
 		icon: Component<{ class?: string }>;
-		pressedClass: string;
 	};
 
 	const visibilityItems: FilterItem<ProjectVisibility>[] = [
 		{
 			value: 'private',
 			label: 'Private',
-			icon: Lock,
-			pressedClass: 'data-[state=on]:text-foreground'
+			icon: Lock
 		},
 		{
 			value: 'public',
 			label: 'Public',
-			icon: Globe,
-			pressedClass: 'data-[state=on]:text-foreground'
+			icon: Globe
 		}
 	];
 
@@ -46,20 +43,17 @@
 		{
 			value: 'archived',
 			label: 'Archived',
-			icon: Archive,
-			pressedClass: 'data-[state=on]:text-warning'
+			icon: Archive
 		},
 		{
 			value: 'dependabot-on',
 			label: 'Dependabot alerts enabled',
-			icon: ShieldCheck,
-			pressedClass: 'data-[state=on]:text-success'
+			icon: ShieldCheck
 		},
 		{
 			value: 'dependabot-off',
 			label: 'Dependabot alerts disabled',
-			icon: ShieldOff,
-			pressedClass: 'data-[state=on]:text-destructive'
+			icon: ShieldOff
 		}
 	];
 </script>
@@ -72,9 +66,9 @@
 					{...props}
 					value={item.value}
 					aria-label={item.label}
-					class={cn('text-muted-foreground', item.pressedClass)}
+					class="text-muted-foreground"
 				>
-					<item.icon class="size-4.5" />
+					<item.icon />
 				</ToggleGroup.Item>
 			{/snippet}
 		</Tooltip.Trigger>
@@ -85,7 +79,7 @@
 <div class={cn('flex shrink-0 items-center gap-2', className)}>
 	<ToggleGroup.Root
 		type="multiple"
-		variant="outline"
+		spacing={1}
 		size="sm"
 		bind:value={visibility}
 		aria-label="Filter by visibility"
@@ -96,7 +90,7 @@
 	</ToggleGroup.Root>
 	<ToggleGroup.Root
 		type="multiple"
-		variant="outline"
+		spacing={1}
 		size="sm"
 		bind:value={status}
 		aria-label="Filter by status"

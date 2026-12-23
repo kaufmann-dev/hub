@@ -12,6 +12,6 @@
 <DrawerPrimitive.Overlay
 	bind:ref
 	data-slot="drawer-overlay"
-	class={cn('fixed inset-0 z-50 bg-overlay', className)}
+	class={cn('fixed inset-0 z-50 bg-overlay backdrop-blur-overlay', className)}
 	{...restProps}
 />

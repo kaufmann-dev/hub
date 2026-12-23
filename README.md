@@ -5,7 +5,7 @@
 [Coolify Deployment](#coolify-deployment) · [AGENTS.md][agents]
 
 A personal startpage for websites, GitHub projects, live city clocks and weather, and stock-market
-status cards. Includes an OIDC-protected `/admin` area for managing links, cities, watchlists, and
+status. Includes an OIDC-protected `/admin` area for managing links, cities, watchlists, and
 visibility.
 
 ## Development
@@ -67,7 +67,7 @@ Copy `.env.example` to `.env` and fill it in:
   (press `/` to focus).
 - **Clocks & weather**: Live city clocks (IANA timezone) with Open-Meteo weather (no API key),
   refreshed every 10 minutes and on tab focus.
-- **Market status**: Curated stock-exchange cards with live open/closed countdowns backed by a
+- **Market status**: Curated stock exchanges with live open/closed countdowns backed by a
   local schedule engine and `date-holidays` rules.
 - **Websites**: Personal and third-party links with cached, theme-aware favicons (with custom
   light/dark upload overrides) and server-side availability checks.

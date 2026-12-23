@@ -11,24 +11,24 @@
 </script>
 
 {#if failed.includes(lightSrc)}
-	<ExternalLink class="mt-0.5 size-6 shrink-0 text-muted-foreground dark:hidden" />
+	<ExternalLink class="size-5 shrink-0 text-muted-foreground dark:hidden" />
 {:else}
 	<img
 		src={lightSrc}
 		alt=""
-		class="mt-0.5 size-6 shrink-0 rounded dark:hidden"
+		class="size-5 shrink-0 rounded dark:hidden"
 		loading="lazy"
 		onerror={markFailed}
 	/>
 {/if}
 
 {#if failed.includes(darkSrc)}
-	<ExternalLink class="mt-0.5 hidden size-6 shrink-0 text-muted-foreground dark:block" />
+	<ExternalLink class="hidden size-5 shrink-0 text-muted-foreground dark:block" />
 {:else}
 	<img
 		src={darkSrc}
 		alt=""
-		class="mt-0.5 hidden size-6 shrink-0 rounded dark:block"
+		class="hidden size-5 shrink-0 rounded dark:block"
 		loading="lazy"
 		onerror={markFailed}
 	/>

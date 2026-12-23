@@ -30,7 +30,7 @@
 		bind:this={ref}
 		data-slot="native-select"
 		data-size={size}
-		class="h-8 w-full min-w-0 appearance-none rounded-md border border-input bg-background py-1 pr-8 pl-2.5 text-sm outline-none select-none placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive data-[size=sm]:h-8 pointer-coarse:min-h-11 pointer-coarse:text-base"
+		class="h-10 w-full min-w-0 appearance-none rounded-md border border-input bg-background py-1 pr-8 pl-2.5 text-sm outline-none select-none placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive data-[size=sm]:h-8 pointer-coarse:min-h-11 pointer-coarse:text-base"
 		{...restProps}
 	>
 		{@render children?.()}

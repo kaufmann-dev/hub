@@ -2,12 +2,12 @@
 	import { fromAction } from 'svelte/attachments';
 	import { superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
-	import { ArrowLeft } from '@lucide/svelte';
 	import { websiteSchema } from '#lib/schemas.js';
 	import * as Form from '#lib/components/ui/form/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Textarea } from '#lib/components/ui/textarea/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
+	import AdminPanel from '#lib/components/admin/AdminPanel.svelte';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import IconOverrideForm from './IconOverrideForm.svelte';
 	import type { PageData } from './$types';
@@ -23,81 +23,74 @@
 <svelte:head><title>{data.isEdit ? 'Edit website' : 'Add website'} · Admin</title></svelte:head>
 
 <div class="min-h-svh bg-background text-foreground">
-	<main class="mx-auto max-w-xl px-4 py-8">
-		<div class="mb-6 flex items-center gap-3">
-			<a
-				href="/admin?tab=websites"
-				class={buttonVariants({ variant: 'ghost', size: 'icon' })}
-				aria-label="Back"
-			>
-				<ArrowLeft />
-			</a>
-			<h1 class="text-2xl font-semibold">{data.isEdit ? 'Edit website' : 'Add website'}</h1>
-		</div>
+	<main class="mx-auto max-w-xl space-y-6 px-4 py-6">
+		<AdminPanel title={data.isEdit ? 'Edit website' : 'Add website'} backHref="/admin?tab=websites">
+			<form method="POST" action="?/save" {@attach fromAction(enhance)}>
+				<div class="space-y-4 p-4">
+					<Form.Field {form} name="title">
+						<Form.Control>
+							{#snippet children({ props })}
+								<Form.Label>Title</Form.Label>
+								<Input {...props} bind:value={$formData.title} />
+							{/snippet}
+						</Form.Control>
+						<Form.FieldErrors />
+					</Form.Field>
 
-		<form method="POST" action="?/save" {@attach fromAction(enhance)} class="space-y-4">
-			<Form.Field {form} name="title">
-				<Form.Control>
-					{#snippet children({ props })}
-						<Form.Label>Title</Form.Label>
-						<Input {...props} bind:value={$formData.title} />
-					{/snippet}
-				</Form.Control>
-				<Form.FieldErrors />
-			</Form.Field>
+					<Form.Field {form} name="url">
+						<Form.Control>
+							{#snippet children({ props })}
+								<Form.Label>URL</Form.Label>
+								<Input
+									{...props}
+									type="url"
+									placeholder="https://example.com"
+									bind:value={$formData.url}
+								/>
+							{/snippet}
+						</Form.Control>
+						<Form.FieldErrors />
+					</Form.Field>
 
-			<Form.Field {form} name="url">
-				<Form.Control>
-					{#snippet children({ props })}
-						<Form.Label>URL</Form.Label>
-						<Input
-							{...props}
-							type="url"
-							placeholder="https://example.com"
-							bind:value={$formData.url}
-						/>
-					{/snippet}
-				</Form.Control>
-				<Form.FieldErrors />
-			</Form.Field>
+					<Form.Field {form} name="description">
+						<Form.Control>
+							{#snippet children({ props })}
+								<Form.Label>Description</Form.Label>
+								<Textarea {...props} bind:value={$formData.description} />
+							{/snippet}
+						</Form.Control>
+						<Form.FieldErrors />
+					</Form.Field>
 
-			<Form.Field {form} name="description">
-				<Form.Control>
-					{#snippet children({ props })}
-						<Form.Label>Description</Form.Label>
-						<Textarea {...props} bind:value={$formData.description} />
-					{/snippet}
-				</Form.Control>
-				<Form.FieldErrors />
-			</Form.Field>
-
-			<Form.Field {form} name="kind">
-				<Form.Control>
-					{#snippet children({ props })}
-						<Form.Label>Kind</Form.Label>
-						<Select.Root type="single" name={props.name} bind:value={$formData.kind}>
-							<Select.Trigger
-								id={props.id}
-								aria-invalid={props['aria-invalid']}
-								aria-describedby={props['aria-describedby']}
-							>
-								{kindLabel}
-							</Select.Trigger>
-							<Select.Content>
-								<Select.Item value="personal" label="Personal">Personal</Select.Item>
-								<Select.Item value="third_party" label="Third-party">Third-party</Select.Item>
-							</Select.Content>
-						</Select.Root>
-					{/snippet}
-				</Form.Control>
-				<Form.FieldErrors />
-			</Form.Field>
-
-			<div class="flex gap-2">
-				<Form.Button>{data.isEdit ? 'Save' : 'Create'}</Form.Button>
-				<a href="/admin?tab=websites" class={buttonVariants({ variant: 'outline' })}>Cancel</a>
-			</div>
-		</form>
+					<Form.Field {form} name="kind">
+						<Form.Control>
+							{#snippet children({ props })}
+								<Form.Label>Kind</Form.Label>
+								<Select.Root type="single" name={props.name} bind:value={$formData.kind}>
+									<Select.Trigger
+										id={props.id}
+										class="w-full"
+										aria-invalid={props['aria-invalid']}
+										aria-describedby={props['aria-describedby']}
+									>
+										{kindLabel}
+									</Select.Trigger>
+									<Select.Content>
+										<Select.Item value="personal" label="Personal">Personal</Select.Item>
+										<Select.Item value="third_party" label="Third-party">Third-party</Select.Item>
+									</Select.Content>
+								</Select.Root>
+							{/snippet}
+						</Form.Control>
+						<Form.FieldErrors />
+					</Form.Field>
+				</div>
+				<div class="flex justify-end gap-2 border-t px-4 py-3">
+					<a href="/admin?tab=websites" class={buttonVariants({ variant: 'outline' })}>Cancel</a>
+					<Form.Button>{data.isEdit ? 'Save' : 'Create'}</Form.Button>
+				</div>
+			</form>
+		</AdminPanel>
 
 		{#if data.isEdit}
 			<IconOverrideForm

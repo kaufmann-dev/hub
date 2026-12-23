@@ -3,10 +3,10 @@
 	import { resolve } from '$app/paths';
 	import { superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
-	import { ArrowLeft } from '@lucide/svelte';
 	import { marketWatchlistSchema } from '#lib/schemas.js';
 	import * as Form from '#lib/components/ui/form/index.js';
 	import { Switch } from '#lib/components/ui/switch/index.js';
+	import AdminPanel from '#lib/components/admin/AdminPanel.svelte';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import type { PageData } from './$types';
 
@@ -20,41 +20,32 @@
 <svelte:head><title>Edit market · Admin</title></svelte:head>
 
 <div class="min-h-svh bg-background text-foreground">
-	<main class="mx-auto max-w-xl px-4 py-8">
-		<div class="mb-2 flex items-center gap-3">
-			<a
-				href={resolve('admin?tab=markets')}
-				class={buttonVariants({ variant: 'ghost', size: 'icon' })}
-				aria-label="Back"
-			>
-				<ArrowLeft />
-			</a>
-			<h1 class="text-2xl font-semibold">{data.market.market.title}</h1>
-		</div>
-		<p class="mb-6 pl-11 text-sm text-muted-foreground pointer-coarse:pl-14">
-			{data.market.market.city}, {data.market.market.country}
-		</p>
-
-		<form method="POST" {@attach fromAction(enhance)} class="space-y-4">
-			<Form.Field {form} name="hidden">
-				<div class="flex items-center justify-between rounded-lg border p-3">
-					<Form.Control>
-						{#snippet children({ props })}
-							<Form.Label>Hidden from hub</Form.Label>
-							<Switch {...props} bind:checked={$formData.hidden} />
-						{/snippet}
-					</Form.Control>
+	<main class="mx-auto max-w-xl space-y-6 px-4 py-6">
+		<AdminPanel title={data.market.market.title} backHref={resolve('admin?tab=markets')}>
+			{#snippet details()}
+				{data.market.market.city}, {data.market.market.country}
+			{/snippet}
+			<form method="POST" {@attach fromAction(enhance)}>
+				<div class="space-y-4 p-4">
+					<Form.Field {form} name="hidden">
+						<div class="flex items-center gap-3">
+							<Form.Control>
+								{#snippet children({ props })}
+									<Switch {...props} bind:checked={$formData.hidden} />
+									<Form.Label>Hidden from hub</Form.Label>
+								{/snippet}
+							</Form.Control>
+						</div>
+						<Form.FieldErrors />
+					</Form.Field>
 				</div>
-				<Form.FieldErrors />
-			</Form.Field>
-
-			<div class="flex gap-2">
-				<Form.Button>Save</Form.Button>
-
-				<a href={resolve('admin?tab=markets')} class={buttonVariants({ variant: 'outline' })}>
-					Cancel
-				</a>
-			</div>
-		</form>
+				<div class="flex justify-end gap-2 border-t px-4 py-3">
+					<a href={resolve('admin?tab=markets')} class={buttonVariants({ variant: 'outline' })}>
+						Cancel
+					</a>
+					<Form.Button>Save</Form.Button>
+				</div>
+			</form>
+		</AdminPanel>
 	</main>
 </div>

@@ -17,15 +17,13 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--primary-strong);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-brand: var(--brand);
-  --color-brand-foreground: var(--brand-foreground);
-  --color-brand-strong: var(--brand-strong);
   --color-selected: var(--selected);
   --color-selected-foreground: var(--selected-foreground);
   --color-destructive: var(--destructive);
@@ -33,8 +31,17 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-info: var(--info);
+  --color-success-tag: var(--success-tag);
+  --color-success-tag-foreground: var(--success-tag-foreground);
+  --color-warning-tag: var(--warning-tag);
+  --color-warning-tag-foreground: var(--warning-tag-foreground);
+  --color-destructive-tag: var(--destructive-tag);
+  --color-destructive-tag-foreground: var(--destructive-tag-foreground);
+  --color-info-tag: var(--info-tag);
+  --color-info-tag-foreground: var(--info-tag-foreground);
   --color-overlay: var(--overlay);
   --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
@@ -50,6 +57,12 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --blur-overlay: var(--overlay-blur);
+
+  /* The size of all interface text: 13px instead of Tailwind's 14px. */
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
 
   /* Tags, controls, dialogs. Larger steps stay close, so that no component becomes very round. */
   --radius-xs: calc(var(--radius) * 0.5);
