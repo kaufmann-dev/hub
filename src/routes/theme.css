@@ -36,13 +36,13 @@
   --sidebar-border: #d9dbde;
 
   /* The accent color */
-  --primary: #06726e;
+  --primary: #0064db;
   --primary-foreground: #ffffff;
 
   /* States */
-  --destructive: #c22826;
+  --destructive: #d00016;
   --destructive-foreground: #ffffff;
-  --success: #2a7130;
+  --success: #037434;
   --warning: #8a5a00;
   --info: #2b5fc7;
 
@@ -51,8 +51,8 @@
   --tag-text-tone: 0.38 0.09;
 
   /* Data series */
-  --chart-1: #06726e;
-  --chart-2: #2b5fc7;
+  --chart-1: #0064db;
+  --chart-2: #06726e;
   --chart-3: #a86a00;
   --chart-4: #7c4fc4;
   --chart-5: #b8407f;
@@ -84,20 +84,20 @@
   --input: #303236;
   --sidebar-border: #303236;
 
-  --primary: #67d2cc;
+  --primary: #3186ff;
   --primary-foreground: #0d0e11;
 
-  --destructive: #f97676;
+  --destructive: #ff5352;
   --destructive-foreground: #0d0e11;
-  --success: #8ccf7e;
+  --success: #02c55c;
   --warning: #f0c05a;
   --info: #7aa2f7;
 
   --tag-tone: 0.33 0.055;
   --tag-text-tone: 0.9 0.06;
 
-  --chart-1: #4baaa5;
-  --chart-2: #7aa2f7;
+  --chart-1: #3186ff;
+  --chart-2: #4baaa5;
   --chart-3: #f0c05a;
   --chart-4: #b794f4;
   --chart-5: #f08bb4;
