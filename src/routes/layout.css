@@ -9,14 +9,14 @@
 :root {
 	--primary: #ab4501;
 	--primary-foreground: #ffffff;
-	--favorite: #ff2056;
+	--favorite: oklch(0.6 0.22 0);
 }
 
 .dark,
 [data-theme='dark'] {
 	--primary: #f6722b;
 	--primary-foreground: #0d0e11;
-	--favorite: #ff637e;
+	--favorite: oklch(0.7 0.18 0);
 }
 
 @theme inline {

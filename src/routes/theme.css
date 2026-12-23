@@ -39,16 +39,16 @@
   --primary: #0064db;
   --primary-foreground: #ffffff;
 
-  /* States */
-  --destructive: #d00016;
+  /* States. Each has one hue, which its tag below shares. */
+  --destructive: oklch(0.53 0.2 25);
   --destructive-foreground: #ffffff;
-  --success: #037434;
-  --warning: #8a5a00;
-  --info: #2b5fc7;
+  --success: oklch(0.49 0.11 160);
+  --warning: oklch(0.5 0.1 78);
+  --info: oklch(0.5 0.17 260);
 
   /* Lightness and chroma of tags and of their text. Any hue goes with them. */
-  --tag-tone: 0.93 0.045;
-  --tag-text-tone: 0.38 0.09;
+  --tag-tone: 0.93 0.033;
+  --tag-text-tone: 0.42 0.085;
 
   /* Data series */
   --chart-1: #0064db;
@@ -87,14 +87,14 @@
   --primary: #3186ff;
   --primary-foreground: #0d0e11;
 
-  --destructive: #ff5352;
+  --destructive: oklch(0.69 0.185 25);
   --destructive-foreground: #0d0e11;
-  --success: #02c55c;
-  --warning: #f0c05a;
-  --info: #7aa2f7;
+  --success: oklch(0.74 0.15 160);
+  --warning: oklch(0.8 0.14 78);
+  --info: oklch(0.71 0.14 260);
 
-  --tag-tone: 0.33 0.055;
-  --tag-text-tone: 0.9 0.06;
+  --tag-tone: 0.3 0.055;
+  --tag-text-tone: 0.83 0.08;
 
   --chart-1: #3186ff;
   --chart-2: #4baaa5;
@@ -117,14 +117,14 @@
   --selected-foreground: var(--foreground);
   --border-soft: color-mix(in srgb, var(--border) 60%, var(--background)); /* inside dense tables */
 
-  --success-tag: oklch(var(--tag-tone) 150);
-  --success-tag-foreground: oklch(var(--tag-text-tone) 150);
-  --warning-tag: oklch(var(--tag-tone) 75);
-  --warning-tag-foreground: oklch(var(--tag-text-tone) 75);
+  --success-tag: oklch(var(--tag-tone) 160);
+  --success-tag-foreground: oklch(var(--tag-text-tone) 160);
+  --warning-tag: oklch(var(--tag-tone) 78);
+  --warning-tag-foreground: oklch(var(--tag-text-tone) 78);
   --destructive-tag: oklch(var(--tag-tone) 25);
   --destructive-tag-foreground: oklch(var(--tag-text-tone) 25);
-  --info-tag: oklch(var(--tag-tone) 255);
-  --info-tag-foreground: oklch(var(--tag-text-tone) 255);
+  --info-tag: oklch(var(--tag-tone) 260);
+  --info-tag-foreground: oklch(var(--tag-text-tone) 260);
 
   --overlay-blur: 6px;
   scrollbar-color: color-mix(in srgb, var(--muted-foreground) 50%, transparent) transparent;
