@@ -52,6 +52,11 @@
   --tag-tone: 0.93 0.033;
   --tag-text-tone: 0.42 0.085;
 
+  /* The end of a card that holds a logo. The logo adds only the hue. */
+  --logo-lightness: 0.915;
+  --logo-lightness-hover: 0.885;
+  --logo-chroma: 0.029;
+
   /* Data series */
   --chart-1: #0064db;
   --chart-2: #06726e;
@@ -100,6 +105,10 @@
   --tag-tone: 0.3 0.055;
   --tag-text-tone: 0.83 0.08;
 
+  --logo-lightness: 0.31;
+  --logo-lightness-hover: 0.36;
+  --logo-chroma: 0.037;
+
   --chart-1: #3186ff;
   --chart-2: #4baaa5;
   --chart-3: #f0c05a;
@@ -121,7 +130,6 @@
   --selected: var(--primary-soft);
   --selected-foreground: var(--foreground);
   --border-soft: color-mix(in srgb, var(--border) 60%, var(--background)); /* inside dense tables */
-  --tint: color-mix(in srgb, var(--foreground) 7%, transparent); /* sets a part of a card apart */
 
   --success-tag: oklch(var(--tag-tone) 160);
   --success-tag-foreground: oklch(var(--tag-text-tone) 160);
