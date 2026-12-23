@@ -22,7 +22,7 @@
 	import { clock } from '#lib/clock.svelte.js';
 	import { faviconUrls } from '#lib/favicon.js';
 	import WeatherIcon from '#lib/components/hub/WeatherIcon.svelte';
-	import FramedList from '#lib/components/hub/FramedList.svelte';
+	import CardGrid from '#lib/components/hub/CardGrid.svelte';
 	import WebsiteIcon from '#lib/components/hub/WebsiteIcon.svelte';
 	import FavoriteHearts from '#lib/components/hub/FavoriteHearts.svelte';
 	import ProjectFilters, {
@@ -289,12 +289,10 @@
 			<section aria-labelledby="cities">
 				<h2 id="cities" class="mb-2 text-sm font-medium">Cities</h2>
 
-				<FramedList
-					class="grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]"
-				>
+				<CardGrid>
 					{#each data.cities as city (city.id)}
 						{const weather = $derived(weatherByCity[city.id])}
-						<li class="px-2.5 py-2">
+						<li class="px-4 py-3">
 							<div class="flex items-baseline justify-between gap-3">
 								<span class="truncate font-medium">{city.name}</span>
 								<span class="text-xl leading-6 tabular-nums">{timeIn(city.timezone)}</span>
@@ -315,7 +313,7 @@
 							</div>
 						</li>
 					{/each}
-				</FramedList>
+				</CardGrid>
 			</section>
 		{/if}
 
@@ -324,10 +322,10 @@
 			<section aria-labelledby="markets">
 				<h2 id="markets" class="mb-2 text-sm font-medium">Markets</h2>
 
-				<FramedList class="gap-y-2">
+				<CardGrid>
 					{#each filteredMarkets as market (market.id)}
 						{const status = $derived(liveStatus(market, now))}
-						<li class="px-2.5 py-2">
+						<li class="px-4 py-3">
 							<div class="flex items-center justify-between gap-3">
 								<span class="truncate font-medium">{market.title}</span>
 								<Badge variant={status === 'open' ? 'success' : 'secondary'}>
@@ -352,7 +350,7 @@
 							</div>
 						</li>
 					{/each}
-				</FramedList>
+				</CardGrid>
 			</section>
 		{/if}
 
@@ -364,7 +362,7 @@
 						{group.title}
 					</h2>
 
-					<FramedList>
+					<CardGrid>
 						{#each group.websites as site (site.id)}
 							{const favicon = $derived(faviconUrls(site.id, site.iconVersion))}
 							<li class="group hover:bg-muted">
@@ -373,8 +371,8 @@
 									target="_blank"
 									rel="noopener noreferrer"
 									class={[
-										'flex h-full min-h-10 items-center gap-3 rounded-md py-2 pl-2.5 -outline-offset-2 pointer-coarse:min-h-11',
-										site.kind === 'personal' ? 'pr-10' : 'pr-2.5'
+										'flex h-full items-center gap-3 rounded-lg py-3 pl-4 -outline-offset-2',
+										site.kind === 'personal' ? 'pr-12' : 'pr-4'
 									]}
 								>
 									<WebsiteIcon lightSrc={favicon.light} darkSrc={favicon.dark} />
@@ -397,7 +395,7 @@
 									<IconTooltip
 										message={healthLabel(health)}
 										data-health-status={health?.state ?? 'unknown'}
-										class="absolute top-1/2 right-1 -translate-y-1/2"
+										class="absolute top-1/2 right-2.5 -translate-y-1/2"
 									>
 										<span
 											class={[
@@ -413,7 +411,7 @@
 								{/if}
 							</li>
 						{/each}
-					</FramedList>
+					</CardGrid>
 				</section>
 			{/each}
 		{:else if data.websites.length}
@@ -431,9 +429,11 @@
 				{/if}
 			</div>
 			{#if filteredProjects.length}
-				<FramedList class="gap-y-2">
+				<CardGrid>
 					{#each filteredProjects as project (project.id)}
-						<li class="isolate flex flex-col overflow-hidden px-2.5 py-2">
+						<li
+							class={['isolate flex flex-col px-4 py-3', project.favorite && 'border-favorite/40']}
+						>
 							{#if project.favorite}<FavoriteHearts />{/if}
 							<div class="flex items-center justify-between gap-2">
 								<a
@@ -501,7 +501,7 @@
 							</div>
 						</li>
 					{/each}
-				</FramedList>
+				</CardGrid>
 			{:else if data.projects.length}
 				<p class="text-sm text-muted-foreground">
 					{searchedProjects.length

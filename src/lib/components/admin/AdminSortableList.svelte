@@ -62,8 +62,8 @@
 <div class="relative">
 	<ol
 		class={[
-			'list-none rounded-lg border p-1.5',
-			items.length === 0 ? 'min-h-14 border-dashed' : 'bg-card'
+			'list-none space-y-2 rounded-lg',
+			items.length === 0 && 'min-h-14 border border-dashed'
 		]}
 		aria-label={label}
 		data-sort-zone={zoneType}
@@ -73,11 +73,9 @@
 		{#each items as item (item.id)}
 			<li
 				class={[
-					'relative flex items-center gap-1 rounded-md bg-card py-1.5 pr-1.5 pl-12',
+					'relative flex items-center gap-1 rounded-lg border bg-card py-2 pr-2 pl-12',
 					item.hidden && !item.isDndShadowItem && 'opacity-50',
-					item.isDndShadowItem
-						? 'bg-selected outline-1 -outline-offset-1 outline-ring outline-dashed'
-						: 'hover:bg-muted [&_:is(a,button)]:hover:bg-accent'
+					item.isDndShadowItem && 'border-dashed border-ring bg-selected'
 				]}
 				aria-label={item.label}
 				data-sort-item={item.rowId}
@@ -85,7 +83,7 @@
 			>
 				<div
 					class={[
-						'admin-sort-handle absolute inset-y-0 left-0 flex w-12 touch-none items-center justify-center text-muted-foreground -outline-offset-2 hover:text-foreground focus-visible:z-10',
+						'admin-sort-handle absolute inset-y-0 left-0 flex w-12 touch-none items-center justify-center rounded-l-lg text-muted-foreground -outline-offset-2 hover:text-foreground focus-visible:z-10',
 						disabled && 'pointer-events-none opacity-40'
 					]}
 					aria-label={`Reorder ${item.label}`}
@@ -114,7 +112,7 @@
 		background: var(--muted);
 	}
 
-	/* The library copies the dashed outline of the drop position to the dragged row and focuses it. */
+	/* The library copies the dashed border of the drop position to the dragged row and focuses it. */
 	:global(#dnd-action-dragged-el) {
 		border: 1px solid var(--ring) !important;
 		outline: none;
