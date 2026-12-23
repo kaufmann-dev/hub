@@ -274,7 +274,7 @@
 					aria-label="Filter"
 					aria-keyshortcuts="Control+K Meta+K"
 				/>
-				<InputGroup.Addon class="pl-3">
+				<InputGroup.Addon class="pr-0.5 pl-3">
 					<Search />
 				</InputGroup.Addon>
 				<InputGroup.Addon align="inline-end" class="pointer-coarse:hidden" aria-hidden="true">
