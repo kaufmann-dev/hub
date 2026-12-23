@@ -6,6 +6,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { Archive, Globe, Lock, ShieldCheck, ShieldOff } from '@lucide/svelte';
+	import { Separator } from '#lib/components/ui/separator/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 	import { cn } from '#lib/utils.js';
@@ -76,11 +77,12 @@
 	</Tooltip.Root>
 {/snippet}
 
-<div class={cn('flex shrink-0 items-center gap-2', className)}>
+<div class={cn('flex shrink-0 items-center gap-1 sm:gap-3', className)}>
 	<ToggleGroup.Root
 		type="multiple"
 		spacing={1}
 		size="sm"
+		class="pointer-coarse:gap-0"
 		bind:value={visibility}
 		aria-label="Filter by visibility"
 	>
@@ -88,10 +90,12 @@
 			{@render filterItem(item)}
 		{/each}
 	</ToggleGroup.Root>
+	<Separator orientation="vertical" decorative class="data-[orientation=vertical]:h-5" />
 	<ToggleGroup.Root
 		type="multiple"
 		spacing={1}
 		size="sm"
+		class="pointer-coarse:gap-0"
 		bind:value={status}
 		aria-label="Filter by status"
 	>

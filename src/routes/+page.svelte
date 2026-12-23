@@ -503,7 +503,7 @@
 										href={project.homepage}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="ml-auto inline-flex items-center gap-1 text-primary hover:text-primary-strong hover:underline"
+										class="ml-auto inline-flex items-center gap-1 hover:text-foreground hover:underline"
 									>
 										<ExternalLink class="size-3" /> Site
 									</a>
