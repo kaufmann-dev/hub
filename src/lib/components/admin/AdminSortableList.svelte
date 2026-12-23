@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { flip } from 'svelte/animate';
 	import { fromAction } from 'svelte/attachments';
-	import { prefersReducedMotion } from 'svelte/motion';
 	import type { Snippet } from 'svelte';
 	import { GripVertical } from '@lucide/svelte';
 	import {
@@ -34,13 +32,13 @@
 		row
 	}: Props = $props();
 
-	let flipDurationMs = $derived(prefersReducedMotion.current ? 0 : 70);
 	let zoneOptions = $derived<DndOptions<AdminSortItem>>({
 		items,
 		type: zoneType,
-		flipDurationMs,
+		flipDurationMs: 0,
 		dragDisabled: disabled,
 		dropTargetClasses: ['admin-sort-drop-target'],
+		dropTargetStyle: {},
 		delayTouchStart: true,
 		useCursorForDetection: true
 	});
@@ -65,7 +63,7 @@
 	<ol
 		class={[
 			'list-none space-y-3 rounded-lg',
-			items.length === 0 && 'min-h-16 border border-dashed border-border/80'
+			items.length === 0 && 'min-h-16 border border-dashed'
 		]}
 		aria-label={label}
 		data-sort-zone={zoneType}
@@ -75,25 +73,24 @@
 		{#each items as item (item.id)}
 			<li
 				class={[
-					'relative flex items-center gap-3 rounded-lg border bg-card py-3 pr-3 pl-12 shadow-xs',
+					'relative flex items-center gap-3 rounded-lg border bg-card py-3 pr-3 pl-12',
 					item.hidden && !item.isDndShadowItem && 'opacity-50',
-					item.isDndShadowItem && 'border-dashed border-primary/45 bg-primary/5 shadow-inner'
+					item.isDndShadowItem && 'border-dashed border-ring bg-selected'
 				]}
 				aria-label={item.label}
 				data-sort-item={item.rowId}
 				data-sort-shadow={item.isDndShadowItem || undefined}
-				animate:flip={{ duration: flipDurationMs }}
 			>
 				<div
 					class={[
-						'admin-sort-handle absolute inset-y-0 left-0 flex w-12 touch-none items-center justify-center rounded-l-lg text-muted-foreground outline-none hover:text-foreground focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+						'admin-sort-handle absolute inset-y-0 left-0 flex w-12 touch-none items-center justify-center rounded-l-lg text-muted-foreground -outline-offset-2 hover:text-foreground focus-visible:z-10',
 						disabled && 'pointer-events-none opacity-40'
 					]}
 					aria-label={`Reorder ${item.label}`}
 					aria-disabled={disabled}
 					{@attach fromAction(dragHandle)}
 				>
-					<GripVertical class="size-4" aria-hidden="true" />
+					<GripVertical class="size-4.5" aria-hidden="true" />
 				</div>
 				{@render row(item)}
 			</li>
@@ -112,29 +109,12 @@
 
 <style>
 	:global(.admin-sort-drop-target) {
-		background: color-mix(in oklab, var(--accent) 55%, transparent);
-		box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 38%, transparent);
-	}
-
-	:global(#dnd-action-dragged-el) {
-		border-color: color-mix(in oklab, var(--ring) 55%, transparent);
-		box-shadow:
-			0 22px 45px -18px color-mix(in oklab, var(--foreground) 30%, transparent),
-			0 8px 18px -12px color-mix(in oklab, var(--foreground) 24%, transparent);
-		opacity: 0.98;
-		rotate: 0.2deg;
-		scale: 1.01;
-	}
-
-	:global(#dnd-action-dragged-el .admin-sort-handle) {
 		background: var(--accent);
-		color: var(--accent-foreground);
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		:global(#dnd-action-dragged-el) {
-			rotate: none;
-			scale: none;
-		}
+	/* The library copies the dashed border of the drop position to the dragged row and focuses it. */
+	:global(#dnd-action-dragged-el) {
+		border: 1px solid var(--ring) !important;
+		outline: none;
 	}
 </style>

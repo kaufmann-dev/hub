@@ -24,7 +24,7 @@
 		type="button"
 		aria-label={message}
 		class={cn(
-			'inline-flex size-6 shrink-0 items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+			'relative inline-flex size-6 shrink-0 items-center justify-center rounded-sm pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5',
 			className
 		)}
 		{...restProps}

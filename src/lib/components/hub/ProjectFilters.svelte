@@ -47,19 +47,19 @@
 			value: 'archived',
 			label: 'Archived',
 			icon: Archive,
-			pressedClass: 'data-[state=on]:text-amber-500'
+			pressedClass: 'data-[state=on]:text-warning'
 		},
 		{
 			value: 'dependabot-on',
 			label: 'Dependabot alerts enabled',
 			icon: ShieldCheck,
-			pressedClass: 'data-[state=on]:text-emerald-500'
+			pressedClass: 'data-[state=on]:text-success'
 		},
 		{
 			value: 'dependabot-off',
 			label: 'Dependabot alerts disabled',
 			icon: ShieldOff,
-			pressedClass: 'data-[state=on]:text-red-500'
+			pressedClass: 'data-[state=on]:text-destructive'
 		}
 	];
 </script>
@@ -74,7 +74,7 @@
 					aria-label={item.label}
 					class={cn('text-muted-foreground', item.pressedClass)}
 				>
-					<item.icon class="size-3.5" />
+					<item.icon class="size-4.5" />
 				</ToggleGroup.Item>
 			{/snippet}
 		</Tooltip.Trigger>

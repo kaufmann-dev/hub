@@ -23,7 +23,7 @@
 		{sideOffset}
 		{align}
 		class={cn(
-			'z-50 flex w-72 origin-(--transform-origin) flex-col gap-4 rounded-3xl bg-popover p-4 text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/5 outline-hidden dark:ring-foreground/10',
+			'z-50 flex w-72 origin-(--transform-origin) flex-col gap-4 rounded-md border bg-popover p-4 text-sm text-popover-foreground outline-hidden',
 			className
 		)}
 		{...restProps}

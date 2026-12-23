@@ -12,9 +12,6 @@
 <DialogPrimitive.Overlay
 	bind:ref
 	data-slot="dialog-overlay"
-	class={cn(
-		'fixed inset-0 isolate z-50 bg-black/30 supports-backdrop-filter:backdrop-blur-sm',
-		className
-	)}
+	class={cn('fixed inset-0 isolate z-50 bg-overlay', className)}
 	{...restProps}
 />

@@ -1,0 +1,124 @@
+/*
+ * Shared theme from the design-system skill. Do not edit it in an app: the skill replaces this file.
+ * Keep this comment. It shows that the app uses the design system.
+ * Put an app's own accent (--brand, --brand-foreground) in the app's stylesheet, loaded after it.
+ *
+ * The names follow shadcn. There, --accent and --muted are gray surfaces; the accent color is --brand.
+ */
+
+:root,
+.light,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces, each with its text color */
+  --background: #ffffff;
+  --foreground: #17181b;
+  --card: #f8f8fa;
+  --card-foreground: #17181b;
+  --popover: #f8f8fa;
+  --popover-foreground: #17181b;
+  --secondary: #edeef1;
+  --secondary-foreground: #17181b;
+  --muted: #edeef1;
+  --muted-foreground: #60636a;
+  --accent: #e4e5e9; /* hovered and highlighted rows */
+  --accent-foreground: #17181b;
+  --sidebar: #f8f8fa;
+  --sidebar-foreground: #17181b;
+  --sidebar-accent: #e4e5e9;
+  --sidebar-accent-foreground: #17181b;
+  --overlay: rgb(23 24 27 / 40%);
+
+  /* Lines */
+  --border: #d9dbde;
+  --input: #d9dbde;
+  --sidebar-border: #d9dbde;
+
+  /* Primary buttons are monochrome. */
+  --primary: #17181b;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #17181b;
+  --sidebar-primary-foreground: #ffffff;
+
+  /* The accent color */
+  --brand: #06726e;
+  --brand-foreground: #ffffff;
+
+  /* States */
+  --destructive: #c22826;
+  --destructive-foreground: #ffffff;
+  --success: #2a7130;
+  --warning: #8a5a00;
+  --info: #2b5fc7;
+
+  /* Data series */
+  --chart-1: #06726e;
+  --chart-2: #2b5fc7;
+  --chart-3: #a86a00;
+  --chart-4: #7c4fc4;
+  --chart-5: #b8407f;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0d0e11;
+  --foreground: #eaebee;
+  --card: #121417;
+  --card-foreground: #eaebee;
+  --popover: #1c1e21;
+  --popover-foreground: #eaebee;
+  --secondary: #1c1e21;
+  --secondary-foreground: #eaebee;
+  --muted: #1c1e21;
+  --muted-foreground: #a1a5ab;
+  --accent: #282a2e;
+  --accent-foreground: #eaebee;
+  --sidebar: #121417;
+  --sidebar-foreground: #eaebee;
+  --sidebar-accent: #282a2e;
+  --sidebar-accent-foreground: #eaebee;
+  --overlay: rgb(0 0 0 / 64%);
+
+  --border: #303236;
+  --input: #303236;
+  --sidebar-border: #303236;
+
+  --primary: #eaebee;
+  --primary-foreground: #0d0e11;
+  --sidebar-primary: #eaebee;
+  --sidebar-primary-foreground: #0d0e11;
+
+  --brand: #4baaa5;
+  --brand-foreground: #0d0e11;
+
+  --destructive: #f97676;
+  --destructive-foreground: #0d0e11;
+  --success: #8ccf7e;
+  --warning: #f0c05a;
+  --info: #7aa2f7;
+
+  --chart-1: #4baaa5;
+  --chart-2: #7aa2f7;
+  --chart-3: #f0c05a;
+  --chart-4: #b794f4;
+  --chart-5: #f08bb4;
+}
+
+/* Values that follow from the ones above, or that both themes share */
+:root,
+.light,
+.dark,
+[data-theme] {
+  --brand-strong: color-mix(in srgb, var(--brand) 75%, var(--foreground)); /* hovered links */
+  --ring: var(--brand);
+  --sidebar-ring: var(--brand);
+  --selected: color-mix(in srgb, var(--brand) 16%, var(--background));
+  --selected-foreground: var(--foreground);
+
+  --radius: 0.375rem;
+  --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-code: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+}

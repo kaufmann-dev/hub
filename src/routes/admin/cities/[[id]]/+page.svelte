@@ -149,9 +149,9 @@
 				class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 				aria-label="Back"
 			>
-				<ArrowLeft class="size-4" />
+				<ArrowLeft />
 			</a>
-			<h1 class="text-lg font-semibold">{data.isEdit ? 'Edit city' : 'Add city'}</h1>
+			<h1 class="text-2xl font-semibold">{data.isEdit ? 'Edit city' : 'Add city'}</h1>
 		</div>
 
 		<form method="POST" {@attach fromAction(enhance)} class="space-y-4">
@@ -185,7 +185,7 @@
 										autocomplete="off"
 										oninput={handleSearchInput}
 									/>
-									<Command.Root shouldFilter={false} class="rounded-2xl p-0">
+									<Command.Root shouldFilter={false} class="rounded-none p-0">
 										<Command.List>
 											{#if searchStatus === 'loading'}
 												<Command.Loading class="px-2 py-3 text-sm text-muted-foreground">

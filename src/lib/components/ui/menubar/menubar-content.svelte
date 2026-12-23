@@ -27,7 +27,7 @@
 		{side}
 		{sideOffset}
 		class={cn(
-			'z-50 min-w-36 origin-(--bits-menubar-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10',
+			'z-50 min-w-36 origin-(--bits-menubar-content-transform-origin) overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground',
 			className
 		)}
 		{...restProps}

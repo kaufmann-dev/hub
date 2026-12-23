@@ -11,3 +11,7 @@ bun.lockb
 
 # Vendored agent skill docs (not project source)
 /.agents/
+
+# Copied unchanged from the design-system skill
+src/routes/theme.css
+src/routes/theme.tailwind.css

@@ -17,6 +17,7 @@
 	} from '@lucide/svelte';
 	import { toggleMode } from 'mode-watcher';
 	import { Input } from '#lib/components/ui/input/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import IconTooltip from '#lib/components/hub/IconTooltip.svelte';
 	import { clock } from '#lib/clock.svelte.js';
@@ -257,7 +258,7 @@
 	{@attach refreshWeatherWhileMounted}
 >
 	<!-- Filter bar (sticky, top) -->
-	<header class="sticky top-0 z-20 border-b bg-background/80 backdrop-blur">
+	<header class="sticky top-0 z-20 border-b bg-background">
 		<div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
 			<div class="relative flex-1">
 				<Search
@@ -272,8 +273,8 @@
 				/>
 			</div>
 			<Button variant="ghost" size="icon" onclick={toggleMode} aria-label="Toggle theme">
-				<Sun class="size-4 dark:hidden" />
-				<Moon class="hidden size-4 dark:block" />
+				<Sun class="size-4.5 dark:hidden" />
+				<Moon class="hidden size-4.5 dark:block" />
 			</Button>
 
 			<Button variant="outline" size="sm" href={resolve('admin')}>
@@ -287,22 +288,17 @@
 		<!-- City clocks + weather -->
 		{#if data.cities.length}
 			<section aria-labelledby="cities">
-				<h2
-					id="cities"
-					class="mb-3 text-sm font-semibold tracking-wide text-muted-foreground uppercase"
-				>
-					Cities
-				</h2>
+				<h2 id="cities" class="mb-3 text-sm font-semibold text-muted-foreground">Cities</h2>
 
 				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{#each data.cities as city (city.id)}
 						{const weather = $derived(weatherByCity[city.id])}
 						<div
-							class="flex items-center justify-between rounded-xl border bg-card p-5 text-card-foreground"
+							class="flex items-center justify-between rounded-lg border bg-card p-5 text-card-foreground"
 						>
 							<div>
 								<div class="text-sm font-medium text-muted-foreground">{city.name}</div>
-								<div class="font-mono text-3xl tabular-nums">{timeIn(city.timezone)}</div>
+								<div class="text-3xl tabular-nums">{timeIn(city.timezone)}</div>
 								<div class="text-xs text-muted-foreground">{dateIn(city.timezone)}</div>
 							</div>
 							{#if weather}
@@ -321,17 +317,12 @@
 		<!-- Market status -->
 		{#if filteredMarkets.length}
 			<section aria-labelledby="markets">
-				<h2
-					id="markets"
-					class="mb-3 text-sm font-semibold tracking-wide text-muted-foreground uppercase"
-				>
-					Markets
-				</h2>
+				<h2 id="markets" class="mb-3 text-sm font-semibold text-muted-foreground">Markets</h2>
 
 				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 					{#each filteredMarkets as market (market.id)}
 						{const status = $derived(liveStatus(market, now))}
-						<div class="rounded-xl border bg-card p-4 text-card-foreground">
+						<div class="rounded-lg border bg-card p-4 text-card-foreground">
 							<div class="flex items-start justify-between gap-3">
 								<div class="min-w-0">
 									<div class="flex items-center gap-2 font-medium">
@@ -343,29 +334,22 @@
 									</div>
 								</div>
 								<div class="flex shrink-0 flex-col items-end gap-1">
-									<div
-										class={[
-											'inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs font-medium',
-											status === 'open'
-												? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-												: 'bg-muted/60 text-muted-foreground'
-										]}
-									>
+									<Badge variant={status === 'open' ? 'success' : 'secondary'}>
 										<span
 											class={[
 												'size-1.5 rounded-full',
-												status === 'open' ? 'bg-emerald-500' : 'bg-muted-foreground/60'
+												status === 'open' ? 'bg-success' : 'bg-muted-foreground'
 											]}
 										></span>
 										{marketStatusLabel(status)}
-									</div>
+									</Badge>
 									<div class="text-xs text-muted-foreground">{liveCountdown(market, now)}</div>
 								</div>
 							</div>
 							<div
 								class="mt-3 flex items-center justify-between gap-3 text-xs text-muted-foreground"
 							>
-								<span class="font-mono tabular-nums">{market.hoursLabel}</span>
+								<span class="tabular-nums">{market.hoursLabel}</span>
 								{#if market.supplementalDetail}
 									<IconTooltip
 										message={market.supplementalDetail}
@@ -386,10 +370,7 @@
 		{#if filteredWebsites.length}
 			{#each websiteGroups as group (group.id)}
 				<section aria-labelledby={`websites-${group.id}`}>
-					<h2
-						id={`websites-${group.id}`}
-						class="mb-3 text-sm font-semibold tracking-wide text-muted-foreground uppercase"
-					>
+					<h2 id={`websites-${group.id}`} class="mb-3 text-sm font-semibold text-muted-foreground">
 						{group.title}
 					</h2>
 
@@ -397,7 +378,7 @@
 						{#each group.websites as site (site.id)}
 							{const favicon = $derived(faviconUrls(site.id, site.iconVersion))}
 							<div
-								class="group relative flex flex-col rounded-xl border bg-card p-4 text-card-foreground hover:border-primary/50"
+								class="group relative flex flex-col rounded-lg border bg-card p-4 text-card-foreground hover:border-primary/50"
 							>
 								<a
 									href={site.url}
@@ -438,10 +419,10 @@
 											class={[
 												'size-2 rounded-full',
 												health?.state === 'healthy'
-													? 'bg-emerald-500'
+													? 'bg-success'
 													: health?.state === 'unhealthy'
-														? 'bg-red-500'
-														: 'bg-muted-foreground/50'
+														? 'bg-destructive'
+														: 'bg-muted-foreground'
 											]}
 										></span>
 									</IconTooltip>
@@ -460,9 +441,7 @@
 		<!-- GitHub projects -->
 		<section>
 			<div class="mb-3 flex items-center justify-between gap-3">
-				<h2 class="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
-					GitHub projects
-				</h2>
+				<h2 class="text-sm font-semibold text-muted-foreground">GitHub projects</h2>
 				{#if data.projects.length}
 					<ProjectFilters bind:visibility={visibilityFilter} bind:status={statusFilter} />
 				{/if}
@@ -472,9 +451,9 @@
 					{#each filteredProjects as project (project.id)}
 						<div
 							class={[
-								'group relative isolate flex flex-col rounded-xl border bg-card p-4 text-card-foreground',
+								'group relative isolate flex flex-col rounded-lg border bg-card p-4 text-card-foreground',
 								project.favorite
-									? 'border-rose-500/40 hover:border-rose-500/80 dark:border-rose-400/40 dark:hover:border-rose-400/80'
+									? 'border-favorite/40 hover:border-favorite/80'
 									: 'hover:border-primary/50'
 							]}
 						>
@@ -491,7 +470,7 @@
 								</a>
 								<div class="-mr-1 flex shrink-0 items-center">
 									{#if project.archived}
-										<IconTooltip message="Archived repository" data-archived class="text-amber-500">
+										<IconTooltip message="Archived repository" data-archived class="text-warning">
 											<Archive class="size-4" />
 										</IconTooltip>
 									{:else if project.dependabotAlerts !== null}
@@ -504,7 +483,7 @@
 										<IconTooltip
 											message={dependabotLabel}
 											data-dependabot-alerts={project.dependabotAlerts ? 'enabled' : 'disabled'}
-											class={project.dependabotAlerts ? 'text-emerald-500' : 'text-red-500'}
+											class={project.dependabotAlerts ? 'text-success' : 'text-destructive'}
 										>
 											<DependabotIcon class="size-4" />
 										</IconTooltip>
@@ -556,7 +535,7 @@
 			{:else}
 				<p class="text-sm text-muted-foreground">
 					No projects to show. Open
-					<a class="underline" href={resolve('admin')}>Admin</a>
+					<a class="text-brand underline hover:text-brand-strong" href={resolve('admin')}>Admin</a>
 					to sync or unhide projects.
 				</p>
 			{/if}

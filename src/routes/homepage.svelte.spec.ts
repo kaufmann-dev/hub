@@ -284,7 +284,7 @@ describe('hub homepage project visibility', () => {
 
 		await expect.element(page.getByText('secret-repo')).toBeInTheDocument();
 		const cardFor = (url: string) =>
-			document.querySelector<HTMLAnchorElement>(`a[href="${url}"]`)!.closest('.rounded-xl')!;
+			document.querySelector<HTMLAnchorElement>(`a[href="${url}"]`)!.closest('.rounded-lg')!;
 
 		const privateLabel = cardFor('https://github.com/example-user/secret-repo').querySelector(
 			'[data-visibility]'

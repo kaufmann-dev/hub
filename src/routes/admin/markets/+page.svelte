@@ -6,6 +6,7 @@
 	import { ArrowLeft } from '@lucide/svelte';
 	import { marketCreateSchema } from '#lib/schemas.js';
 	import * as Form from '#lib/components/ui/form/index.js';
+	import { NativeSelect } from '#lib/components/ui/native-select/index.js';
 	import { Switch } from '#lib/components/ui/switch/index.js';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import type { PageData } from './$types';
@@ -35,9 +36,9 @@
 				class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 				aria-label="Back"
 			>
-				<ArrowLeft class="size-4" />
+				<ArrowLeft />
 			</a>
-			<h1 class="text-lg font-semibold">Add market</h1>
+			<h1 class="text-2xl font-semibold">Add market</h1>
 		</div>
 
 		{#if data.availableMarkets.length}
@@ -46,16 +47,12 @@
 					<Form.Control>
 						{#snippet children({ props })}
 							<Form.Label>Exchange</Form.Label>
-							<select
-								{...props}
-								bind:value={$formData.supportedMarketId}
-								class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-							>
+							<NativeSelect {...props} bind:value={$formData.supportedMarketId} class="w-full">
 								<option value="">Select an exchange</option>
 								{#each data.availableMarkets as market (market.id)}
 									<option value={String(market.id)}>{optionLabel(market)}</option>
 								{/each}
-							</select>
+							</NativeSelect>
 						{/snippet}
 					</Form.Control>
 					<Form.FieldErrors />
@@ -74,7 +71,7 @@
 				</Form.Field>
 
 				{#if selectedMarket}
-					<div class="rounded-lg border bg-muted/40 p-3 text-sm">
+					<div class="rounded-lg border bg-card p-3 text-sm">
 						<p class="font-medium">{selectedMarket.title}</p>
 						<p class="mt-1 text-muted-foreground">
 							{selectedMarket.city}, {selectedMarket.country}

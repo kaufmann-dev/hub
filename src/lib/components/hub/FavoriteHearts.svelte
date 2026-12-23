@@ -20,7 +20,7 @@
 
 <!-- Fills the nearest positioned parent, which needs `isolate` to keep the hearts above its background. -->
 <div
-	class="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] text-rose-500 opacity-15 dark:text-rose-400 dark:opacity-25"
+	class="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] text-favorite opacity-15 dark:opacity-25"
 	aria-hidden="true"
 >
 	{#each hearts as heart (heart.right)}

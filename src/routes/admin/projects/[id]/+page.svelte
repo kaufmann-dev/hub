@@ -27,12 +27,19 @@
 				class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 				aria-label="Back"
 			>
-				<ArrowLeft class="size-4" />
+				<ArrowLeft />
 			</a>
-			<h1 class="text-lg font-semibold">{data.project.name}</h1>
+			<h1 class="text-2xl font-semibold">{data.project.name}</h1>
 		</div>
-		<p class="mb-6 flex items-center gap-2 pl-12 text-sm text-muted-foreground">
-			<a href={data.project.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
+		<p
+			class="mb-6 flex items-center gap-2 pl-11 text-sm text-muted-foreground pointer-coarse:pl-14"
+		>
+			<a
+				href={data.project.url}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="text-brand hover:text-brand-strong hover:underline"
+			>
 				{data.project.fullName}
 			</a>
 			<span class="inline-flex items-center gap-1">

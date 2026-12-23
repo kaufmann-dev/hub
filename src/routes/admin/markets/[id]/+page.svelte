@@ -27,11 +27,11 @@
 				class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 				aria-label="Back"
 			>
-				<ArrowLeft class="size-4" />
+				<ArrowLeft />
 			</a>
-			<h1 class="text-lg font-semibold">{data.market.market.title}</h1>
+			<h1 class="text-2xl font-semibold">{data.market.market.title}</h1>
 		</div>
-		<p class="mb-6 pl-12 text-sm text-muted-foreground">
+		<p class="mb-6 pl-11 text-sm text-muted-foreground pointer-coarse:pl-14">
 			{data.market.market.city}, {data.market.market.country}
 		</p>
 

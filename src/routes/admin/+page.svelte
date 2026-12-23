@@ -356,9 +356,9 @@
 					class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 					aria-label="Back to hub"
 				>
-					<ArrowLeft class="size-4" />
+					<ArrowLeft />
 				</a>
-				<h1 class="text-lg font-semibold">Hub admin</h1>
+				<h1 class="text-2xl font-semibold">Hub admin</h1>
 			</div>
 			<form method="POST" action="/auth/logout">
 				<Button type="submit" variant="outline" size="sm">
@@ -424,10 +424,7 @@
 				<div class="space-y-5">
 					{#each websiteGroups as group (group.id)}
 						<section class="space-y-3" aria-labelledby={`websites-${group.id}`}>
-							<h2
-								id={`websites-${group.id}`}
-								class="text-sm font-semibold tracking-wide text-muted-foreground uppercase"
-							>
+							<h2 id={`websites-${group.id}`} class="text-sm font-semibold text-muted-foreground">
 								{group.title}
 							</h2>
 							<AdminSortableList
@@ -459,7 +456,7 @@
 												size="icon"
 												aria-label={site.hidden ? 'Show' : 'Hide'}
 											>
-												{#if site.hidden}<EyeOff class="size-4" />{:else}<Eye class="size-4" />{/if}
+												{#if site.hidden}<EyeOff />{:else}<Eye />{/if}
 											</Button>
 										</form>
 										<a
@@ -467,7 +464,7 @@
 											class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 											aria-label="Edit"
 										>
-											<Pencil class="size-4" />
+											<Pencil />
 										</a>
 										<form
 											method="POST"
@@ -476,7 +473,7 @@
 										>
 											<input type="hidden" name="id" value={site.id} />
 											<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
-												<Trash2 class="size-4 text-destructive" />
+												<Trash2 class="text-destructive" />
 											</Button>
 										</form>
 									{/if}
@@ -577,15 +574,10 @@
 											{project.language}
 										</Badge>{/if}
 									{#if project.archived}
-										<Badge
-											variant="outline"
-											class="border-amber-500/40 text-amber-600 dark:text-amber-400"
-										>
-											<Archive class="size-3" />Archived
-										</Badge>
+										<Badge variant="warning"><Archive class="size-3" />Archived</Badge>
 									{/if}
 									{#if project.private}
-										<Badge variant="outline"><Lock class="size-3" />Private</Badge>
+										<Badge variant="secondary"><Lock class="size-3" />Private</Badge>
 									{/if}
 								</div>
 								<div class="truncate text-sm text-muted-foreground">
@@ -605,7 +597,7 @@
 									size="icon"
 									aria-label={project.favorite ? 'Remove from favorites' : 'Add to favorites'}
 								>
-									<Heart class={['size-4', project.favorite && 'fill-current text-rose-500']} />
+									<Heart class={project.favorite ? 'fill-current text-favorite' : undefined} />
 								</Button>
 							</form>
 							<form
@@ -621,7 +613,7 @@
 									size="icon"
 									aria-label={project.hidden ? 'Show' : 'Hide'}
 								>
-									{#if project.hidden}<EyeOff class="size-4" />{:else}<Eye class="size-4" />{/if}
+									{#if project.hidden}<EyeOff />{:else}<Eye />{/if}
 								</Button>
 							</form>
 							<a
@@ -629,7 +621,7 @@
 								class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 								aria-label="Edit"
 							>
-								<Pencil class="size-4" />
+								<Pencil />
 							</a>
 						{/if}
 					{/snippet}
@@ -674,7 +666,7 @@
 									size="icon"
 									aria-label={c.hidden ? 'Show' : 'Hide'}
 								>
-									{#if c.hidden}<EyeOff class="size-4" />{:else}<Eye class="size-4" />{/if}
+									{#if c.hidden}<EyeOff />{:else}<Eye />{/if}
 								</Button>
 							</form>
 							<a
@@ -682,7 +674,7 @@
 								class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 								aria-label="Edit"
 							>
-								<Pencil class="size-4" />
+								<Pencil />
 							</a>
 							<form
 								method="POST"
@@ -691,7 +683,7 @@
 							>
 								<input type="hidden" name="id" value={c.id} />
 								<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
-									<Trash2 class="size-4 text-destructive" />
+									<Trash2 class="text-destructive" />
 								</Button>
 							</form>
 						{/if}
@@ -774,7 +766,7 @@
 									size="icon"
 									aria-label={market.hidden ? 'Show' : 'Hide'}
 								>
-									{#if market.hidden}<EyeOff class="size-4" />{:else}<Eye class="size-4" />{/if}
+									{#if market.hidden}<EyeOff />{:else}<Eye />{/if}
 								</Button>
 							</form>
 							<a
@@ -782,7 +774,7 @@
 								class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 								aria-label="Edit"
 							>
-								<Pencil class="size-4" />
+								<Pencil />
 							</a>
 							<form
 								method="POST"
@@ -791,7 +783,7 @@
 							>
 								<input type="hidden" name="id" value={market.id} />
 								<Button type="submit" variant="ghost" size="icon" aria-label="Delete">
-									<Trash2 class="size-4 text-destructive" />
+									<Trash2 class="text-destructive" />
 								</Button>
 							</form>
 						{/if}

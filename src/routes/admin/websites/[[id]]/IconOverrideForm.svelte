@@ -39,7 +39,7 @@
 
 <section class="mt-10 space-y-4 border-t pt-6">
 	<div class="flex items-center gap-3">
-		<div class="rounded-md border bg-muted/40 p-2">
+		<div class="rounded-md border bg-card p-2">
 			<WebsiteIcon lightSrc={preview.light} darkSrc={preview.dark} />
 		</div>
 		<div>
@@ -83,7 +83,7 @@
 		</Form.Field>
 
 		<div class="flex gap-2">
-			<Form.Button disabled={$submitting}>Upload icon</Form.Button>
+			<Form.Button variant="outline" disabled={$submitting}>Upload icon</Form.Button>
 			{#if hasIconOverride}
 				<Button type="submit" variant="outline" form="remove-icon">Use discovered favicon</Button>
 			{/if}
