@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import {
 		Search,
@@ -15,7 +16,8 @@
 		Globe
 	} from '@lucide/svelte';
 	import { toggleMode } from 'mode-watcher';
-	import { Input } from '#lib/components/ui/input/index.js';
+	import * as InputGroup from '#lib/components/ui/input-group/index.js';
+	import { Kbd } from '#lib/components/ui/kbd/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import IconTooltip from '#lib/components/hub/IconTooltip.svelte';
@@ -181,13 +183,18 @@
 		)
 	);
 
-	// "/" focuses the filter unless the user is already typing in a field.
+	let isMac = $state(false);
+	onMount(() => {
+		isMac = /mac/i.test(navigator.platform);
+	});
+
+	// Ctrl+K, or ⌘K on a Mac, focuses the filter.
 	function onKeydown(e: KeyboardEvent) {
-		const target = e.target as HTMLElement | null;
-		const typing = target && ['INPUT', 'TEXTAREA'].includes(target.tagName);
-		if (e.key === '/' && !typing) {
+		const modifier = isMac ? e.metaKey : e.ctrlKey;
+		if (modifier && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') {
 			e.preventDefault();
 			filterInput?.focus();
+			filterInput?.select();
 		}
 	}
 
@@ -259,18 +266,21 @@
 	<!-- Filter bar (sticky, top) -->
 	<header class="sticky top-0 z-20 border-b bg-card">
 		<div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2">
-			<div class="relative flex-1">
-				<Search
-					class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-				/>
-				<Input
+			<InputGroup.Root class="flex-1">
+				<InputGroup.Input
 					bind:ref={filterInput}
 					bind:value={q}
-					placeholder="Filter websites, projects and markets…  (press /)"
-					class="pl-9"
+					placeholder="Filter websites, projects and markets…"
 					aria-label="Filter"
+					aria-keyshortcuts="Control+K Meta+K"
 				/>
-			</div>
+				<InputGroup.Addon class="pl-3">
+					<Search />
+				</InputGroup.Addon>
+				<InputGroup.Addon align="inline-end" class="pointer-coarse:hidden" aria-hidden="true">
+					<Kbd>{isMac ? '⌘K' : 'Ctrl K'}</Kbd>
+				</InputGroup.Addon>
+			</InputGroup.Root>
 			<Button variant="ghost" size="icon" onclick={toggleMode} aria-label="Toggle theme">
 				<Sun class="size-4.5 dark:hidden" />
 				<Moon class="hidden size-4.5 dark:block" />

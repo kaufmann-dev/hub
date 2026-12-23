@@ -1,4 +1,4 @@
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from 'vitest-browser-svelte';
 import HomepageTest from './homepage-test.svelte';
@@ -375,5 +375,22 @@ describe('hub homepage project filters', () => {
 			.element(page.getByText('No projects match the current filters.'))
 			.toBeInTheDocument();
 		expect(visibleProjects()).toEqual([]);
+	});
+});
+
+describe('hub homepage filter', () => {
+	it('is focused by the shortcut of the platform, not by a slash', async () => {
+		render(HomepageTest, {
+			data: { websites: [], projects: [], cities: [], weatherByCity: {}, markets: [] }
+		});
+		const filter = page.getByRole('textbox', { name: 'Filter' });
+		await expect.element(filter).toBeInTheDocument();
+
+		await userEvent.keyboard('/');
+		await expect.element(filter).not.toHaveFocus();
+
+		const modifier = /mac/i.test(navigator.platform) ? 'Meta' : 'Control';
+		await userEvent.keyboard(`{${modifier}>}k{/${modifier}}`);
+		await expect.element(filter).toHaveFocus();
 	});
 });

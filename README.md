@@ -64,7 +64,7 @@ Copy `.env.example` to `.env` and fill it in:
 ## Features
 
 - **Filter bar**: Sticky top bar that filters websites and GitHub projects client-side as you type
-  (press `/` to focus).
+  (press Ctrl+K or ⌘K to focus).
 - **Clocks & weather**: Live city clocks (IANA timezone) with Open-Meteo weather (no API key),
   refreshed every 10 minutes and on tab focus.
 - **Market status**: Curated stock exchanges with live open/closed countdowns backed by a
