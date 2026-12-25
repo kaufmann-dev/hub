@@ -11,7 +11,7 @@
 {#snippet end(src: string, visibility: string)}
 	<span
 		class={[
-			'min-h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[oklch(from_var(--primary)_var(--logo-lightness)_calc(c*0.04)_h)] group-hover:[--logo-lightness:var(--logo-lightness-hover)]',
+			'min-h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent group-hover:[--logo-lightness:var(--logo-lightness-hover)]',
 			visibility
 		]}
 		style:background-image={colors[src]}
