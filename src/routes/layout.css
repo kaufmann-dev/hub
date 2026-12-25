@@ -5,19 +5,22 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 
-/* Favorites have their own pink. */
+/* Favorites have their own pink. Websites use the hue of their icon instead, or gray with
+   the tint of the other grays. */
 :root {
+	--favorite-tone: 0.6 0.17;
+	--favorite-gray: oklch(from var(--primary) 0.6 calc(c * 0.55) h);
 	--favorite: oklch(0.6 0.22 0);
 }
 
 .dark,
 [data-theme='dark'] {
 	--favorite: oklch(0.7 0.18 0);
+	--favorite-gray: oklch(from var(--primary) 0.6 calc(c * 0.25) h);
 }
 
 @theme inline {
 	--color-favorite: var(--favorite);
-	--color-favorite-soft: color-mix(in oklab, var(--favorite) 6%, var(--card));
 }
 
 @layer base {

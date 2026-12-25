@@ -302,7 +302,7 @@
 				<CardGrid>
 					{#each data.cities as city (city.id)}
 						{const weather = $derived(weatherByCity[city.id])}
-						<li class={['isolate p-4', city.favorite && 'bg-favorite-soft!']}>
+						<li class="isolate p-4">
 							{#if city.favorite}<FavoriteHearts />{/if}
 							<div class="flex items-baseline justify-between gap-3">
 								<span class="truncate font-medium">{city.name}</span>
@@ -338,7 +338,7 @@
 				<CardGrid>
 					{#each filteredMarkets as market (market.id)}
 						{const status = $derived(liveStatus(market, now))}
-						<li class={['isolate p-4', market.favorite && 'bg-favorite-soft!']}>
+						<li class="isolate p-4">
 							{#if market.favorite}<FavoriteHearts />{/if}
 							<div class="flex items-center justify-between gap-3">
 								<span class="truncate font-medium">{market.title}</span>
@@ -379,13 +379,7 @@
 					<CardGrid>
 						{#each group.websites as site (site.id)}
 							{const favicon = $derived(faviconUrls(site.id, site.iconVersion))}
-							<li
-								class={[
-									'group isolate hover:bg-[linear-gradient(var(--muted),var(--muted))]',
-									site.favorite && 'bg-favorite-soft!'
-								]}
-							>
-								{#if site.favorite}<FavoriteHearts />{/if}
+							<li class="group isolate hover:bg-[linear-gradient(var(--muted),var(--muted))]">
 								<a
 									href={site.url}
 									target="_blank"
@@ -395,7 +389,11 @@
 										site.kind === 'personal' ? 'pr-12' : 'pr-4'
 									]}
 								>
-									<WebsiteIcon lightSrc={favicon.light} darkSrc={favicon.dark} />
+									<WebsiteIcon
+										lightSrc={favicon.light}
+										darkSrc={favicon.dark}
+										favorite={site.favorite}
+									/>
 									<span class="min-w-0 flex-1 self-center py-3">
 										<span class="flex items-center gap-1.5 font-medium">
 											<span class="truncate">{site.title}</span>
@@ -451,7 +449,7 @@
 			{#if filteredProjects.length}
 				<CardGrid>
 					{#each filteredProjects as project (project.id)}
-						<li class={['isolate flex flex-col p-4', project.favorite && 'bg-favorite-soft!']}>
+						<li class="isolate flex flex-col p-4">
 							{#if project.favorite}<FavoriteHearts />{/if}
 							<div class="flex items-center justify-between gap-2">
 								<a

@@ -46,6 +46,15 @@ describe('WebsiteIcon.svelte', () => {
 		expect(around[9]).toBeLessThan(40);
 	});
 
+	it('tints a favorite card in the hue on the right of the icon', async () => {
+		const src = svg(rect('#ff0000', 0, 10) + rect('#0000ff', 10, 10));
+		render(WebsiteIcon, { lightSrc: src, darkSrc: src, favorite: true });
+		const hearts = document.querySelector<HTMLElement>('.text-favorite')!;
+		const hue = () => Number(/ (\d+)\)$/.exec(hearts.style.color)?.[1]);
+		await expect.poll(hue).toBeGreaterThan(250);
+		expect(hue()).toBeLessThan(275);
+	});
+
 	it('keeps the end of a black and white icon gray', async () => {
 		expect(await hues(rect('#000000') + rect('#ffffff', 5, 5))).toEqual([]);
 	});

@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { Heart } from '@lucide/svelte';
 
+	/** Any CSS color. Favorites are pink without one. */
+	let { color }: { color?: string } = $props();
+
 	// Scattered from the right edge, larger and denser there. `top` is a percentage so the hearts
 	// spread over taller cards too.
 	const hearts = [
@@ -18,18 +21,23 @@
 	];
 </script>
 
-<!-- Fills the nearest positioned parent, which needs `isolate` to keep the hearts above its background. -->
-<div
-	class="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] text-favorite opacity-15 dark:opacity-25"
+<!-- Tints the nearest positioned parent, which needs `isolate` to keep this above its background. The
+     tint is transparent, so that the background still shows when it changes on hover. -->
+<span
+	class="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] text-favorite"
+	style:color
 	aria-hidden="true"
 >
-	{#each hearts as heart (heart.right)}
-		<Heart
-			size={heart.size}
-			class="absolute fill-current stroke-none"
-			style="right: {heart.right}px; top: {heart.top}%; rotate: {heart.rotate}deg; opacity: {1 -
-				heart.right / 400}"
-		/>
-	{/each}
-</div>
+	<span class="absolute inset-0 bg-current opacity-6"></span>
+	<span class="absolute inset-0 opacity-15 dark:opacity-25">
+		{#each hearts as heart (heart.right)}
+			<Heart
+				size={heart.size}
+				class="absolute fill-current stroke-none"
+				style="right: {heart.right}px; top: {heart.top}%; rotate: {heart.rotate}deg; opacity: {1 -
+					heart.right / 400}"
+			/>
+		{/each}
+	</span>
+</span>
 <span class="sr-only">Favorite</span>
