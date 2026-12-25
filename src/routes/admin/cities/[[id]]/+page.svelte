@@ -176,7 +176,6 @@
 												aria-label="Search city"
 												autocomplete="off"
 												oninput={handleSearchInput}
-												class="bg-accent"
 											/>
 											<Command.Root shouldFilter={false} class="rounded-none p-0">
 												<Command.List>
