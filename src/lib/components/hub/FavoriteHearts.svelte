@@ -5,8 +5,12 @@
 	let { color }: { color?: string } = $props();
 
 	// Scattered from the right edge, larger and denser there. `top` is a percentage so the hearts
-	// spread over taller cards too.
+	// spread over taller cards too. The first four leave out the status icons of the cards.
 	const hearts = [
+		{ right: -8, top: 62, size: 24, rotate: -12 },
+		{ right: -6, top: 20, size: 14, rotate: 14 },
+		{ right: 16, top: -6, size: 18, rotate: -10 },
+		{ right: 24, top: 74, size: 16, rotate: 12 },
 		{ right: 46, top: 9, size: 26, rotate: 12 },
 		{ right: 76, top: 43, size: 22, rotate: -16 },
 		{ right: 66, top: 78, size: 18, rotate: -8 },
