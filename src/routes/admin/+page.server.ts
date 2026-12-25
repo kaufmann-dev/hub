@@ -42,30 +42,6 @@ async function nextMarketSortOrder(): Promise<number> {
 }
 
 export const actions: Actions = {
-	deleteWebsite: async ({ request, locals }) => {
-		if (!locals.isAdmin) return fail(403);
-		const id = idFrom(await request.formData());
-		if (!id) return fail(400);
-		await db.delete(website).where(eq(website.id, id));
-		return { success: true };
-	},
-
-	deleteCity: async ({ request, locals }) => {
-		if (!locals.isAdmin) return fail(403);
-		const id = idFrom(await request.formData());
-		if (!id) return fail(400);
-		await db.delete(city).where(eq(city.id, id));
-		return { success: true };
-	},
-
-	deleteMarket: async ({ request, locals }) => {
-		if (!locals.isAdmin) return fail(403);
-		const id = idFrom(await request.formData());
-		if (!id) return fail(400);
-		await db.delete(marketWatchlist).where(eq(marketWatchlist.id, id));
-		return { success: true };
-	},
-
 	toggleWebsiteHidden: async ({ request, locals }) => {
 		if (!locals.isAdmin) return fail(403);
 		const form = await request.formData();
@@ -96,6 +72,16 @@ export const actions: Actions = {
 		return { success: true };
 	},
 
+	toggleWebsiteFavorite: async ({ request, locals }) => {
+		if (!locals.isAdmin) return fail(403);
+		const form = await request.formData();
+		const id = idFrom(form);
+		if (!id) return fail(400);
+		const favorite = form.get('favorite') === 'true';
+		await db.update(website).set({ favorite }).where(eq(website.id, id));
+		return { success: true };
+	},
+
 	toggleProjectFavorite: async ({ request, locals }) => {
 		if (!locals.isAdmin) return fail(403);
 		const form = await request.formData();
@@ -103,6 +89,26 @@ export const actions: Actions = {
 		if (!id) return fail(400);
 		const favorite = form.get('favorite') === 'true';
 		await db.update(githubProject).set({ favorite }).where(eq(githubProject.id, id));
+		return { success: true };
+	},
+
+	toggleCityFavorite: async ({ request, locals }) => {
+		if (!locals.isAdmin) return fail(403);
+		const form = await request.formData();
+		const id = idFrom(form);
+		if (!id) return fail(400);
+		const favorite = form.get('favorite') === 'true';
+		await db.update(city).set({ favorite }).where(eq(city.id, id));
+		return { success: true };
+	},
+
+	toggleMarketFavorite: async ({ request, locals }) => {
+		if (!locals.isAdmin) return fail(403);
+		const form = await request.formData();
+		const id = idFrom(form);
+		if (!id) return fail(400);
+		const favorite = form.get('favorite') === 'true';
+		await db.update(marketWatchlist).set({ favorite }).where(eq(marketWatchlist.id, id));
 		return { success: true };
 	},
 

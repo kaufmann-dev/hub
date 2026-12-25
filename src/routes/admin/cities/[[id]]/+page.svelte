@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fromAction } from 'svelte/attachments';
+	import { enhance as enhanceAction } from '$app/forms';
 	import { superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
 	import { ChevronsUpDown } from '@lucide/svelte';
@@ -9,7 +10,7 @@
 	import * as Popover from '#lib/components/ui/popover/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import AdminPanel from '#lib/components/admin/AdminPanel.svelte';
-	import { buttonVariants } from '#lib/components/ui/button/index.js';
+	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 	import type { PageData } from './$types';
 
 	type CitySuggestion = {
@@ -145,7 +146,7 @@
 <div class="min-h-svh bg-background text-foreground">
 	<main class="mx-auto max-w-xl space-y-6 px-4 py-6">
 		<AdminPanel title={data.isEdit ? 'Edit city' : 'Add city'} backHref="/admin?tab=cities">
-			<form method="POST" {@attach fromAction(enhance)}>
+			<form method="POST" action="?/save" {@attach fromAction(enhance)}>
 				<div class="space-y-5 px-6 py-4">
 					<Form.Field {form} name="name">
 						<Form.Control>
@@ -221,10 +222,23 @@
 					<input type="hidden" name="longitude" value={hiddenNumberValue($formData.longitude)} />
 				</div>
 				<div class="flex justify-end gap-2 px-6 pt-2 pb-6">
+					{#if data.isEdit}
+						<Button type="submit" variant="destructive" form="delete-item" class="mr-auto">
+							Delete
+						</Button>
+					{/if}
 					<a href="/admin?tab=cities" class={buttonVariants({ variant: 'secondary' })}>Cancel</a>
 					<Form.Button disabled={!hasCityDetails}>{data.isEdit ? 'Save' : 'Create'}</Form.Button>
 				</div>
 			</form>
+			{#if data.isEdit}
+				<form
+					id="delete-item"
+					method="POST"
+					action="?/delete"
+					{@attach fromAction(enhanceAction)}
+				></form>
+			{/if}
 		</AdminPanel>
 	</main>
 </div>

@@ -51,7 +51,7 @@ export const load: PageServerLoad = async () => {
 			.leftJoin(websiteIconOverride, eq(website.id, websiteIconOverride.websiteId))
 			.leftJoin(websiteHealth, eq(website.id, websiteHealth.websiteId))
 			.where(eq(website.hidden, false))
-			.orderBy(asc(website.sortOrder), asc(website.title)),
+			.orderBy(desc(website.favorite), asc(website.sortOrder), asc(website.title)),
 		db
 			.select()
 			.from(githubProject)
@@ -61,7 +61,7 @@ export const load: PageServerLoad = async () => {
 			.select()
 			.from(city)
 			.where(eq(city.hidden, false))
-			.orderBy(asc(city.sortOrder), asc(city.name)),
+			.orderBy(desc(city.favorite), asc(city.sortOrder), asc(city.name)),
 		getWatchedMarketStatuses()
 	]);
 	const websites = websiteRows.map(

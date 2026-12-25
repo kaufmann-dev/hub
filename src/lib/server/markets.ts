@@ -1,4 +1,4 @@
-import { asc, eq, inArray } from 'drizzle-orm';
+import { asc, desc, eq, inArray } from 'drizzle-orm';
 import Holidays from 'date-holidays';
 import { db } from '#lib/server/db/index.js';
 import {
@@ -71,6 +71,7 @@ export type MarketStatus = {
 
 export type WatchedMarketStatus = MarketStatus & {
 	id: number;
+	favorite: boolean;
 	hidden: boolean;
 	sortOrder: number;
 };
@@ -90,7 +91,11 @@ export async function getConfiguredMarkets(includeHidden = true): Promise<Config
 				.from(marketWatchlist)
 				.innerJoin(supportedMarket, eq(marketWatchlist.supportedMarketId, supportedMarket.id))
 				.where(eq(marketWatchlist.hidden, false))
-				.orderBy(asc(marketWatchlist.sortOrder), asc(supportedMarket.title));
+				.orderBy(
+					desc(marketWatchlist.favorite),
+					asc(marketWatchlist.sortOrder),
+					asc(supportedMarket.title)
+				);
 
 	return rows.map(({ watchlist, market }) => ({ ...watchlist, market }));
 }
@@ -189,6 +194,7 @@ export function buildWatchedMarketStatuses(
 		return {
 			...status,
 			id: entry.id,
+			favorite: entry.favorite,
 			hidden: entry.hidden,
 			sortOrder: entry.sortOrder
 		};

@@ -1,18 +1,15 @@
 <script lang="ts">
 	import { fromAction } from 'svelte/attachments';
-	import { enhance, type SubmitFunction } from '$app/forms';
+	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import {
 		Plus,
-		Pencil,
-		Trash2,
 		RefreshCw,
 		LogOut,
 		Eye,
 		EyeOff,
-		Heart,
 		Star,
 		ArrowLeft,
 		Archive,
@@ -31,6 +28,8 @@
 		type AdminSortItem,
 		type SortZones
 	} from '#lib/admin/reorder.js';
+	import { stayOnPage } from '#lib/admin/enhance.js';
+	import AdminRowActions from '#lib/components/admin/AdminRowActions.svelte';
 	import AdminSortableList from '#lib/components/admin/AdminSortableList.svelte';
 	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
@@ -143,12 +142,6 @@
 		const nextTab = normalizeTab(tab);
 		goto(resolve(`admin?tab=${nextTab}`), { shallow: true, replace: true, state: page.state });
 	}
-
-	/** Action URLs do not carry the open tab, so landing on them would lose it and the scroll position. */
-	type ActionData = Record<string, unknown> | undefined;
-	const stayOnPage: SubmitFunction<ActionData, ActionData> = () => {
-		return ({ update }) => update({ navigate: false });
-	};
 
 	function orderedRows<T extends Row>(rows: T[], order: number[] | null): T[] {
 		if (!order) return rows;
@@ -449,45 +442,11 @@
 												{site.url.replace(/^https?:\/\/|\/$/g, '')}
 											</div>
 										</div>
-										<form
-											method="POST"
-											action="?/toggleWebsiteHidden"
-											{@attach fromAction(enhance, () => stayOnPage)}
-										>
-											<input type="hidden" name="id" value={site.id} />
-											<input type="hidden" name="hidden" value={(!site.hidden).toString()} />
-											<Button
-												type="submit"
-												variant="ghost"
-												size="icon-sm"
-												aria-label={site.hidden ? 'Show' : 'Hide'}
-											>
-												{#if site.hidden}<EyeOff />{:else}<Eye />{/if}
-											</Button>
-										</form>
-										<a
-											href={resolve(`admin/websites/${site.id}`)}
-											class={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
-											aria-label="Edit"
-										>
-											<Pencil />
-										</a>
-										<form
-											method="POST"
-											action="?/deleteWebsite"
-											{@attach fromAction(enhance, () => stayOnPage)}
-										>
-											<input type="hidden" name="id" value={site.id} />
-											<Button
-												type="submit"
-												variant="ghost"
-												size="icon-sm"
-												class="hover:text-destructive"
-												aria-label="Delete"
-											>
-												<Trash2 />
-											</Button>
-										</form>
+										<AdminRowActions
+											type="Website"
+											item={site}
+											editHref={resolve(`admin/websites/${site.id}`)}
+										/>
 									{/if}
 								{/snippet}
 							</AdminSortableList>
@@ -603,45 +562,11 @@
 									{project.descriptionOverride ?? project.description ?? '—'}
 								</div>
 							</div>
-							<form
-								method="POST"
-								action="?/toggleProjectFavorite"
-								{@attach fromAction(enhance, () => stayOnPage)}
-							>
-								<input type="hidden" name="id" value={project.id} />
-								<input type="hidden" name="favorite" value={(!project.favorite).toString()} />
-								<Button
-									type="submit"
-									variant="ghost"
-									size="icon-sm"
-									aria-label={project.favorite ? 'Remove from favorites' : 'Add to favorites'}
-								>
-									<Heart class={project.favorite ? 'fill-current text-favorite' : undefined} />
-								</Button>
-							</form>
-							<form
-								method="POST"
-								action="?/toggleProjectHidden"
-								{@attach fromAction(enhance, () => stayOnPage)}
-							>
-								<input type="hidden" name="id" value={project.id} />
-								<input type="hidden" name="hidden" value={(!project.hidden).toString()} />
-								<Button
-									type="submit"
-									variant="ghost"
-									size="icon-sm"
-									aria-label={project.hidden ? 'Show' : 'Hide'}
-								>
-									{#if project.hidden}<EyeOff />{:else}<Eye />{/if}
-								</Button>
-							</form>
-							<a
-								href={resolve(`admin/projects/${project.id}`)}
-								class={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
-								aria-label="Edit"
-							>
-								<Pencil />
-							</a>
+							<AdminRowActions
+								type="Project"
+								item={project}
+								editHref={resolve(`admin/projects/${project.id}`)}
+							/>
 						{/if}
 					{/snippet}
 				</AdminSortableList>
@@ -672,45 +597,7 @@
 									{c.timezone}<span class="max-sm:hidden"> · {c.latitude}, {c.longitude}</span>
 								</div>
 							</div>
-							<form
-								method="POST"
-								action="?/toggleCityHidden"
-								{@attach fromAction(enhance, () => stayOnPage)}
-							>
-								<input type="hidden" name="id" value={c.id} />
-								<input type="hidden" name="hidden" value={(!c.hidden).toString()} />
-								<Button
-									type="submit"
-									variant="ghost"
-									size="icon-sm"
-									aria-label={c.hidden ? 'Show' : 'Hide'}
-								>
-									{#if c.hidden}<EyeOff />{:else}<Eye />{/if}
-								</Button>
-							</form>
-							<a
-								href={resolve(`admin/cities/${c.id}`)}
-								class={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
-								aria-label="Edit"
-							>
-								<Pencil />
-							</a>
-							<form
-								method="POST"
-								action="?/deleteCity"
-								{@attach fromAction(enhance, () => stayOnPage)}
-							>
-								<input type="hidden" name="id" value={c.id} />
-								<Button
-									type="submit"
-									variant="ghost"
-									size="icon-sm"
-									class="hover:text-destructive"
-									aria-label="Delete"
-								>
-									<Trash2 />
-								</Button>
-							</form>
+							<AdminRowActions type="City" item={c} editHref={resolve(`admin/cities/${c.id}`)} />
 						{/if}
 					{/snippet}
 				</AdminSortableList>
@@ -782,45 +669,11 @@
 									{market.market.city}, {market.market.country}
 								</div>
 							</div>
-							<form
-								method="POST"
-								action="?/toggleMarketHidden"
-								{@attach fromAction(enhance, () => stayOnPage)}
-							>
-								<input type="hidden" name="id" value={market.id} />
-								<input type="hidden" name="hidden" value={(!market.hidden).toString()} />
-								<Button
-									type="submit"
-									variant="ghost"
-									size="icon-sm"
-									aria-label={market.hidden ? 'Show' : 'Hide'}
-								>
-									{#if market.hidden}<EyeOff />{:else}<Eye />{/if}
-								</Button>
-							</form>
-							<a
-								href={resolve(`admin/markets/${market.id}`)}
-								class={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
-								aria-label="Edit"
-							>
-								<Pencil />
-							</a>
-							<form
-								method="POST"
-								action="?/deleteMarket"
-								{@attach fromAction(enhance, () => stayOnPage)}
-							>
-								<input type="hidden" name="id" value={market.id} />
-								<Button
-									type="submit"
-									variant="ghost"
-									size="icon-sm"
-									class="hover:text-destructive"
-									aria-label="Delete"
-								>
-									<Trash2 />
-								</Button>
-							</form>
+							<AdminRowActions
+								type="Market"
+								item={market}
+								editHref={resolve(`admin/markets/${market.id}`)}
+							/>
 						{/if}
 					{/snippet}
 				</AdminSortableList>

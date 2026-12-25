@@ -33,7 +33,7 @@ export const load: PageServerLoad = async ({ params }) => {
 };
 
 export const actions: Actions = {
-	default: async ({ request, params, locals }) => {
+	save: async ({ request, params, locals }) => {
 		if (!locals.isAdmin) return fail(403);
 		const id = parseId(params.id);
 		if (id === null) return fail(400);
@@ -49,6 +49,14 @@ export const actions: Actions = {
 			})
 			.where(eq(marketWatchlist.id, id));
 
+		redirect(303, '/admin?tab=markets');
+	},
+
+	delete: async ({ params, locals }) => {
+		if (!locals.isAdmin) return fail(403);
+		const id = parseId(params.id);
+		if (id === null) error(404, 'Market not found');
+		await db.delete(marketWatchlist).where(eq(marketWatchlist.id, id));
 		redirect(303, '/admin?tab=markets');
 	}
 };

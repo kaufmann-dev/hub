@@ -121,6 +121,14 @@ export const actions: Actions = {
 		redirect(303, '/admin?tab=websites');
 	},
 
+	delete: async ({ params, locals }) => {
+		if (!locals.isAdmin) return fail(403);
+		const id = parseId(params.id);
+		if (id === null) error(404, 'Website not found');
+		await db.delete(website).where(eq(website.id, id));
+		redirect(303, '/admin?tab=websites');
+	},
+
 	icon: async ({ request, params, locals }) => {
 		if (!locals.isAdmin) return fail(403);
 		const id = parseId(params.id);

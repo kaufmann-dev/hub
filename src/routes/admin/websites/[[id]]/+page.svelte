@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fromAction } from 'svelte/attachments';
+	import { enhance as enhanceAction } from '$app/forms';
 	import { superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
 	import { websiteSchema } from '#lib/schemas.js';
@@ -8,7 +9,7 @@
 	import { Textarea } from '#lib/components/ui/textarea/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
 	import AdminPanel from '#lib/components/admin/AdminPanel.svelte';
-	import { buttonVariants } from '#lib/components/ui/button/index.js';
+	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 	import IconOverrideForm from './IconOverrideForm.svelte';
 	import type { PageData } from './$types';
 
@@ -86,10 +87,23 @@
 					</Form.Field>
 				</div>
 				<div class="flex justify-end gap-2 px-6 pt-2 pb-6">
+					{#if data.isEdit}
+						<Button type="submit" variant="destructive" form="delete-item" class="mr-auto">
+							Delete
+						</Button>
+					{/if}
 					<a href="/admin?tab=websites" class={buttonVariants({ variant: 'secondary' })}>Cancel</a>
 					<Form.Button>{data.isEdit ? 'Save' : 'Create'}</Form.Button>
 				</div>
 			</form>
+			{#if data.isEdit}
+				<form
+					id="delete-item"
+					method="POST"
+					action="?/delete"
+					{@attach fromAction(enhanceAction)}
+				></form>
+			{/if}
 		</AdminPanel>
 
 		{#if data.isEdit}

@@ -47,7 +47,7 @@ export const load: PageServerLoad = async ({ params }) => {
 };
 
 export const actions: Actions = {
-	default: async ({ request, params, locals }) => {
+	save: async ({ request, params, locals }) => {
 		if (!locals.isAdmin) return fail(403);
 		const form = await superValidate(request, zod4(citySchema));
 		if (!form.valid) return fail(400, { form });
@@ -66,6 +66,14 @@ export const actions: Actions = {
 			await db.update(city).set(values).where(eq(city.id, id));
 		}
 
+		redirect(303, '/admin?tab=cities');
+	},
+
+	delete: async ({ params, locals }) => {
+		if (!locals.isAdmin) return fail(403);
+		const id = parseId(params.id);
+		if (id === null) error(404, 'City not found');
+		await db.delete(city).where(eq(city.id, id));
 		redirect(303, '/admin?tab=cities');
 	}
 };

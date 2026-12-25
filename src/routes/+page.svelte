@@ -302,7 +302,8 @@
 				<CardGrid>
 					{#each data.cities as city (city.id)}
 						{const weather = $derived(weatherByCity[city.id])}
-						<li class="p-4">
+						<li class={['isolate p-4', city.favorite && 'bg-favorite-soft!']}>
+							{#if city.favorite}<FavoriteHearts />{/if}
 							<div class="flex items-baseline justify-between gap-3">
 								<span class="truncate font-medium">{city.name}</span>
 								<span class="text-3xl font-medium tracking-tight tabular-nums">
@@ -337,7 +338,8 @@
 				<CardGrid>
 					{#each filteredMarkets as market (market.id)}
 						{const status = $derived(liveStatus(market, now))}
-						<li class="p-4">
+						<li class={['isolate p-4', market.favorite && 'bg-favorite-soft!']}>
+							{#if market.favorite}<FavoriteHearts />{/if}
 							<div class="flex items-center justify-between gap-3">
 								<span class="truncate font-medium">{market.title}</span>
 								<Badge variant={status === 'open' ? 'success' : 'secondary'}>
@@ -377,7 +379,13 @@
 					<CardGrid>
 						{#each group.websites as site (site.id)}
 							{const favicon = $derived(faviconUrls(site.id, site.iconVersion))}
-							<li class="group hover:bg-[linear-gradient(var(--muted),var(--muted))]">
+							<li
+								class={[
+									'group isolate hover:bg-[linear-gradient(var(--muted),var(--muted))]',
+									site.favorite && 'bg-favorite-soft!'
+								]}
+							>
+								{#if site.favorite}<FavoriteHearts />{/if}
 								<a
 									href={site.url}
 									target="_blank"

@@ -127,6 +127,13 @@
       "when": 1797965497050,
       "tag": "0017_github_project_favorite",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798213610445,
+      "tag": "0018_favorites",
+      "breakpoints": true
     }
   ]
 }

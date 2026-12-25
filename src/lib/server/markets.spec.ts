@@ -64,6 +64,7 @@ function createWatchlistRow(
 	return {
 		id,
 		supportedMarketId: market.id,
+		favorite: false,
 		hidden: false,
 		sortOrder: id - 1,
 		createdAt: new Date('2026-01-01T00:00:00.000Z'),
@@ -235,7 +236,7 @@ describe('market schedule engine', () => {
 
 	it('resolves watchlist rows against canonical market rows', () => {
 		const watchlist = [
-			createWatchlistRow(10, nyse, { sortOrder: 3 }),
+			createWatchlistRow(10, nyse, { favorite: true, sortOrder: 3 }),
 			createWatchlistRow(11, tokyo, { hidden: true, sortOrder: 4 })
 		];
 		const schedules = new Map([
@@ -254,11 +255,13 @@ describe('market schedule engine', () => {
 			id: 10,
 			title: 'NYSE',
 			sortOrder: 3,
+			favorite: true,
 			hidden: false
 		});
 		expectStatus(statuses[1]!, {
 			id: 11,
 			title: 'Tokyo Stock Exchange',
+			favorite: false,
 			hidden: true
 		});
 	});

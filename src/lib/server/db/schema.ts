@@ -22,6 +22,8 @@ export const website = pgTable('website', {
 	description: text('description'),
 	/** 'personal' | 'third_party' */
 	kind: text('kind').notNull().default('personal'),
+	/** Shown first on the hub. */
+	favorite: boolean('favorite').notNull().default(false),
 	hidden: boolean('hidden').notNull().default(false),
 
 	sortOrder: integer('sort_order').notNull().default(0),
@@ -103,6 +105,8 @@ export const city = pgTable('city', {
 	timezone: text('timezone').notNull(),
 	latitude: doublePrecision('latitude').notNull(),
 	longitude: doublePrecision('longitude').notNull(),
+	/** Shown first on the hub. */
+	favorite: boolean('favorite').notNull().default(false),
 	hidden: boolean('hidden').notNull().default(false),
 	sortOrder: integer('sort_order').notNull().default(0)
 });
@@ -157,6 +161,8 @@ export const marketWatchlist = pgTable('market_watchlist', {
 		.notNull()
 		.references(() => supportedMarket.id, { onDelete: 'cascade' })
 		.unique(),
+	/** Shown first on the hub. */
+	favorite: boolean('favorite').notNull().default(false),
 	hidden: boolean('hidden').notNull().default(false),
 	sortOrder: integer('sort_order').notNull().default(0),
 	createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
