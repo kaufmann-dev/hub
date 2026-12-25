@@ -377,7 +377,7 @@
 					<CardGrid>
 						{#each group.websites as site (site.id)}
 							{const favicon = $derived(faviconUrls(site.id, site.iconVersion))}
-							<li class="group hover:bg-muted">
+							<li class="group hover:bg-[linear-gradient(var(--muted),var(--muted))]">
 								<a
 									href={site.url}
 									target="_blank"
