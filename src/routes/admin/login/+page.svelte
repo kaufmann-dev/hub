@@ -11,7 +11,12 @@
 
 <div class="flex min-h-svh items-center justify-center bg-background px-4 text-foreground">
 	<div class="w-full max-w-80">
-		<img src={logo} alt="" class="mb-5 size-10" />
+		<!-- A mask, so that the logo follows the theme chosen in the app and not only the system's. -->
+		<span
+			aria-hidden="true"
+			class="mb-5 block size-10 bg-primary"
+			style:mask={`url("${logo}") center / contain no-repeat`}
+		></span>
 		<h1 class="mb-6 text-2xl font-semibold tracking-tight">Admin login</h1>
 
 		{#if oidcError}
