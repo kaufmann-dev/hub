@@ -15,13 +15,13 @@ Requires Node 26, pnpm 12, and PostgreSQL.
 1. Start a local PostgreSQL container:
 
    ```bash
-   podman run --name postgres-sveltekit \
+   podman run --name hub-postgres \
      -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=hub \
-     -p 5432:5432 -v postgres-sveltekit-data:/var/lib/postgresql \
+     -p 5436:5432 -v hub-postgres-data:/var/lib/postgresql \
      -d postgres:18-alpine
    ```
 
-2. Copy `.env.example` to `.env`, set `DATABASE_URL="postgres://postgres:postgres@localhost:5432/hub"`,
+2. Copy `.env.example` to `.env`, set `DATABASE_URL="postgres://postgres:postgres@localhost:5436/hub"`,
    and fill in the OIDC variables (see [Environment](#environment)).
 3. Install dependencies, apply the migrations, seed initial data, and start the dev server:
 

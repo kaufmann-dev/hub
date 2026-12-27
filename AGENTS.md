@@ -205,7 +205,7 @@ Avoid these legacy Svelte features in new or refactored code:
 
 ## Local Database and Deployment
 
-- **Database**: Use the manually managed Podman PostgreSQL container `postgres-sveltekit` (database `hub`) for local development. `compose.yaml` provides a self-contained local-production stack (app + postgres) for podman. Treat production database provisioning (Coolify) as separate infrastructure.
+- **Database**: Use the project's own Podman PostgreSQL container `hub-postgres` (port 5436, database `hub`) for local development. `compose.yaml` provides a self-contained local-production stack (app + postgres) for podman. Treat production database provisioning (Coolify) as separate infrastructure.
 - **Debugging**: Keep deployment fixes scoped to the exact failing layer. Identify the failing command first in Coolify or Railpack before fixing it.
 
 For Coolify and Railpack:
