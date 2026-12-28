@@ -96,7 +96,7 @@ DATABASE_URL=postgres://postgres:postgres@localhost:5433/hub pnpm db:seed
 
 Hub protects `/admin` with an OIDC Authorization Code + PKCE S256 flow against a confidential
 Pocket ID client. The provider's access policy is the sole admission gate, and the app creates a
-server-side session (24 h idle / 7 d absolute) with an `HttpOnly` cookie.
+server-side session (ends 30 days after sign-in) with an `HttpOnly` cookie.
 
 - Public Client: Off
 - Callback URL: `/auth/callback`

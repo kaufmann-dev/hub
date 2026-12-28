@@ -177,7 +177,6 @@ export const appSession = pgTable(
 		/** Raw ID token kept only as id_token_hint for RP-initiated logout. */
 		idToken: text('id_token').notNull(),
 		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-		lastActiveAt: timestamp('last_active_at', { withTimezone: true }).notNull(),
 		expiresAt: timestamp('expires_at', { withTimezone: true }).notNull()
 	},
 	(table) => [index('app_session_expires_at_idx').on(table.expiresAt)]

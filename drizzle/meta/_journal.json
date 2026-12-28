@@ -134,6 +134,13 @@
       "when": 1798213610445,
       "tag": "0018_favorites",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798449694127,
+      "tag": "0019_fixed_session_lifetime",
+      "breakpoints": true
     }
   ]
 }

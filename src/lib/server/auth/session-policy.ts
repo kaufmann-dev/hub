@@ -1,34 +1,17 @@
-export const SESSION_IDLE_MS = 24 * 60 * 60 * 1000;
-export const SESSION_ABSOLUTE_MS = 7 * 24 * 60 * 60 * 1000;
-export const USER_ACTIVITY_PATH = '/auth/activity';
-export const USER_ACTIVITY_HEADER = 'x-hub-user-activity';
-export const USER_ACTIVITY_HEADER_VALUE = 'true';
+/** Sessions end this long after sign-in and are never extended. */
+export const SESSION_LIFETIME_MS = 30 * 24 * 60 * 60 * 1000;
 
 export interface SessionTimes {
 	createdAt: Date;
-	lastActiveAt: Date;
 	expiresAt: Date;
 }
 
-export function idleExpiresAt(session: Pick<SessionTimes, 'lastActiveAt'>): Date {
-	return new Date(session.lastActiveAt.getTime() + SESSION_IDLE_MS);
-}
-
-export function effectiveExpiresAt(session: SessionTimes): Date {
-	const idleExpiry = idleExpiresAt(session);
-	return idleExpiry < session.expiresAt ? idleExpiry : session.expiresAt;
-}
-
-export function isSessionExpired(session: SessionTimes, now: Date): boolean {
-	return effectiveExpiresAt(session).getTime() <= now.getTime();
-}
-
 export function newSessionTimes(now: Date): SessionTimes {
-	return {
-		createdAt: now,
-		lastActiveAt: now,
-		expiresAt: new Date(now.getTime() + SESSION_ABSOLUTE_MS)
-	};
+	return { createdAt: now, expiresAt: new Date(now.getTime() + SESSION_LIFETIME_MS) };
+}
+
+export function isSessionExpired(session: Pick<SessionTimes, 'expiresAt'>, now: Date): boolean {
+	return session.expiresAt.getTime() <= now.getTime();
 }
 
 /**
@@ -38,20 +21,4 @@ export function newSessionTimes(now: Date): SessionTimes {
 export function isGuardedAdminPage(routeId: string | null): boolean {
 	if (routeId !== '/admin' && !routeId?.startsWith('/admin/')) return false;
 	return routeId !== '/admin/login' && !routeId.startsWith('/admin/api/');
-}
-
-/**
- * Idle timeout resets only on this explicit, same-origin, user-driven signal —
- * never on navigation, polling, prefetch, or other passive traffic.
- */
-export function isTrustedActivityRequest(
-	request: Request,
-	url: URL,
-	expectedOrigin: string
-): boolean {
-	if (request.method !== 'POST' || url.pathname !== USER_ACTIVITY_PATH) return false;
-	if (request.headers.get(USER_ACTIVITY_HEADER) !== USER_ACTIVITY_HEADER_VALUE) return false;
-	if (request.headers.get('origin') !== expectedOrigin) return false;
-	const fetchSite = request.headers.get('sec-fetch-site');
-	return fetchSite === null || fetchSite === 'same-origin';
 }

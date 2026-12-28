@@ -1,16 +1,10 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { and, eq, gt, lt } from 'drizzle-orm';
+import { eq, lt } from 'drizzle-orm';
 import type { Cookies } from '@sveltejs/kit';
 import { db } from '#lib/server/db/index.js';
 import { appSession } from '#lib/server/db/schema.js';
 import { getAuthSettings } from './settings';
-import {
-	effectiveExpiresAt,
-	isSessionExpired,
-	newSessionTimes,
-	SESSION_IDLE_MS,
-	type SessionTimes
-} from './session-policy';
+import { isSessionExpired, newSessionTimes } from './session-policy';
 
 export const SESSION_COOKIE_NAME = 'hub_session';
 
@@ -49,7 +43,7 @@ export async function createSession(
 			.returning();
 	});
 
-	cookies.set(SESSION_COOKIE_NAME, token, cookieOptions(effectiveExpiresAt(session)));
+	cookies.set(SESSION_COOKIE_NAME, token, cookieOptions(session.expiresAt));
 	return session;
 }
 
@@ -75,36 +69,6 @@ export async function readSession(
 		return null;
 	}
 	return session;
-}
-
-export async function touchSession(
-	cookies: Cookies,
-	session: AuthenticatedSession,
-	now = new Date()
-): Promise<AuthenticatedSession | null> {
-	const idleCutoff = new Date(now.getTime() - SESSION_IDLE_MS);
-	const [updated] = await db
-		.update(appSession)
-		.set({ lastActiveAt: now })
-		.where(
-			and(
-				eq(appSession.tokenHash, session.tokenHash),
-				gt(appSession.expiresAt, now),
-				gt(appSession.lastActiveAt, idleCutoff)
-			)
-		)
-		.returning();
-	if (!updated) {
-		clearSessionCookie(cookies);
-		return null;
-	}
-
-	cookies.set(
-		SESSION_COOKIE_NAME,
-		cookies.get(SESSION_COOKIE_NAME)!,
-		cookieOptions(effectiveExpiresAt(updated as SessionTimes))
-	);
-	return updated;
 }
 
 export async function destroySession(cookies: Cookies): Promise<string | null> {
