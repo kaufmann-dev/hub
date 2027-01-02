@@ -191,6 +191,9 @@ Avoid these legacy Svelte features in new or refactored code:
 
 - **Drag handles**: Attach `dragHandle` from `svelte-dnd-action` to a neutral element such as a `div`, never to a `button`. The library ignores key events from native controls, so a `button` breaks keyboard dragging without an error.
 - **File inputs**: Never bind `value` on `<input type="file">`, including in the shadcn `Input` component. A re-render writes the value back and clears the selected file.
+- The iPhone Home Screen app needs `scope: "/"` in `static/manifest.webmanifest` (else Safari's bars
+  appear on other pages), and `#status-bar-color` without the `black-translucent` status bar style (else
+  iOS blurs the top). Its PNG icons use the dark theme's logo color, because iOS also puts it on black.
 
 ## Backend and Services
 
